@@ -1,0 +1,33 @@
+{
+  "model": "AFP ablation: no_film",
+  "variant": "no_film",
+  "data_dir": "data_splits\\type_holdout_balanced__Implicit_Semantic_Conflict",
+  "checkpoint": "checkpoints_ablation_type_holdout_balanced\\no_film\\best.pt",
+  "params": 30180354,
+  "params_million": 30.180354,
+  "d_model": 1024,
+  "adapter_layers": 2,
+  "epochs": 6,
+  "batch_size": 128,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "seed": 42,
+  "test": {
+    "n": 1954,
+    "loss": 0.07363956980597887,
+    "accuracy": 0.9790174002047083,
+    "precision": 0.988517745302714,
+    "recall": 0.9692937563971341,
+    "f1": 0.9788113695090439,
+    "confusion_matrix": [
+      [
+        966,
+        11
+      ],
+      [
+        30,
+        947
+      ]
+    ]
+  }
+}

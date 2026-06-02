@@ -1,0 +1,6 @@
+[INFO] train=7184 val=800 test=2016
+[CHECK] overlap pair_id train∩test: 0
+[CHECK] overlap text-signature train∩test: 0
+[SIM] sampled Jaccard max=0.5723, p50=0.3813, p90=0.4646, p99=0.5305
+[SIM] max pair_ids (test, train) = ('VNLAW_6D8DAAFC6F6C', 'VNLAW_C759D2538A4B')
+[OK] No obvious leakage signals (based on this check).

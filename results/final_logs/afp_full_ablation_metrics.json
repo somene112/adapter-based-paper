@@ -1,0 +1,33 @@
+{
+  "model": "AFP ablation: full",
+  "variant": "full",
+  "data_dir": "data",
+  "checkpoint": "checkpoints_ablation\\full\\best.pt",
+  "params": 32279555,
+  "params_million": 32.279555,
+  "d_model": 1024,
+  "adapter_layers": 2,
+  "epochs": 6,
+  "batch_size": 128,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "seed": 42,
+  "test": {
+    "n": 2200,
+    "loss": 0.04923563089899041,
+    "accuracy": 0.9881818181818182,
+    "precision": 0.9881818181818182,
+    "recall": 0.9881818181818182,
+    "f1": 0.9881818181818182,
+    "confusion_matrix": [
+      [
+        1087,
+        13
+      ],
+      [
+        13,
+        1087
+      ]
+    ]
+  }
+}

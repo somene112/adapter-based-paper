@@ -1,0 +1,23 @@
+[INFO] benchmarking n=256 batch=32 iters=20 on device=cuda
+
+[AFP BENCH]
+{
+  "seconds": 0.38067990000126883,
+  "pairs_per_sec": 13449.620008786738,
+  "ms_per_pair": 0.07435154296899782,
+  "gpu_mem": {
+    "max_allocated_MB": 248.275390625,
+    "max_reserved_MB": 254.0
+  }
+}
+
+[PHOBERT BENCH]
+{
+  "seconds": 41.12160220000078,
+  "pairs_per_sec": 124.50876731646179,
+  "ms_per_pair": 8.031562929687652,
+  "gpu_mem": {
+    "max_allocated_MB": 921.9365234375,
+    "max_reserved_MB": 1114.0
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "model": "AFP ablation: no_film",
+  "variant": "no_film",
+  "data_dir": "data",
+  "checkpoint": "checkpoints_ablation\\no_film\\best.pt",
+  "params": 30180354,
+  "params_million": 30.180354,
+  "d_model": 1024,
+  "adapter_layers": 2,
+  "epochs": 6,
+  "batch_size": 128,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "seed": 42,
+  "test": {
+    "n": 2200,
+    "loss": 0.04157255054315266,
+    "accuracy": 0.9927272727272727,
+    "precision": 0.9954296160877514,
+    "recall": 0.99,
+    "f1": 0.9927073837739289,
+    "confusion_matrix": [
+      [
+        1095,
+        5
+      ],
+      [
+        11,
+        1089
+      ]
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Mô hình và Checkpoints (Rất nặng, không đưa lên GitHub)
+*.pt
+*.pth
+*.safetensors
+*.bin
+checkpoints_ablation/
+checkpoints_afp/
+checkpoints_mlp_fusion/
+phobert_runs/
+
+# Data và Embeddings nặng
+*.npy
+*.zip
+*.xlsx
+data/
+data_splits/
+outputs/
+outputs_pairs/
+colab_package_out/
+
+# IDE config
+.vscode/

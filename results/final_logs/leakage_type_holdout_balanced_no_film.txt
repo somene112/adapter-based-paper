@@ -1,0 +1,6 @@
+[INFO] train=7240 val=806 test=1954
+[CHECK] overlap pair_id train∩test: 0
+[CHECK] overlap text-signature train∩test: 0
+[SIM] sampled Jaccard max=0.8942, p50=0.5034, p90=0.6250, p99=0.7480
+[SIM] max pair_ids (test, train) = ('VNLAW_BACEB9B837DD', 'VNLAW_8DE95F321F64')
+[WARN] Very high lexical similarity in samples. Consider stronger dedup or harder split.

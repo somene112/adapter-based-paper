@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# big artifacts
+data/
+outputs/
+outputs_pairs/
+data_splits/
+checkpoints_afp/
+phobert_runs/
+
+# embeddings / weights
+*.npy
+*.pt
+*.safetensors

@@ -1,0 +1,20 @@
+{
+  "variant": "no_film",
+  "checkpoint": "checkpoints_ablation\\no_film\\best.pt",
+  "params": 30180354,
+  "params_million": 30.180354,
+  "seconds": 0.3263718000089284,
+  "pairs_per_sec": 15687.629874455864,
+  "ms_per_pair": 0.06374449218924383,
+  "gpu_mem": {
+    "max_allocated_MB": 232.2587890625,
+    "max_reserved_MB": 238.0
+  },
+  "benchmark": {
+    "n": 256,
+    "batch_size": 32,
+    "warmup": 3,
+    "iters": 20,
+    "seed": 42
+  }
+}

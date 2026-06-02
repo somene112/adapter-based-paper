@@ -1,0 +1,47 @@
+[HUMAN VALIDATION SUMMARY]
+reviewed: 150
+human_label: Counter({'non-contradictory': 87, 'contradictory': 63})
+gold_label_from_generator: Counter({'contradictory': 75, 'non-contradictory': 75})
+afp_prediction: Counter({'contradictory': 76, 'non-contradictory': 74})
+human_confidence: Counter({'5': 146, '4': 4})
+error_type: Counter({'acceptable': 108, 'too_similar': 30, 'wrong_label': 12})
+topic: Counter({'Luật Thuế': 23, 'Luật Môi trường': 21, 'Luật Hiến pháp': 21, 'Luật Lao động': 17, 'Luật Đất đai': 14, 'Luật Dân sự': 13, 'Luật Hình sự': 13, 'Luật Hôn nhân & Gia đình': 11, 'Luật Hành chính': 10, 'Luật Thương mại': 7})
+contradiction_type: Counter({'Exception vs General Rule': 18, 'Temporal Conflict': 17, 'Conditional Conflict': 17, 'Implicit Semantic Conflict': 12, 'Hierarchical Conflict': 11})
+
+[GENERATOR VS HUMAN]
+{'n': 150, 'accuracy': 0.92, 'precision': 0.84, 'recall': 1.0, 'f1': 0.913043, 'confusion_matrix': [[75, 12], [0, 63]]}
+
+[AFP VS HUMAN]
+{'n': 150, 'accuracy': 0.913333, 'precision': 0.828947, 'recall': 1.0, 'f1': 0.906475, 'confusion_matrix': [[74, 13], [0, 63]]}
+
+[GOLD VS AFP]
+{'agreement': 149, 'n': 150, 'agreement_rate': 0.993333}
+
+[LABEL DISAGREEMENTS: GOLD VS HUMAN]
+4 | topic= Luật Hiến pháp | type= Conditional Conflict | gold= contradictory | afp= contradictory | human= non-contradictory | conf= 4 | error= wrong_label | note= Hai điều khoản bổ sung cho nhau, không mâu thuẫn. A2 chỉ làm rõ thêm quy trình phê chuẩn sau bước đề xuất ở A1.
+5 | topic= Luật Hành chính | type= Exception vs General Rule | gold= contradictory | afp= contradictory | human= non-contradictory | conf= 5 | error= wrong_label | note= Không mâu thuẫn vì là ngoại lệ hợp lệ
+10 | topic= Luật Hành chính | type= Exception vs General Rule | gold= contradictory | afp= contradictory | human= non-contradictory | conf= 5 | error= wrong_label | note= Hai điều khoản bổ sung cho nhau, không mâu thuẫn. A2 nêu ngoại lệ về tình trạng giấy phép trong khi A1 nêu cách xử lý vi phạm chung.
+16 | topic= Luật Môi trường | type= Conditional Conflict | gold= contradictory | afp= contradictory | human= non-contradictory | conf= 5 | error= wrong_label | note= Không mâu thuẫn, A2 chỉ làm rõ thêm A1.
+18 | topic= Luật Dân sự | type= Exception vs General Rule | gold= contradictory | afp= contradictory | human= non-contradictory | conf= 5 | error= wrong_label | note= Không mâu thuẫn vì là ngoại lệ hợp lệ
+86 | topic= Luật Môi trường | type= Temporal Conflict | gold= contradictory | afp= contradictory | human= non-contradictory | conf= 5 | error= wrong_label | note= Hai điều khoản bổ sung cho nhau, không mâu thuẫn. A2 quy định giai đoạn kế tiếp sau khi chính sách miễn phí ở A1 hết hiệu lực.
+105 | topic= Luật Môi trường | type= Conditional Conflict | gold= contradictory | afp= contradictory | human= non-contradictory | conf= 5 | error= wrong_label | note= Hai điều khoản bổ sung cho nhau, không mâu thuẫn. A2 là kịch bản đối ứng cho điều kiện tại A1.
+117 | topic= Luật Hiến pháp | type= Exception vs General Rule | gold= contradictory | afp= contradictory | human= non-contradictory | conf= 5 | error= wrong_label | note= Không mâu thuẫn, A1 là ngoại lệ cụ thể của quy tắc chung nêu tại A2.
+119 | topic= Luật Thuế | type= Temporal Conflict | gold= contradictory | afp= contradictory | human= non-contradictory | conf= 5 | error= wrong_label | note= Không mâu thuẫn, A2 cập nhật quy định mới thay thế cho quy định cũ tại A1 theo mốc thời gian.
+132 | topic= Luật Môi trường | type= Exception vs General Rule | gold= contradictory | afp= contradictory | human= non-contradictory | conf= 5 | error= wrong_label | note= Hai đoạn quá giống nhau, nguy cơ trùng lặp/paraphrase.
+133 | topic= Luật Môi trường | type= Hierarchical Conflict | gold= contradictory | afp= contradictory | human= non-contradictory | conf= 5 | error= wrong_label | note= Không mâu thuẫn, A2 quy định ngoại lệ so với quy tắc chung ở A1.
+150 | topic= Luật Hiến pháp | type= Implicit Semantic Conflict | gold= contradictory | afp= contradictory | human= non-contradictory | conf= 5 | error= wrong_label | note= Không mâu thuẫn, A2 chỉ làm rõ thêm các trường hợp ngoại lệ đã được nhắc đến tại A1.
+
+[PREDICTION DISAGREEMENTS: AFP VS HUMAN]
+4 | topic= Luật Hiến pháp | type= Conditional Conflict | gold= contradictory | afp= contradictory | prob_yes= 1 | human= non-contradictory | conf= 4 | error= wrong_label | note= Hai điều khoản bổ sung cho nhau, không mâu thuẫn. A2 chỉ làm rõ thêm quy trình phê chuẩn sau bước đề xuất ở A1.
+5 | topic= Luật Hành chính | type= Exception vs General Rule | gold= contradictory | afp= contradictory | prob_yes= 1 | human= non-contradictory | conf= 5 | error= wrong_label | note= Không mâu thuẫn vì là ngoại lệ hợp lệ
+10 | topic= Luật Hành chính | type= Exception vs General Rule | gold= contradictory | afp= contradictory | prob_yes= 1 | human= non-contradictory | conf= 5 | error= wrong_label | note= Hai điều khoản bổ sung cho nhau, không mâu thuẫn. A2 nêu ngoại lệ về tình trạng giấy phép trong khi A1 nêu cách xử lý vi phạm chung.
+13 | topic= Luật Thuế | type=  | gold= non-contradictory | afp= contradictory | prob_yes= 0.999991059 | human= non-contradictory | conf= 5 | error= acceptable | note= Hai điều khoản bổ sung cho nhau, không mâu thuẫn. A2 quy định về quyền chỉnh sửa sau khi đã thực hiện nghĩa vụ khai báo ở A1.
+16 | topic= Luật Môi trường | type= Conditional Conflict | gold= contradictory | afp= contradictory | prob_yes= 1 | human= non-contradictory | conf= 5 | error= wrong_label | note= Không mâu thuẫn, A2 chỉ làm rõ thêm A1.
+18 | topic= Luật Dân sự | type= Exception vs General Rule | gold= contradictory | afp= contradictory | prob_yes= 1 | human= non-contradictory | conf= 5 | error= wrong_label | note= Không mâu thuẫn vì là ngoại lệ hợp lệ
+86 | topic= Luật Môi trường | type= Temporal Conflict | gold= contradictory | afp= contradictory | prob_yes= 1 | human= non-contradictory | conf= 5 | error= wrong_label | note= Hai điều khoản bổ sung cho nhau, không mâu thuẫn. A2 quy định giai đoạn kế tiếp sau khi chính sách miễn phí ở A1 hết hiệu lực.
+105 | topic= Luật Môi trường | type= Conditional Conflict | gold= contradictory | afp= contradictory | prob_yes= 1 | human= non-contradictory | conf= 5 | error= wrong_label | note= Hai điều khoản bổ sung cho nhau, không mâu thuẫn. A2 là kịch bản đối ứng cho điều kiện tại A1.
+117 | topic= Luật Hiến pháp | type= Exception vs General Rule | gold= contradictory | afp= contradictory | prob_yes= 1 | human= non-contradictory | conf= 5 | error= wrong_label | note= Không mâu thuẫn, A1 là ngoại lệ cụ thể của quy tắc chung nêu tại A2.
+119 | topic= Luật Thuế | type= Temporal Conflict | gold= contradictory | afp= contradictory | prob_yes= 0.999999523 | human= non-contradictory | conf= 5 | error= wrong_label | note= Không mâu thuẫn, A2 cập nhật quy định mới thay thế cho quy định cũ tại A1 theo mốc thời gian.
+132 | topic= Luật Môi trường | type= Exception vs General Rule | gold= contradictory | afp= contradictory | prob_yes= 1 | human= non-contradictory | conf= 5 | error= wrong_label | note= Hai đoạn quá giống nhau, nguy cơ trùng lặp/paraphrase.
+133 | topic= Luật Môi trường | type= Hierarchical Conflict | gold= contradictory | afp= contradictory | prob_yes= 1 | human= non-contradictory | conf= 5 | error= wrong_label | note= Không mâu thuẫn, A2 quy định ngoại lệ so với quy tắc chung ở A1.
+150 | topic= Luật Hiến pháp | type= Implicit Semantic Conflict | gold= contradictory | afp= contradictory | prob_yes= 1 | human= non-contradictory | conf= 5 | error= wrong_label | note= Không mâu thuẫn, A2 chỉ làm rõ thêm các trường hợp ngoại lệ đã được nhắc đến tại A1.

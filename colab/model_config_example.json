@@ -1,0 +1,14 @@
+{
+  "model_variant": "afp_no_film",
+  "checkpoint_path": "checkpoints/afp_best.pt",
+  "data_dir": "data_sample",
+  "d_ext": 768,
+  "d_model": 1024,
+  "adapter_layers": 2,
+  "embedding_model_name": "intfloat/multilingual-e5-base",
+  "threshold": 0.5,
+  "label_mapping": {
+    "0": "non-contradictory",
+    "1": "contradictory"
+  }
+}

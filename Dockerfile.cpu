@@ -1,0 +1,22 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+# System deps (minimal)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install deps first (better caching)
+COPY requirements-docker.txt /app/requirements-docker.txt
+RUN pip install --upgrade pip && pip install -r requirements-docker.txt
+
+# Copy project code
+COPY . /app
+
+# Default: open a shell so you can run the scripts
+CMD ["bash"]

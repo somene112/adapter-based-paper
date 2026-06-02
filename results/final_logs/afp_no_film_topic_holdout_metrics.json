@@ -1,0 +1,33 @@
+{
+  "model": "AFP ablation: no_film",
+  "variant": "no_film",
+  "data_dir": "data_splits\\topic_holdout__Luật_Đất_đai__Luật_Thuế",
+  "checkpoint": "checkpoints_ablation_topic_holdout\\no_film\\best.pt",
+  "params": 30180354,
+  "params_million": 30.180354,
+  "d_model": 1024,
+  "adapter_layers": 2,
+  "epochs": 6,
+  "batch_size": 128,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "seed": 42,
+  "test": {
+    "n": 2016,
+    "loss": 1.1575758457183838,
+    "accuracy": 0.8655753968253969,
+    "precision": 0.7932618683001531,
+    "recall": 0.9990356798457087,
+    "f1": 0.8843363209560393,
+    "confusion_matrix": [
+      [
+        709,
+        270
+      ],
+      [
+        1,
+        1036
+      ]
+    ]
+  }
+}

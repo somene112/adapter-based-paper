@@ -1,0 +1,24 @@
+{'eval_loss': 0.028606848791241646, 'eval_model_preparation_time': 0.002, 'eval_accuracy': 0.9922727272727273, 'eval_precision': 0.9927206551410374, 'eval_recall': 0.9918181818181818, 'eval_f1': 0.992269213278763, 'eval_confusion_matrix': [[1092, 8], [9, 1091]], 'eval_runtime': 17.7307, 'eval_samples_per_second': 124.079, 'eval_steps_per_second': 7.783}
+
+[PHOBERT TEST METRICS]
+{
+  "eval_loss": 0.028606848791241646,
+  "eval_model_preparation_time": 0.002,
+  "eval_accuracy": 0.9922727272727273,
+  "eval_precision": 0.9927206551410374,
+  "eval_recall": 0.9918181818181818,
+  "eval_f1": 0.992269213278763,
+  "eval_confusion_matrix": [
+    [
+      1092,
+      8
+    ],
+    [
+      9,
+      1091
+    ]
+  ],
+  "eval_runtime": 17.7307,
+  "eval_samples_per_second": 124.079,
+  "eval_steps_per_second": 7.783
+}
