@@ -21,6 +21,9 @@ data_splits/
 outputs/
 outputs_pairs/
 colab_package_out/
+results/hard_eval/cache/
+results/hard_eval/clean_probe60/cache/
+results/hard_eval/v3_candidate/cache/
 
 # IDE config
 .vscode/
