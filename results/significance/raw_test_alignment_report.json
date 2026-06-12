@@ -1,0 +1,21 @@
+{
+  "afp_jsonl": "data/test.jsonl",
+  "phobert_jsonl": "outputs_pairs/test_pairs.jsonl",
+  "afp_row_count": 2200,
+  "phobert_row_count": 2200,
+  "afp_unique_ids": 2200,
+  "phobert_unique_ids": 2200,
+  "missing_in_phobert": 0,
+  "missing_in_afp": 0,
+  "common_id_count": 2200,
+  "label_mismatches": 0,
+  "alignment_status": "PASS",
+  "afp_label_distribution": {
+    "0": 1100,
+    "1": 1100
+  },
+  "phobert_label_distribution": {
+    "0": 1100,
+    "1": 1100
+  }
+}

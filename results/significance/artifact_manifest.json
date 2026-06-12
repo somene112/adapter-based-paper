@@ -1,0 +1,56 @@
+{
+  "generated_by": "priority8-artifact-manifest",
+  "date": "2026-06-12",
+  "artifacts": {
+    "afp_no_film_checkpoint": {
+      "path": "checkpoints_ablation/no_film/best.pt",
+      "size_bytes": 120731460,
+      "sha256": "657afef1885e06442d05bf4b44cdca74a58c09500b9a8463cc53e8d0c7680e6d",
+      "num_keys": 33,
+      "film_keys_present": false,
+      "variant": "no_film",
+      "model_class": "AFPAblationModel",
+      "stored_keys_sample": [
+        "adapter.enc.layers.0.linear1.weight",
+        "head.0.weight",
+        "proj.fc.weight"
+      ]
+    },
+    "phobert_best_model": {
+      "path": "phobert_runs/run1/best_model",
+      "model_safetensors_size_bytes": 540023384,
+      "model_safetensors_sha256": "0ec6a6510966c99da5362111218032a4cd918b0b9fa4fa60d207b0bb4f26e721",
+      "model_type": "roberta",
+      "base_model": "vinai/phobert-base",
+      "best_model_checkpoint": "phobert_runs/run1/checkpoint-439",
+      "best_global_step": 439,
+      "trainer_state_source": "phobert_runs/run1/checkpoint-1317/trainer_state.json",
+      "load_best_model_at_end": true
+    },
+    "afp_test_data": {
+      "path": "data/test.jsonl",
+      "row_count": 2200,
+      "label_distribution": {
+        "0": 1100,
+        "1": 1100
+      },
+      "id_field": "pair_id"
+    },
+    "phobert_test_data": {
+      "path": "outputs_pairs/test_pairs.jsonl",
+      "row_count": 2200,
+      "label_distribution": {
+        "0": 1100,
+        "1": 1100
+      },
+      "id_field": "id"
+    },
+    "raw_test_alignment": {
+      "path": "results/significance/raw_test_alignment_report.json",
+      "status": "PASS",
+      "common_id_count": 2200,
+      "label_mismatches": 0,
+      "id_join_key": "AFP pair_id == PhoBERT id"
+    }
+  }
+}

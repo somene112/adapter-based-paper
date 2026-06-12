@@ -1,0 +1,121 @@
+{
+  "analysis_version": "priority8-v1",
+  "n": 2200,
+  "afp_metrics": {
+    "accuracy": 0.9927272727272727,
+    "precision": 0.9954296160877514,
+    "recall": 0.99,
+    "f1": 0.9927073837739289,
+    "confusion_matrix": [
+      [
+        1095,
+        5
+      ],
+      [
+        11,
+        1089
+      ]
+    ]
+  },
+  "phobert_metrics": {
+    "accuracy": 0.9922727272727273,
+    "precision": 0.9927206551410374,
+    "recall": 0.9918181818181818,
+    "f1": 0.992269213278763,
+    "confusion_matrix": [
+      [
+        1092,
+        8
+      ],
+      [
+        9,
+        1091
+      ]
+    ]
+  },
+  "metric_differences": {
+    "delta_accuracy": 0.0004545454545453742,
+    "delta_precision": 0.002708960946714023,
+    "delta_recall": -0.0018181818181818299,
+    "delta_f1": 0.00043817049516581275
+  },
+  "mcnemar": {
+    "n11": 2176,
+    "n10": 8,
+    "n01": 7,
+    "n00": 9,
+    "discordant": 15,
+    "method": "exact two-sided binomtest (scipy.stats.binomtest, k=n10, n=discordant, p=0.5)",
+    "p_value": 1.0,
+    "alpha": 0.05,
+    "significant": false
+  },
+  "bootstrap": {
+    "n_iters": 10000,
+    "seed": 42,
+    "n_pos": 1100,
+    "n_neg": 1100,
+    "accuracy": {
+      "observed": 0.0004545454545453742,
+      "bootstrap_mean": 0.0004189545454545444,
+      "ci_lo_2.5": -0.0031818181818181746,
+      "ci_hi_97.5": 0.0036363636363636598,
+      "ci_contains_zero": true
+    },
+    "precision": {
+      "observed": 0.002708960946714023,
+      "bootstrap_mean": 0.0026596742811892744,
+      "ci_lo_2.5": -0.0027247551966792264,
+      "ci_hi_97.5": 0.008117669146928352,
+      "ci_contains_zero": true
+    },
+    "recall": {
+      "observed": -0.0018181818181818299,
+      "bootstrap_mean": -0.0018422727272727243,
+      "ci_lo_2.5": -0.006363636363636349,
+      "ci_hi_97.5": 0.0027272727272726893,
+      "ci_contains_zero": true
+    },
+    "f1": {
+      "observed": 0.00043817049516581275,
+      "bootstrap_mean": 0.00040158706677578896,
+      "ci_lo_2.5": -0.0031886479610506086,
+      "ci_hi_97.5": 0.003641317727844373,
+      "ci_contains_zero": true
+    }
+  },
+  "error_overlap": {
+    "both_correct": 2176,
+    "both_wrong": 9,
+    "afp_only_correct": 8,
+    "phobert_only_correct": 7,
+    "afp_error_count": 16,
+    "phobert_error_count": 17,
+    "error_intersection": 9,
+    "error_union": 24,
+    "jaccard_error_overlap": 0.375
+  },
+  "discordant_topic_counts": {
+    "Luật Hình sự": 3,
+    "Luật Dân sự": 2,
+    "Luật Lao động": 2,
+    "Luật Thương mại": 3,
+    "Luật Hôn nhân & Gia đình": 2,
+    "Luật Hành chính": 1,
+    "Luật Thuế": 2
+  },
+  "discordant_contradiction_type_counts": {
+    "Implicit Semantic Conflict": 5,
+    "null": 9,
+    "Hierarchical Conflict": 1
+  },
+  "interpretation": "The paired analysis did not detect a statistically significant predictive-performance difference between AFP-no-FiLM and PhoBERT on this test set. Their point estimates are nearly identical, while the bootstrap interval includes both small positive and negative differences.",
+  "result_case": "NOT_SIGNIFICANT",
+  "limitations": [
+    "One final checkpoint per model; no multi-seed training variance estimated.",
+    "Bootstrap measures test-set uncertainty, not training-run variance.",
+    "No per-sample t-test was used; paired McNemar and bootstrap are appropriate.",
+    "No model retraining was performed.",
+    "Test set is synthetic; results should be interpreted in context of label noise."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "afp_csv": "results\\significance\\afp_no_film_predictions.csv",
+  "phobert_csv": "results\\significance\\phobert_predictions.csv",
+  "afp_row_count": 2200,
+  "phobert_row_count": 2200,
+  "afp_unique_ids": 2200,
+  "phobert_unique_ids": 2200,
+  "afp_duplicate_ids": 0,
+  "phobert_duplicate_ids": 0,
+  "missing_in_phobert": 0,
+  "missing_in_afp": 0,
+  "common_id_count": 2200,
+  "gold_label_mismatches": 0,
+  "total_mismatches": 0,
+  "alignment_status": "PASS",
+  "paired_count": 2200
+}
