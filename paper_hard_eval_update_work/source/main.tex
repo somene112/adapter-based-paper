@@ -148,10 +148,15 @@ The random split used in this study contains 7,020 training pairs, 780 validatio
 To assess generated-label reliability, we manually validated 300 samples balanced by generated label (150 contradictory, 150 non-contradictory) and stratified by legal topic and contradiction type across the train, validation, and test splits. Each sample was re-labeled by a human reviewer and assigned a fine-grained quality tag: acceptable, too\_similar, wrong\_label, valid\_exception\_not\_contradiction, temporal\_update\_not\_contradiction, or scope\_narrowing\_not\_contradiction. Among the 300 samples, 226 (75.3\%) were judged acceptable, 31 (10.3\%) were rated too\_similar (near-paraphrase pairs that make annotation trivial), 21 (7.0\%) were marked wrong\_label, 10 (3.3\%) were valid legal exceptions mislabelled as contradictions, 10 (3.3\%) were scope-narrowing cases, and 2 (0.7\%) were temporal updates. Generated labels achieved F1 = 0.8281 against manual labels, while AFP predictions achieved F1 = 0.8249 against manual labels. AFP agreed with the generated label in 299 of 300 samples (99.67\%), suggesting that the model closely follows the synthetic-label distribution. The remaining gap between generated-label F1 and human-label F1 is partly attributable to structured generation noise: 44 of the 150 generated-contradictory pairs were judged non-contradictory by the human reviewer, of which 22 (50\%) were systematic legal-reasoning errors (valid exceptions, temporal updates, scope narrowing) rather than random mislabellings. This dataset is therefore useful for model development but should not be treated as a gold-standard clean benchmark.
 
 \section{Method}
-\subsection{Overview}
-The proposed framework is built around Adapter-based Fusion on Pre-computed embeddings (AFP). Given a pair of provisions $(x^A,x^B)$, each text is encoded into a fixed sentence embedding using \texttt{multilingual-e5-base}. The embedding model is frozen throughout AFP training. The downstream classifier then learns the contradiction relation over the embedding pair.
+\subsection{Task Formulation}
+The model receives pairs $(x_i^A, x_i^B)$ of legal provisions and predicts $y_i \in \{0,1\}$, where $y_i=1$ denotes a contradictory pair and $y_i=0$ a non-contradictory pair. A pair is labeled contradictory only when the two provisions cannot be simultaneously satisfied under the same applicable conditions. The main configuration studied in this paper is AFP-no-FiLM, following the pipeline illustrated in Figure~\ref{fig:overall_framework}: cached embeddings $\rightarrow$ projection $\rightarrow$ early adapter $\rightarrow$ pairwise fusion $\rightarrow$ classifier.
 
-Figure~\ref{fig:overall_framework} summarizes the cached-embedding inference framework used by the AFP-no-FiLM configuration.
+\subsection{Cached Sentence Embedding}
+Each legal provision is encoded once by the frozen \texttt{multilingual-e5-base} encoder:
+\begin{equation}
+    e_i^A = \mathrm{Enc}(x_i^A), \quad e_i^B = \mathrm{Enc}(x_i^B), \quad e_i^A,\, e_i^B \in \mathbb{R}^{d_e}.
+\end{equation}
+The encoder is not fine-tuned during AFP training. Embeddings are pre-computed and cached before relation classification, separating semantic encoding from downstream learning and supporting deployment efficiency.
 
 \begin{figure}[H]
 \centering
@@ -160,57 +165,51 @@ Figure~\ref{fig:overall_framework} summarizes the cached-embedding inference fra
 \label{fig:overall_framework}
 \end{figure}
 
-Let $f_{\theta}$ denote the frozen embedding model. We compute
-\begin{equation}
-    \mathbf{e}_A = \frac{f_{\theta}(x^A)}{\|f_{\theta}(x^A)\|_2}, \qquad
-    \mathbf{e}_B = \frac{f_{\theta}(x^B)}{\|f_{\theta}(x^B)\|_2},
-\end{equation}
-where $\mathbf{e}_A,\mathbf{e}_B \in \mathbb{R}^{d_{\mathrm{ext}}}$ are L2-normalized embeddings.
-
 \subsection{Projection Layer}
-Each external embedding is mapped into a task-specific representation space:
+Each cached embedding is mapped into a task-specific representation space:
 \begin{equation}
-    \mathbf{z} = \phi\left(\operatorname{LN}(\mathbf{W}_p \mathbf{e} + \mathbf{b}_p)\right),
+    z_i^A = \mathrm{GELU}\bigl(\mathrm{LN}(W_p\, e_i^A + b_p)\bigr), \quad
+    z_i^B = \mathrm{GELU}\bigl(\mathrm{LN}(W_p\, e_i^B + b_p)\bigr), \quad
+    z_i^A,\, z_i^B \in \mathbb{R}^{d_m},
 \end{equation}
-where $\mathbf{W}_p \in \mathbb{R}^{d \times d_{\mathrm{ext}}}$, $\operatorname{LN}$ denotes layer normalization, and $\phi$ is the GELU activation. The projection stabilizes the embedding distribution and creates a task-specific space for contradiction classification.
+where $W_p \in \mathbb{R}^{d_m \times d_e}$, $\mathrm{LN}$ denotes layer normalization, and $\mathrm{GELU}$ is the activation. The projection stabilizes the embedding distribution and creates a task-specific space for contradiction classification.
 
-\subsection{Optional FiLM Modulation}
-In AFP Full and AFP-no-Adapter, we apply FiLM-style feature modulation to the projected representation:
-\begin{align}
-    \widetilde{\mathbf{z}} &= \boldsymbol{\gamma}(\mathbf{z}) \odot \mathbf{z} + \boldsymbol{\beta}(\mathbf{z}), \\
-    \mathbf{z}' &= \alpha \mathbf{z} + (1-\alpha)\widetilde{\mathbf{z}}, \qquad \alpha = \sigma(g),
-\end{align}
-where $\boldsymbol{\gamma}(\cdot)$ and $\boldsymbol{\beta}(\cdot)$ are learned affine transformations, $\odot$ denotes element-wise multiplication, and $g$ is a learned scalar gate.
+\subsection{Early Adapter}
+The projected embedding is passed through a lightweight Transformer encoder operating on a single token:
+\begin{equation}
+    h_i^A = \mathrm{Adapter}(z_i^A), \quad h_i^B = \mathrm{Adapter}(z_i^B).
+\end{equation}
+The adapter recombines embedding dimensions in a task-specific manner without relearning language representations. It is included in the main AFP-no-FiLM configuration.
 
-\subsection{Optional Early Adapter}
-In AFP Full and AFP-no-FiLM, the projected representation is passed through a small Transformer encoder operating on a single embedding token:
+\subsection{Pairwise Fusion}
+The adapter outputs are combined into a pairwise relation vector:
 \begin{equation}
-    \mathbf{h} = \operatorname{Adapter}(\mathbf{z} + \mathbf{p}),
+    r_i = [h_i^A;\, h_i^B;\, |h_i^A - h_i^B|;\, h_i^A \odot h_i^B],
 \end{equation}
-where $\mathbf{p}$ is a learned positional vector. The goal of this adapter is not to relearn language representations, but to recombine embedding dimensions in a task-specific manner.
+where $[\cdot\,;\cdot]$ denotes concatenation. The absolute difference captures dimension-wise mismatch and the element-wise product captures alignment between representations. This type of pairwise feature construction follows common matching strategies used in sentence-pair classification.
 
-The main configuration, AFP-no-FiLM, removes FiLM and uses
+\subsection{Classification Objective}
+The relation vector is classified by a two-layer MLP:
 \begin{equation}
-    \mathbf{h} = \operatorname{Adapter}\left(\phi\left(\operatorname{LN}(\mathbf{W}_p\mathbf{e}+\mathbf{b}_p)\right) + \mathbf{p}\right).
+    p_i = \mathrm{softmax}(\mathrm{MLP}(r_i)) \in \mathbb{R}^2,
 \end{equation}
-This configuration is selected because it performs best in the ablation study.
-
-\subsection{Pairwise Fusion and Classification}
-After obtaining representations $\mathbf{h}_A$ and $\mathbf{h}_B$, we construct a pairwise relation vector
+where $p_i^{(c)}$ is the predicted probability for class $c$. The model is trained with cross-entropy loss:
 \begin{equation}
-    \mathbf{r} = [\mathbf{h}_A;\mathbf{h}_B;|\mathbf{h}_A-\mathbf{h}_B|;\mathbf{h}_A \odot \mathbf{h}_B],
-\end{equation}
-where $[\cdot;\cdot]$ denotes concatenation. The classifier predicts
-\begin{equation}
-    p(y=1 \mid x^A,x^B) = \operatorname{softmax}(\operatorname{MLP}(\mathbf{r}))_1.
-\end{equation}
-The model is trained with binary cross-entropy in softmax form:
-\begin{equation}
-    \mathcal{L} = -\frac{1}{N}\sum_{i=1}^{N}\log p(y_i \mid x_i^A,x_i^B).
+    \mathcal{L}
+    = -\frac{1}{N}\sum_{i=1}^{N}
+    \sum_{c \in \{0,1\}} \mathbf{1}[y_i=c]\log p_i^{(c)}.
 \end{equation}
 
-\subsection{Model Variants}
-We evaluate four embedding-fusion configurations. MLP Fusion directly applies pairwise fusion over the original embeddings. AFP Full uses projection, FiLM, Early Adapter, and a fusion head. AFP-no-FiLM removes FiLM but keeps projection and Early Adapter. AFP-no-Adapter removes Early Adapter and keeps projection plus FiLM. This design allows the contribution of each module to be evaluated empirically.
+\subsection{Model Variants and Ablation}
+We define AFP as a family of cached-embedding fusion models. The main configuration reported in this paper is AFP-no-FiLM, while AFP Full and AFP-no-Adapter are included for ablation.
+
+In AFP Full and AFP-no-Adapter, a FiLM-style modulation block~\citep{perez2018film} is applied after the projection layer:
+\begin{equation}
+    \tilde{z} = \alpha\, z + (1-\alpha)\bigl(\gamma(z) \odot z + \beta(z)\bigr), \quad \alpha = \sigma(g),
+\end{equation}
+where $\gamma(\cdot)$ and $\beta(\cdot)$ are learned affine transformations, $g$ is a learned scalar gate, and $\sigma$ is the sigmoid function. This FiLM block is used only in AFP Full and AFP-no-Adapter variants. Since AFP-no-FiLM is the main configuration, FiLM is not part of the main method pipeline. The ablation study evaluates whether FiLM modulation is beneficial.
+
+We evaluate four configurations: MLP Fusion applies pairwise fusion directly over projected embeddings without an adapter; AFP Full uses projection, FiLM, and Early Adapter; AFP-no-FiLM removes FiLM and keeps projection and Early Adapter; AFP-no-Adapter removes the Early Adapter and keeps only projection and FiLM. This design allows the contribution of each component to be evaluated empirically.
 
 \section{Experiments}
 \subsection{Experimental Setup}
