@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 
-\usepackage[T1]{fontenc}
+\usepackage[T5,T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsfonts}
@@ -17,6 +17,8 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{hyperref}
+\newcommand{\viet}[1]{{\fontencoding{T5}\selectfont #1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \hypersetup{
     colorlinks=true,
     linkcolor=blue,
@@ -102,6 +104,31 @@ The unit of text is designed as a relatively self-contained statutory-style prov
 Because large labeled datasets for Vietnamese legal contradiction detection are limited, we use a local LLM to generate controlled synthetic data. The generation process requires the model to produce two Vietnamese legal provisions in a formal legal style, avoid real law numbers or real-world case names, and return a fixed JSON schema. The dataset is balanced between contradictory and non-contradictory labels and covers ten legal topics: constitutional law, administrative law, civil law, criminal law, labor law, land law, commercial law, family and marriage law, environmental law, and tax law.
 
 For contradictory samples, the generator is additionally conditioned on one of five contradiction types: Exception vs. General Rule, Conditional Conflict, Temporal Conflict, Hierarchical Conflict, and Implicit Semantic Conflict. These categories reflect common forms of legal tension involving exceptions, applicability conditions, temporal validity, hierarchy, and implicit semantic inconsistency.
+
+\subsection{Representative Examples and Label Semantics}
+To make the label semantics explicit, Table~\ref{tab:dataset_examples} shows representative examples from the generated dataset and the subsequent validation analysis. The examples illustrate not only clear contradictory and non-contradictory cases, but also legally important boundary cases such as valid exceptions, temporal updates, and overly similar pairs. These boundary cases are included because manual validation and hard evaluation show that they are major sources of label noise and model errors.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Representative examples from the dataset and validation analysis.}
+\label{tab:dataset_examples}
+\begin{tabularx}{\textwidth}{p{0.035\textwidth}p{0.095\textwidth}p{0.13\textwidth}Y Y p{0.04\textwidth}Y}
+\toprule
+ID & Topic & Relation type & Article A & Article B & Lbl. & Comment \\
+\midrule
+E1 & E-trans. & direct conflict & \viet{Hồ sơ về xác nhận thông điệp dữ liệu chỉ được tiếp nhận khi nộp trực tiếp tại trụ sở của tổ chức cung cấp dịch vụ tin cậy.} & \viet{Hồ sơ được tiếp nhận hợp lệ khi gửi qua hệ thống điện tử, dịch vụ bưu chính hoặc nộp trực tiếp; không được từ chối chỉ vì không nộp trực tiếp.} & 1 & The two provisions impose incompatible obligations under the same condition. \\
+E2 & Labor law & compatible clarification & \viet{Người sử dụng lao động có trách nhiệm chuẩn bị hồ sơ thông báo thay đổi ca làm việc và bảo đảm thông tin phản ánh đúng bảng lương, thời giờ làm việc.} & \viet{Cơ quan quản lý lao động cấp huyện kiểm tra tính đầy đủ của giấy tờ và hướng dẫn bổ sung nếu còn thiếu.} & 0 & Article B elaborates Article A without changing its legal effect. \\
+E3 & Admin. law & valid exception & \viet{Người vi phạm quy định về quản lý tài sản công bị xử lý theo quy định chung, bao gồm thu hồi tài sản và phạt tiền, trừ khi có quy định riêng khác.} & \viet{Theo quy định đặc biệt, người vi phạm do sự cố kỹ thuật không gây thiệt hại nghiêm trọng được miễn phạt tiền và chỉ bị cảnh cáo.} & 0 & This is a lawful exception to a general rule, not a contradiction, because both provisions can coexist. \\
+E4 & Social insurance & scope narrowing consistent & \viet{Điều 64 Luật Bảo hiểm xã hội 2024 quy định đối tượng và điều kiện hưởng lương hưu khi nghỉ việc, gồm tuổi và thời gian đóng bảo hiểm.} & \viet{Điều 65 quy định điều kiện hưởng lương hưu với mức thấp hơn cho người suy giảm khả năng lao động hoặc nghỉ hưu sớm.} & 0 & The later or more specific provision updates or narrows the scope, but does not create direct incompatibility. \\
+E5 & Env. law & too similar & \viet{Người sử dụng tài nguyên thiên nhiên phải đánh giá tác động môi trường trước khi khai thác, chế biến hoặc xây dựng có ảnh hưởng đáng kể đến hệ sinh thái.} & \viet{Người khai thác tài nguyên thiên nhiên phải thực hiện đánh giá tác động môi trường trước khi có hoạt động gây ảnh hưởng đáng kể đến hệ sinh thái.} & 0 & This pair was flagged during validation because the two provisions are too similar or insufficiently distinguishable. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The valid-exception and temporal-update examples highlight an important labeling principle used in our revised validation: a provision is not contradictory merely because it narrows, qualifies, or supplements another provision. We label a pair as contradictory only when the two provisions cannot be simultaneously satisfied under the same applicable conditions.
 
 \subsection{Filtering and Leakage Checks}
 Generated samples are filtered through multiple quality checks: valid JSON schema, required fields, non-empty provision text, target length range, valid label, contradiction type consistency, and absence of meta-linguistic artifacts. The data are also checked for duplicate text signatures and sampled Jaccard similarity between train and test splits.
