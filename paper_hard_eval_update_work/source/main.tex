@@ -100,10 +100,13 @@ where $x_i^A$ and $x_i^B$ are two provision-like legal passages. The label $y_i=
 
 The unit of text is designed as a relatively self-contained statutory-style provision. This setting allows a human annotator or model to judge the relationship between two passages without requiring long external context. It also supports controlled evaluation of contradiction types and legal topics.
 
+\subsection{Label Definition and Boundary Cases}
+A pair is labeled $y_i=1$ only when the two provisions cannot be simultaneously satisfied under the same applicable conditions; $y_i=0$ when they can legally coexist, even if one provision qualifies, narrows, supplements, updates, or creates a lawful exception to the other. A valid exception is not treated as a contradiction merely because it narrows or qualifies a general rule. Several legal relations---rule--exception, general--specific, temporal update, scope narrowing, and procedural addition---resemble contradiction at the surface level but remain compatible under the same applicable conditions. Manual validation and hard evaluation show that these boundary cases are an important source of label noise and false-positive model errors in the current dataset.
+
 \subsection{Controlled Synthetic Generation}
 Because large labeled datasets for Vietnamese legal contradiction detection are limited, we use a local LLM to generate controlled synthetic data. The generation process requires the model to produce two Vietnamese legal provisions in a formal legal style, avoid real law numbers or real-world case names, and return a fixed JSON schema. The dataset is balanced between contradictory and non-contradictory labels and covers ten legal topics: constitutional law, administrative law, civil law, criminal law, labor law, land law, commercial law, family and marriage law, environmental law, and tax law.
 
-For contradictory samples, the generator is additionally conditioned on one of five contradiction types: Exception vs. General Rule, Conditional Conflict, Temporal Conflict, Hierarchical Conflict, and Implicit Semantic Conflict. These categories reflect common forms of legal tension involving exceptions, applicability conditions, temporal validity, hierarchy, and implicit semantic inconsistency.
+For contradictory samples, the generator is additionally conditioned on one of five prompting categories: Exception vs.\ General Rule, Conditional Conflict, Temporal Conflict, Hierarchical Conflict, and Implicit Semantic Conflict. These categories reflect common forms of legal tension involving exceptions, applicability conditions, temporal validity, hierarchy, and implicit semantic inconsistency. The revised manual-validation and hard-evaluation analyses distinguish true rule--exception incompatibilities from lawful exceptions that can legally coexist; the latter are treated as non-contradictory boundary cases.
 
 Figure~\ref{fig:data_generation_pipeline} summarizes the controlled generation, filtering, validation, and hard-evaluation pipeline.
 
@@ -114,8 +117,8 @@ Figure~\ref{fig:data_generation_pipeline} summarizes the controlled generation, 
 \label{fig:data_generation_pipeline}
 \end{figure}
 
-\subsection{Representative Examples and Label Semantics}
-To make the label semantics explicit, Table~\ref{tab:dataset_examples} shows representative examples from the generated dataset and the subsequent validation analysis. The examples illustrate not only clear contradictory and non-contradictory cases, but also legally important boundary cases such as valid exceptions, temporal updates, and overly similar pairs. These boundary cases are included because manual validation and hard evaluation show that they are major sources of label noise and model errors.
+\subsection{Representative Dataset Examples}
+Table~\ref{tab:dataset_examples} shows representative examples from the dataset and validation analysis, covering direct contradictions, compatible non-contradictions, valid exceptions, temporal updates, and overly similar pairs.
 
 \begin{table}[H]
 \centering
@@ -378,7 +381,7 @@ Leakage checks found no pair-identifier or exact text-signature overlap in the t
 \subsection{Mixed Hard Evaluation and False-Positive Stress Test}
 \label{subsec:hard_eval}
 
-To complement the original synthetic test evaluation, we constructed a mixed hard evaluation set (\texttt{full\_eval\_300}) designed to probe false-positive behavior under more challenging legal relationships. The set contains 300 clause-pair samples: 180 controlled synthetic samples, 60 synthetic hard-negative stress samples (all-negative), and 60 real legal clause pairs. Labels are balanced, with 150 non-contradictory and 150 contradictory pairs; the positive class is contradiction. This set is intended as a stress test and error-analysis diagnostic, not as the primary benchmark.
+To complement the original synthetic test evaluation, we constructed a mixed hard evaluation set (\texttt{full\_eval\_300}) designed to probe false-positive behavior under more challenging legal relationships. The set contains 300 clause-pair samples: 180 controlled synthetic samples, 60 synthetic hard-negative stress samples (all-negative), and 60 real legal clause pairs. The hard-negative samples intentionally include boundary cases such as valid exceptions, temporal updates, scope-narrowing pairs, and near-duplicate non-contradictions, to test whether the model over-predicts contradiction on legally compatible provisions. Labels are balanced, with 150 non-contradictory and 150 contradictory pairs; the positive class is contradiction. This set is intended as a stress test and error-analysis diagnostic, not as the primary benchmark.
 
 \begin{table}[H]
 \centering
