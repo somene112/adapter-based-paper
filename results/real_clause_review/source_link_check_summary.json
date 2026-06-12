@@ -1,0 +1,10 @@
+{
+  "checked_at_utc": "2026-06-12T10:26:16.527111+00:00",
+  "review_file": "D:\\Nguyen_Duc_Hoang_Phuc\\Lab\\nckh1\\annotation\\real_clause_source_review_working.csv",
+  "url_count": 120,
+  "status_counts": {
+    "ok": 6,
+    "http_error": 114
+  },
+  "note": "Reachability is mechanical metadata only and does not verify legal-text correctness."
+}
