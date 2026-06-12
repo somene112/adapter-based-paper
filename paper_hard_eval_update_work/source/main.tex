@@ -105,6 +105,15 @@ Because large labeled datasets for Vietnamese legal contradiction detection are 
 
 For contradictory samples, the generator is additionally conditioned on one of five contradiction types: Exception vs. General Rule, Conditional Conflict, Temporal Conflict, Hierarchical Conflict, and Implicit Semantic Conflict. These categories reflect common forms of legal tension involving exceptions, applicability conditions, temporal validity, hierarchy, and implicit semantic inconsistency.
 
+Figure~\ref{fig:data_generation_pipeline} summarizes the controlled generation, filtering, validation, and hard-evaluation pipeline.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../../figures/data_generation_pipeline.pdf}
+\caption{Controlled data generation and reliability evaluation pipeline. Candidate legal provision pairs are generated from predefined topics and legal relation types using structured prompts. The generated pairs are filtered through schema validation, length constraints, leak-term checks, deduplication, and leakage scanning before being split into train, validation, and test sets. Manual validation and hard evaluation are then used to quantify label noise and boundary-case errors such as valid exceptions, temporal updates, and near-duplicate non-contradictions.}
+\label{fig:data_generation_pipeline}
+\end{figure}
+
 \subsection{Representative Examples and Label Semantics}
 To make the label semantics explicit, Table~\ref{tab:dataset_examples} shows representative examples from the generated dataset and the subsequent validation analysis. The examples illustrate not only clear contradictory and non-contradictory cases, but also legally important boundary cases such as valid exceptions, temporal updates, and overly similar pairs. These boundary cases are included because manual validation and hard evaluation show that they are major sources of label noise and model errors.
 
@@ -141,6 +150,15 @@ To assess generated-label reliability, we manually validated 300 samples balance
 \section{Method}
 \subsection{Overview}
 The proposed framework is built around Adapter-based Fusion on Pre-computed embeddings (AFP). Given a pair of provisions $(x^A,x^B)$, each text is encoded into a fixed sentence embedding using \texttt{multilingual-e5-base}. The embedding model is frozen throughout AFP training. The downstream classifier then learns the contradiction relation over the embedding pair.
+
+Figure~\ref{fig:overall_framework} summarizes the cached-embedding inference framework used by the AFP-no-FiLM configuration.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{../../figures/overall_framework.pdf}
+\caption{Overall framework of the proposed cached-embedding approach. Each legal provision is encoded once using \texttt{multilingual-e5-base} and stored as a normalized embedding. The AFP-no-FiLM classifier then projects and adapts the cached embeddings, constructs a pairwise relation vector $[h_A; h_B; |h_A-h_B|; h_A \odot h_B]$, and predicts whether the two provisions are contradictory. The framework emphasizes efficient deployment through pre-computed embeddings rather than repeated full Transformer inference for every provision pair.}
+\label{fig:overall_framework}
+\end{figure}
 
 Let $f_{\theta}$ denote the frozen embedding model. We compute
 \begin{equation}
