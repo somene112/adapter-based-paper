@@ -23,13 +23,10 @@ DEFAULT_RESULTS_DIR = REPO_ROOT / "results" / "real_clause_review"
 ORIGINAL_COLUMNS = [
     "id",
     "hard_case_type",
-    "target_label",
     "topic",
-    "suggested_relation_type",
     "text_a",
     "text_b",
     "reason",
-    "source",
     "source_url_a",
     "source_url_b",
     "legal_document_a",
@@ -38,16 +35,23 @@ ORIGINAL_COLUMNS = [
     "article_ref_b",
     "effective_date_a",
     "effective_date_b",
-    "reviewer",
-    "reviewer_confidence",
-    "reviewer_note",
-    "ready_for_eval",
+    "original_target_label",
+    "original_suggested_relation_type",
+    "original_ready_for_eval",
+    "original_reviewer",
+    "original_reviewer_confidence",
+    "original_reviewer_note",
+    "original_source_marker",
 ]
 
 REVIEW_COLUMNS = [
     "source_type",
-    "source_url_a_reachable",
-    "source_url_b_reachable",
+    "automated_url_a_status",
+    "automated_url_b_status",
+    "human_source_url_a_verified",
+    "human_source_url_b_verified",
+    "source_access_evidence_a",
+    "source_access_evidence_b",
     "legal_document_a_verified",
     "legal_document_b_verified",
     "article_ref_a_verified",
@@ -56,11 +60,16 @@ REVIEW_COLUMNS = [
     "text_b_exactness",
     "effective_date_a_verified",
     "effective_date_b_verified",
-    "temporal_overlap_verified",
-    "same_scope_verified",
-    "exception_or_general_specific_checked",
-    "target_label_reviewed",
-    "legal_relation_type_reviewed",
+    "temporal_relationship",
+    "temporal_relationship_reviewed",
+    "scope_relationship",
+    "scope_relationship_reviewed",
+    "exception_general_specific_relationship",
+    "exception_general_specific_reviewed",
+    "final_target_label",
+    "final_legal_relation_type",
+    "label_change_reason",
+    "relation_change_reason",
     "ambiguity_status",
     "source_review_status",
     "legal_review_status",
@@ -73,17 +82,74 @@ REVIEW_COLUMNS = [
 REQUIRED_COLUMNS = ORIGINAL_COLUMNS + REVIEW_COLUMNS
 
 SOURCE_TYPES = {"", "fully_real", "real_modified", "invalid_source"}
-URL_STATUSES = {"pending", "reachable", "unreachable", "redirected", "login_required"}
+AUTOMATED_URL_STATUSES = {
+    "pending",
+    "reachable",
+    "redirected",
+    "access_blocked",
+    "login_required",
+    "unreachable",
+    "network_unavailable",
+    "error",
+}
+HUMAN_URL_VERIFICATION = {"pending", "verified", "mismatch", "unavailable"}
 VERIFICATION_STATUSES = {"pending", "verified", "mismatch", "not_applicable"}
 TEXT_EXACTNESS = {"pending", "exact", "defensible_excerpt", "paraphrase", "mismatch"}
+TEMPORAL_RELATIONSHIPS = {
+    "pending",
+    "simultaneous",
+    "sequential_replacement",
+    "non_overlapping",
+    "not_applicable",
+    "unclear",
+}
+SCOPE_RELATIONSHIPS = {
+    "pending",
+    "overlapping",
+    "narrower_b",
+    "narrower_a",
+    "different_but_related",
+    "disjoint",
+    "unclear",
+}
+EXCEPTION_RELATIONSHIPS = {
+    "pending",
+    "none",
+    "valid_exception",
+    "general_specific",
+    "implementing_guidance",
+    "unclear",
+}
+RELATION_REVIEW_STATUSES = {"pending", "verified", "mismatch"}
 AMBIGUITY_STATUSES = {"pending", "clear", "ambiguous", "insufficient_context"}
 REVIEW_STATUSES = {"pending", "in_review", "passed", "failed"}
 READY_VALUES = {"", "TRUE", "FALSE", "true", "false", "0", "1"}
+FINAL_LABELS = {"", "0", "1"}
 
-ACCEPTABLE_URL_STATUSES = {"reachable", "redirected"}
+LABEL_1_RELATIONS = {
+    "direct_conflict",
+    "permission_prohibition_conflict",
+    "obligation_exemption_conflict",
+    "temporal_conflict",
+    "scope_conflict",
+    "implicit_conflict",
+}
+LABEL_0_RELATIONS = {
+    "compatible_clarification",
+    "valid_exception",
+    "temporal_update_consistent",
+    "scope_narrowing_consistent",
+    "general_specific_consistent",
+    "implementing_guidance",
+    "procedural_addition",
+    "near_duplicate_non_conflict",
+}
+FINAL_RELATIONS = LABEL_0_RELATIONS | LABEL_1_RELATIONS | {""}
+
 ACCEPTABLE_TEXT_EXACTNESS = {"exact", "defensible_excerpt"}
-ACCEPTABLE_EFFECTIVE_DATE = {"verified", "not_applicable"}
-ACCEPTABLE_CONTEXT_CHECK = {"verified", "not_applicable"}
+ACCEPTABLE_DATE_REVIEW = {"verified", "not_applicable"}
+AUTOMATED_DIRECT_PASS = {"reachable", "redirected"}
+AUTOMATED_HUMAN_EVIDENCE_PASS = {"access_blocked", "login_required"}
 
 
 @dataclass
@@ -100,8 +166,12 @@ class ValidationResult:
     failed: int = 0
     rows_below_confidence_080: list[str] = field(default_factory=list)
     unresolved_notes: list[str] = field(default_factory=list)
-    label_distribution: Counter = field(default_factory=Counter)
+    original_label_distribution: Counter = field(default_factory=Counter)
+    final_label_distribution: Counter = field(default_factory=Counter)
+    final_relation_distribution: Counter = field(default_factory=Counter)
     source_type_distribution: Counter = field(default_factory=Counter)
+    automated_url_distribution: Counter = field(default_factory=Counter)
+    human_url_distribution: Counter = field(default_factory=Counter)
     ambiguity_distribution: Counter = field(default_factory=Counter)
     source_review_distribution: Counter = field(default_factory=Counter)
     legal_review_distribution: Counter = field(default_factory=Counter)
@@ -132,8 +202,12 @@ class ValidationResult:
             "ambiguous": self.ambiguous,
             "failed": self.failed,
             "current_gap_to_50": self.current_gap_to_50,
-            "label_distribution": dict(self.label_distribution),
+            "original_label_distribution": dict(self.original_label_distribution),
+            "final_label_distribution": dict(self.final_label_distribution),
+            "final_relation_distribution": dict(self.final_relation_distribution),
             "source_type_distribution": dict(self.source_type_distribution),
+            "automated_url_distribution": dict(self.automated_url_distribution),
+            "human_url_distribution": dict(self.human_url_distribution),
             "ambiguity_distribution": dict(self.ambiguity_distribution),
             "source_review_distribution": dict(self.source_review_distribution),
             "legal_review_distribution": dict(self.legal_review_distribution),
@@ -170,9 +244,101 @@ def parse_confidence(value: str) -> float | None:
         return None
 
 
-def add_blocker(result: ValidationResult, row_id: str, field_name: str, message: str) -> None:
+def add_error(result: ValidationResult, row_id: str, field_name: str, message: str) -> None:
     result.blockers_by_field[field_name] += 1
     result.errors.append(f"{row_id}: {message}")
+
+
+def add_blocker(blockers: list[tuple[str, str]], field_name: str, message: str) -> None:
+    blockers.append((field_name, message))
+
+
+def validate_source_access(row: dict[str, str], side: str, blockers: list[tuple[str, str]]) -> None:
+    automated = (row.get(f"automated_url_{side}_status", "") or "").strip()
+    human = (row.get(f"human_source_url_{side}_verified", "") or "").strip()
+    evidence = (row.get(f"source_access_evidence_{side}", "") or "").strip()
+
+    if human in {"mismatch", "unavailable"}:
+        add_blocker(blockers, f"human_source_url_{side}_verified", f"human source URL {side.upper()} verification failed")
+        return
+    if automated in AUTOMATED_DIRECT_PASS:
+        if human != "verified":
+            add_blocker(blockers, f"human_source_url_{side}_verified", f"human source URL {side.upper()} must still be verified")
+        return
+    if automated in AUTOMATED_HUMAN_EVIDENCE_PASS:
+        if human != "verified":
+            add_blocker(blockers, f"human_source_url_{side}_verified", f"access-blocked URL {side.upper()} needs human verification")
+        if not evidence:
+            add_blocker(blockers, f"source_access_evidence_{side}", f"access-blocked URL {side.upper()} needs evidence")
+        return
+    add_blocker(blockers, f"automated_url_{side}_status", f"automated URL {side.upper()} status does not support final readiness")
+
+
+def label_relation_blockers(row: dict[str, str], blockers: list[tuple[str, str]]) -> None:
+    final_label = row.get("final_target_label", "")
+    final_relation = row.get("final_legal_relation_type", "")
+    original_label = row.get("original_target_label", "")
+    original_relation = row.get("original_suggested_relation_type", "")
+
+    if final_label not in {"0", "1"}:
+        add_blocker(blockers, "final_target_label", "final target label must be explicit 0 or 1")
+        return
+    if final_label == "1" and final_relation not in LABEL_1_RELATIONS:
+        add_blocker(blockers, "final_legal_relation_type", "label 1 requires a normalized conflict relation")
+    if final_label == "0" and final_relation not in LABEL_0_RELATIONS:
+        add_blocker(blockers, "final_legal_relation_type", "label 0 requires a normalized non-conflict relation")
+    if final_label != original_label and not (row.get("label_change_reason") or "").strip():
+        add_blocker(blockers, "label_change_reason", "changed final label requires a reason")
+    if final_relation != original_relation and not (row.get("relation_change_reason") or "").strip():
+        add_blocker(blockers, "relation_change_reason", "changed final relation requires a reason")
+
+
+def relation_semantic_blockers(row: dict[str, str], blockers: list[tuple[str, str]]) -> None:
+    final_label = row.get("final_target_label", "")
+    final_relation = row.get("final_legal_relation_type", "")
+    temporal = row.get("temporal_relationship", "")
+    temporal_reviewed = row.get("temporal_relationship_reviewed", "")
+    scope = row.get("scope_relationship", "")
+    scope_reviewed = row.get("scope_relationship_reviewed", "")
+    exception = row.get("exception_general_specific_relationship", "")
+    exception_reviewed = row.get("exception_general_specific_reviewed", "")
+
+    for field_name, value in [
+        ("temporal_relationship_reviewed", temporal_reviewed),
+        ("scope_relationship_reviewed", scope_reviewed),
+        ("exception_general_specific_reviewed", exception_reviewed),
+    ]:
+        if value != "verified":
+            add_blocker(blockers, field_name, f"{field_name} must be verified")
+
+    if "unclear" in {temporal, scope, exception}:
+        add_blocker(blockers, "relationship_unclear", "unclear temporal/scope/exception relationship cannot be final-ready")
+
+    if final_label == "1":
+        if temporal not in {"simultaneous", "not_applicable"}:
+            add_blocker(blockers, "temporal_relationship", "label 1 conflict requires simultaneous or not-applicable timing")
+        if scope in {"disjoint", "unclear", "pending"}:
+            add_blocker(blockers, "scope_relationship", "label 1 conflict cannot have disjoint/unclear/pending scope")
+        if exception in {"valid_exception", "general_specific", "implementing_guidance", "unclear", "pending"}:
+            add_blocker(blockers, "exception_general_specific_relationship", "lawful exception/general-specific guidance cannot explain away a conflict")
+        return
+
+    if final_relation == "temporal_update_consistent" and temporal not in {"sequential_replacement", "non_overlapping"}:
+        add_blocker(blockers, "temporal_relationship", "temporal_update_consistent needs sequential replacement or non-overlap")
+    if final_relation == "scope_narrowing_consistent" and scope not in {"narrower_a", "narrower_b"}:
+        add_blocker(blockers, "scope_relationship", "scope_narrowing_consistent needs narrower_a or narrower_b")
+    if final_relation == "general_specific_consistent" and exception != "general_specific":
+        add_blocker(blockers, "exception_general_specific_relationship", "general_specific_consistent needs verified general_specific relationship")
+    if final_relation == "valid_exception" and exception != "valid_exception":
+        add_blocker(blockers, "exception_general_specific_relationship", "valid_exception needs verified valid_exception relationship")
+    if final_relation == "implementing_guidance" and exception != "implementing_guidance":
+        add_blocker(blockers, "exception_general_specific_relationship", "implementing_guidance needs verified implementing_guidance relationship")
+    if scope in {"disjoint", "unclear", "pending"}:
+        add_blocker(blockers, "scope_relationship", "label 0 final-ready rows cannot be disjoint, unclear, or pending")
+    if temporal in {"unclear", "pending"}:
+        add_blocker(blockers, "temporal_relationship", "temporal relationship must be reviewed to a non-pending value")
+    if exception in {"unclear", "pending"}:
+        add_blocker(blockers, "exception_general_specific_relationship", "exception/general-specific relationship must be reviewed to a non-pending value")
 
 
 def final_ready_blockers(row: dict[str, str]) -> list[tuple[str, str]]:
@@ -180,39 +346,32 @@ def final_ready_blockers(row: dict[str, str]) -> list[tuple[str, str]]:
 
     def require(field_name: str, allowed: set[str], message: str) -> None:
         if (row.get(field_name, "") or "").strip() not in allowed:
-            blockers.append((field_name, message))
+            add_blocker(blockers, field_name, message)
 
     require("source_type", {"fully_real"}, "source_type must be fully_real")
-    require("source_url_a_reachable", ACCEPTABLE_URL_STATUSES, "URL A must be reachable or a documented redirect")
-    require("source_url_b_reachable", ACCEPTABLE_URL_STATUSES, "URL B must be reachable or a documented redirect")
+    validate_source_access(row, "a", blockers)
+    validate_source_access(row, "b", blockers)
     require("legal_document_a_verified", {"verified"}, "document A must be verified")
     require("legal_document_b_verified", {"verified"}, "document B must be verified")
     require("article_ref_a_verified", {"verified"}, "article reference A must be verified")
     require("article_ref_b_verified", {"verified"}, "article reference B must be verified")
     require("text_a_exactness", ACCEPTABLE_TEXT_EXACTNESS, "text A must be exact or defensible excerpt")
     require("text_b_exactness", ACCEPTABLE_TEXT_EXACTNESS, "text B must be exact or defensible excerpt")
-    require("effective_date_a_verified", ACCEPTABLE_EFFECTIVE_DATE, "effective date A must be verified or not applicable")
-    require("effective_date_b_verified", ACCEPTABLE_EFFECTIVE_DATE, "effective date B must be verified or not applicable")
-    require("temporal_overlap_verified", ACCEPTABLE_CONTEXT_CHECK, "temporal applicability must be reviewed")
-    require("same_scope_verified", {"verified"}, "same-scope applicability must be verified")
-    require(
-        "exception_or_general_specific_checked",
-        ACCEPTABLE_CONTEXT_CHECK,
-        "exception/general-specific relationship must be checked",
-    )
-    require("target_label_reviewed", {"verified"}, "target label must be reviewed")
-    require("legal_relation_type_reviewed", {"verified"}, "relation type must be reviewed")
+    require("effective_date_a_verified", ACCEPTABLE_DATE_REVIEW, "effective date A must be verified or not applicable")
+    require("effective_date_b_verified", ACCEPTABLE_DATE_REVIEW, "effective date B must be verified or not applicable")
+    label_relation_blockers(row, blockers)
+    relation_semantic_blockers(row, blockers)
     require("ambiguity_status", {"clear"}, "ambiguity status must be clear")
     require("source_review_status", {"passed"}, "source review must pass")
     require("legal_review_status", {"passed"}, "legal review must pass")
 
     if not (row.get("final_reviewer") or "").strip():
-        blockers.append(("final_reviewer", "final reviewer must be present"))
+        add_blocker(blockers, "final_reviewer", "final reviewer must be present")
     confidence = parse_confidence(row.get("final_reviewer_confidence", ""))
     if confidence is None or confidence < 0.70:
-        blockers.append(("final_reviewer_confidence", "final reviewer confidence must be numeric and >= 0.70"))
+        add_blocker(blockers, "final_reviewer_confidence", "final reviewer confidence must be numeric and >= 0.70")
     if not (row.get("final_reviewer_note") or "").strip():
-        blockers.append(("final_reviewer_note", "final reviewer note must be nonempty"))
+        add_blocker(blockers, "final_reviewer_note", "final reviewer note must be nonempty")
     return blockers
 
 
@@ -236,8 +395,14 @@ def validate_rows(rows: list[dict[str, str]], fieldnames: Iterable[str] = REQUIR
     for row in rows:
         row_id = (row.get("id") or "<missing-id>").strip()
         ids[row_id] += 1
-        result.label_distribution[row.get("target_label", "") or "missing"] += 1
+        result.original_label_distribution[row.get("original_target_label", "") or "missing"] += 1
+        result.final_label_distribution[row.get("final_target_label", "") or "blank"] += 1
+        result.final_relation_distribution[row.get("final_legal_relation_type", "") or "blank"] += 1
         result.source_type_distribution[row.get("source_type", "") or "blank"] += 1
+        result.automated_url_distribution[row.get("automated_url_a_status", "") or "blank"] += 1
+        result.automated_url_distribution[row.get("automated_url_b_status", "") or "blank"] += 1
+        result.human_url_distribution[row.get("human_source_url_a_verified", "") or "blank"] += 1
+        result.human_url_distribution[row.get("human_source_url_b_verified", "") or "blank"] += 1
         result.ambiguity_distribution[row.get("ambiguity_status", "") or "blank"] += 1
         result.source_review_distribution[row.get("source_review_status", "") or "blank"] += 1
         result.legal_review_distribution[row.get("legal_review_status", "") or "blank"] += 1
@@ -245,21 +410,26 @@ def validate_rows(rows: list[dict[str, str]], fieldnames: Iterable[str] = REQUIR
 
         for column, allowed in [
             ("source_type", SOURCE_TYPES),
-            ("source_url_a_reachable", URL_STATUSES),
-            ("source_url_b_reachable", URL_STATUSES),
+            ("automated_url_a_status", AUTOMATED_URL_STATUSES),
+            ("automated_url_b_status", AUTOMATED_URL_STATUSES),
+            ("human_source_url_a_verified", HUMAN_URL_VERIFICATION),
+            ("human_source_url_b_verified", HUMAN_URL_VERIFICATION),
             ("legal_document_a_verified", VERIFICATION_STATUSES),
             ("legal_document_b_verified", VERIFICATION_STATUSES),
             ("article_ref_a_verified", VERIFICATION_STATUSES),
             ("article_ref_b_verified", VERIFICATION_STATUSES),
             ("effective_date_a_verified", VERIFICATION_STATUSES),
             ("effective_date_b_verified", VERIFICATION_STATUSES),
-            ("temporal_overlap_verified", VERIFICATION_STATUSES),
-            ("same_scope_verified", VERIFICATION_STATUSES),
-            ("exception_or_general_specific_checked", VERIFICATION_STATUSES),
-            ("target_label_reviewed", VERIFICATION_STATUSES),
-            ("legal_relation_type_reviewed", VERIFICATION_STATUSES),
             ("text_a_exactness", TEXT_EXACTNESS),
             ("text_b_exactness", TEXT_EXACTNESS),
+            ("temporal_relationship", TEMPORAL_RELATIONSHIPS),
+            ("temporal_relationship_reviewed", RELATION_REVIEW_STATUSES),
+            ("scope_relationship", SCOPE_RELATIONSHIPS),
+            ("scope_relationship_reviewed", RELATION_REVIEW_STATUSES),
+            ("exception_general_specific_relationship", EXCEPTION_RELATIONSHIPS),
+            ("exception_general_specific_reviewed", RELATION_REVIEW_STATUSES),
+            ("final_target_label", FINAL_LABELS),
+            ("final_legal_relation_type", FINAL_RELATIONS),
             ("ambiguity_status", AMBIGUITY_STATUSES),
             ("source_review_status", REVIEW_STATUSES),
             ("legal_review_status", REVIEW_STATUSES),
@@ -267,12 +437,12 @@ def validate_rows(rows: list[dict[str, str]], fieldnames: Iterable[str] = REQUIR
         ]:
             value = (row.get(column, "") or "").strip()
             if value not in allowed:
-                add_blocker(result, row_id, column, f"{column} has invalid value {value!r}")
+                add_error(result, row_id, column, f"{column} has invalid value {value!r}")
 
-        if row.get("target_label", "") not in {"0", "1"}:
-            add_blocker(result, row_id, "target_label", "target_label must be 0 or 1")
-        if not (row.get("suggested_relation_type") or "").strip():
-            add_blocker(result, row_id, "suggested_relation_type", "relation type must be present")
+        if row.get("original_target_label", "") not in {"0", "1"}:
+            add_error(result, row_id, "original_target_label", "original target label must be 0 or 1")
+        if not (row.get("original_suggested_relation_type") or "").strip():
+            add_error(result, row_id, "original_suggested_relation_type", "original relation type must be present")
 
         for column in [
             "source_url_a",
@@ -285,13 +455,13 @@ def validate_rows(rows: list[dict[str, str]], fieldnames: Iterable[str] = REQUIR
             "text_b",
         ]:
             if not (row.get(column) or "").strip():
-                add_blocker(result, row_id, column, f"{column} must be nonempty")
+                add_error(result, row_id, column, f"{column} must be nonempty")
 
         text_a = normalize_text(row.get("text_a", ""))
         text_b = normalize_text(row.get("text_b", ""))
         if text_a and text_b:
             if text_a == text_b:
-                add_blocker(result, row_id, "text_pair", "text_a and text_b must differ")
+                add_error(result, row_id, "text_pair", "text_a and text_b must differ")
             pair = (text_a, text_b)
             unordered = tuple(sorted(pair))
             pairs[pair].append(row_id)
@@ -299,11 +469,11 @@ def validate_rows(rows: list[dict[str, str]], fieldnames: Iterable[str] = REQUIR
 
         confidence = parse_confidence(row.get("final_reviewer_confidence", ""))
         if row.get("legal_review_status") == "passed" and confidence is None:
-            add_blocker(result, row_id, "final_reviewer_confidence", "confidence must be numeric when legal review passed")
+            add_error(result, row_id, "final_reviewer_confidence", "confidence must be numeric when legal review passed")
         if confidence is not None and confidence < 0.80:
             result.rows_below_confidence_080.append(row_id)
 
-        note = (row.get("final_reviewer_note") or row.get("reviewer_note") or "").lower()
+        note = (row.get("final_reviewer_note") or row.get("original_reviewer_note") or "").lower()
         if any(token in note for token in ["spot-check", "spot check", "to be filled", "verify manually"]):
             result.unresolved_notes.append(row_id)
 
@@ -322,29 +492,29 @@ def validate_rows(rows: list[dict[str, str]], fieldnames: Iterable[str] = REQUIR
             blockers = final_ready_blockers(row)
             if blockers:
                 for field_name, message in blockers:
-                    add_blocker(result, row_id, field_name, f"final-ready gate failed: {message}")
+                    add_error(result, row_id, field_name, f"final-ready gate failed: {message}")
             else:
                 result.final_ready += 1
-        elif row.get("source_type") == "fully_real":
-            blockers = final_ready_blockers({**row, "final_ready_for_eval": "TRUE"})
-            for field_name, _ in blockers:
-                result.blockers_by_field[field_name] += 1
 
     for row_id, count in ids.items():
         if count > 1:
-            add_blocker(result, row_id, "id", f"duplicate id appears {count} times")
+            add_error(result, row_id, "id", f"duplicate id appears {count} times")
 
-    for pair, pair_ids in pairs.items():
+    for _pair, pair_ids in pairs.items():
         if len(pair_ids) > 1:
             result.duplicate_pairs.append(pair_ids)
             result.blockers_by_field["duplicate_pair"] += len(pair_ids)
             result.errors.append(f"duplicate exact pair: {pair_ids}")
 
-    for unordered, pair_ids in unordered_pairs.items():
-        direct_forms = {(
-            normalize_text(row.get("text_a", "")),
-            normalize_text(row.get("text_b", "")),
-        ) for row in rows if row.get("id") in pair_ids}
+    for _unordered, pair_ids in unordered_pairs.items():
+        direct_forms = {
+            (
+                normalize_text(row.get("text_a", "")),
+                normalize_text(row.get("text_b", "")),
+            )
+            for row in rows
+            if row.get("id") in pair_ids
+        }
         if len(pair_ids) > 1 and len(direct_forms) > 1:
             result.reversed_pairs.append(pair_ids)
             result.blockers_by_field["reversed_pair"] += len(pair_ids)
@@ -370,8 +540,12 @@ def write_report(result: ValidationResult, output_path: Path) -> None:
         "",
         "## Distributions",
         "",
-        f"- Labels: {dict(result.label_distribution)}",
+        f"- Original labels: {dict(result.original_label_distribution)}",
+        f"- Final labels: {dict(result.final_label_distribution)}",
+        f"- Final relations: {dict(result.final_relation_distribution)}",
         f"- Source types: {dict(result.source_type_distribution)}",
+        f"- Automated URL statuses: {dict(result.automated_url_distribution)}",
+        f"- Human URL verification: {dict(result.human_url_distribution)}",
         f"- Ambiguity: {dict(result.ambiguity_distribution)}",
         f"- Source review: {dict(result.source_review_distribution)}",
         f"- Legal review: {dict(result.legal_review_distribution)}",
@@ -391,7 +565,7 @@ def write_report(result: ValidationResult, output_path: Path) -> None:
         "",
         ", ".join(result.rows_below_confidence_080) if result.rows_below_confidence_080 else "None",
         "",
-        "## Unresolved Notes",
+        "## Unresolved Candidate Notes",
         "",
         ", ".join(result.unresolved_notes) if result.unresolved_notes else "None",
         "",

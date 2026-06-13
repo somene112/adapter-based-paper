@@ -2,6 +2,8 @@
 
 This directory contains manual review packets for 60 reusable candidates. These packets do not claim verification is complete.
 
+**Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.**
+
 - Working CSV: `../../annotation/real_clause_source_review_working.csv`
 - Review guide: `../../docs/priority9_real_clause_source_review_guide.md`
 - Mechanical link check: `source_link_check.csv`

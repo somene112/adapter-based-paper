@@ -2,12 +2,21 @@
 
 Manual review packet. No checklist item is pre-completed.
 
+**Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.**
+
 ## HV_REAL_031
 
-- Current target label: `0`
-- Current relation type: `non_contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `0`
+- Original suggested relation type: `non_contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.90
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Luật Căn cước
-- Candidate reviewer confidence: 0.90
 
 ### Text A
 
@@ -27,11 +36,11 @@ Manual review packet. No checklist item is pre-completed.
 - Effective date B: 2024-07-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Luat-Can-cuoc-2023-26-2023-QH15-581868.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Một điều quy định nội dung thể hiện trên thẻ, điều còn lại quy định người được cấp thẻ; hai nội dung bổ sung cho nhau, không phủ định nhau.
 
-Current reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
+Original reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
 
 ### Checklist To Complete
 
@@ -41,20 +50,29 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -63,11 +81,12 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -78,10 +97,17 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 
 ## HV_REAL_032
 
-- Current target label: `0`
-- Current relation type: `non_contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `0`
+- Original suggested relation type: `non_contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.88
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Luật Căn cước
-- Candidate reviewer confidence: 0.88
 
 ### Text A
 
@@ -101,11 +127,11 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - Effective date B: 2024-07-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Luat-Can-cuoc-2023-26-2023-QH15-581868.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Một điều xác định người được cấp thẻ, điều còn lại xác định mốc tuổi cấp đổi; hai quy định tương thích trong cùng cơ chế quản lý thẻ căn cước.
 
-Current reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
+Original reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
 
 ### Checklist To Complete
 
@@ -115,20 +141,29 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -137,11 +172,12 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -152,10 +188,17 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 
 ## HV_REAL_033
 
-- Current target label: `1`
-- Current relation type: `contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `1`
+- Original suggested relation type: `contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.86
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Luật Căn cước
-- Candidate reviewer confidence: 0.86
 
 ### Text A
 
@@ -175,11 +218,11 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - Effective date B: 2024-07-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Luat-Can-cuoc-2023-26-2023-QH15-581868.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Luật cũ chỉ đặt trọng tâm cấp thẻ cho công dân từ đủ 14 tuổi; luật mới mở rộng thêm cơ chế cấp thẻ cho công dân dưới 14 tuổi theo nhu cầu.
 
-Current reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
+Original reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
 
 ### Checklist To Complete
 
@@ -189,20 +232,29 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -211,11 +263,12 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -226,10 +279,17 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 
 ## HV_REAL_034
 
-- Current target label: `1`
-- Current relation type: `contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `1`
+- Original suggested relation type: `contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.85
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Kinh doanh bất động sản
-- Candidate reviewer confidence: 0.85
 
 ### Text A
 
@@ -249,11 +309,11 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - Effective date B: 2024-08-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Bat-dong-san/Luat-Kinh-doanh-bat-dong-san-29-2023-QH15-530116.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Luật cũ dùng điều kiện vốn pháp định tối thiểu 20 tỷ đồng; luật mới chuyển sang điều kiện về loại chủ thể, ngành nghề và tỷ lệ vốn chủ sở hữu theo dự án.
 
-Current reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
+Original reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
 
 ### Checklist To Complete
 
@@ -263,20 +323,29 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -285,11 +354,12 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -300,10 +370,17 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 
 ## HV_REAL_035
 
-- Current target label: `0`
-- Current relation type: `non_contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `0`
+- Original suggested relation type: `non_contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.90
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Kinh doanh bất động sản
-- Candidate reviewer confidence: 0.90
 
 ### Text A
 
@@ -323,11 +400,11 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - Effective date B: 2024-08-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Bat-dong-san/Luat-Kinh-doanh-bat-dong-san-29-2023-QH15-530116.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Điều 9 nêu điều kiện chủ thể được kinh doanh, Điều 10 nêu hình thức và phạm vi hoạt động; hai điều cùng hệ thống và bổ sung cho nhau.
 
-Current reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
+Original reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
 
 ### Checklist To Complete
 
@@ -337,20 +414,29 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -359,11 +445,12 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -374,10 +461,17 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 
 ## HV_REAL_036
 
-- Current target label: `0`
-- Current relation type: `non_contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `0`
+- Original suggested relation type: `non_contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.86
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Kinh doanh bất động sản
-- Candidate reviewer confidence: 0.86
 
 ### Text A
 
@@ -397,11 +491,11 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - Effective date B: 2024-08-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Bat-dong-san/Luat-Kinh-doanh-bat-dong-san-29-2023-QH15-530116.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Hai điều cùng điều chỉnh nhóm hợp đồng kinh doanh bất động sản; một điều quy định loại/hình thức hợp đồng, điều kia quy định cách sử dụng hợp đồng nên không xung đột.
 
-Current reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
+Original reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
 
 ### Checklist To Complete
 
@@ -411,20 +505,29 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -433,11 +536,12 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -448,10 +552,17 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 
 ## HV_REAL_037
 
-- Current target label: `1`
-- Current relation type: `contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `1`
+- Original suggested relation type: `contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.83
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Giao dịch điện tử
-- Candidate reviewer confidence: 0.83
 
 ### Text A
 
@@ -471,11 +582,11 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - Effective date B: 2024-07-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-Giao-dich-dien-tu-2023-20-2023-QH15-513347.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Luật cũ mô tả phạm vi theo lĩnh vực và liệt kê nhiều loại giao dịch bị loại trừ; luật mới tái định nghĩa phạm vi rộng hơn theo việc thực hiện giao dịch bằng phương tiện điện tử.
 
-Current reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
+Original reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
 
 ### Checklist To Complete
 
@@ -485,20 +596,29 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -507,11 +627,12 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -522,10 +643,17 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 
 ## HV_REAL_038
 
-- Current target label: `0`
-- Current relation type: `non_contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `0`
+- Original suggested relation type: `non_contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.88
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Giao dịch điện tử
-- Candidate reviewer confidence: 0.88
 
 ### Text A
 
@@ -545,11 +673,11 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - Effective date B: 2024-07-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-Giao-dich-dien-tu-2023-20-2023-QH15-513347.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Một điều khẳng định giá trị pháp lý cơ bản của thông điệp dữ liệu, điều kia quy định điều kiện sử dụng làm chứng cứ; hai quy định bổ sung cho nhau.
 
-Current reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
+Original reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
 
 ### Checklist To Complete
 
@@ -559,20 +687,29 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -581,11 +718,12 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -596,10 +734,17 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 
 ## HV_REAL_039
 
-- Current target label: `1`
-- Current relation type: `contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `1`
+- Original suggested relation type: `contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.88
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Bảo hiểm xã hội
-- Candidate reviewer confidence: 0.88
 
 ### Text A
 
@@ -619,11 +764,11 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - Effective date B: 2025-07-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Bao-hiem/Luat-Bao-hiem-xa-hoi-2024-557190.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Luật cũ đặt điều kiện thời gian đóng tối thiểu 20 năm; luật mới giảm điều kiện tối thiểu xuống 15 năm trong quy định hưởng lương hưu.
 
-Current reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
+Original reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
 
 ### Checklist To Complete
 
@@ -633,20 +778,29 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -655,11 +809,12 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -670,10 +825,17 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 
 ## HV_REAL_040
 
-- Current target label: `0`
-- Current relation type: `non_contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `0`
+- Original suggested relation type: `non_contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.90
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Bảo hiểm xã hội
-- Candidate reviewer confidence: 0.90
 
 ### Text A
 
@@ -693,11 +855,11 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - Effective date B: 2025-07-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Bao-hiem/Luat-Bao-hiem-xa-hoi-2024-557190.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Một điều xác định đối tượng tham gia, điều kia quy định trách nhiệm của người sử dụng lao động; hai nội dung tương thích và không phủ định nhau.
 
-Current reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
+Original reviewer note: AI-assisted real-clause extension; source URLs included; spot-check exact article wording before final paper reporting.
 
 ### Checklist To Complete
 
@@ -707,20 +869,29 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -729,11 +900,12 @@ Current reviewer note: AI-assisted real-clause extension; source URLs included; 
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:

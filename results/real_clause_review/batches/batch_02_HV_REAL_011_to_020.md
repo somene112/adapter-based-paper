@@ -2,12 +2,21 @@
 
 Manual review packet. No checklist item is pre-completed.
 
+**Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.**
+
 ## HV_REAL_011
 
-- Current target label: `1`
-- Current relation type: `contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `1`
+- Original suggested relation type: `contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.80
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Luật Đất đai
-- Candidate reviewer confidence: 0.80
 
 ### Text A
 
@@ -27,11 +36,11 @@ Manual review packet. No checklist item is pre-completed.
 - Effective date B: 2024-08-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Bat-dong-san/Luat-Dat-dai-2024-31-2024-QH15-523642.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Luật cũ đặt cơ chế khung giá đất do Chính phủ ban hành định kỳ 05 năm; luật mới chuyển trọng tâm sang bảng giá đất cấp tỉnh và cơ chế cập nhật hằng năm.
 
-Current reviewer note: Temporal semantic conflict on land-price mechanism; source URLs included; verify exact amended effective date if required by the paper.
+Original reviewer note: Temporal semantic conflict on land-price mechanism; source URLs included; verify exact amended effective date if required by the paper.
 
 ### Checklist To Complete
 
@@ -41,20 +50,29 @@ Current reviewer note: Temporal semantic conflict on land-price mechanism; sourc
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -63,11 +81,12 @@ Current reviewer note: Temporal semantic conflict on land-price mechanism; sourc
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -78,10 +97,17 @@ Current reviewer note: Temporal semantic conflict on land-price mechanism; sourc
 
 ## HV_REAL_012
 
-- Current target label: `0`
-- Current relation type: `non_contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `0`
+- Original suggested relation type: `non_contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.88
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Luật Đất đai
-- Candidate reviewer confidence: 0.88
 
 ### Text A
 
@@ -101,11 +127,11 @@ Current reviewer note: Temporal semantic conflict on land-price mechanism; sourc
 - Effective date B: 2024-08-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Bat-dong-san/Luat-Dat-dai-2024-31-2024-QH15-523642.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Cả hai quy định đều ghi nhận thời hạn giao đất hoặc công nhận quyền sử dụng đất nông nghiệp cho chủ thể trực tiếp sản xuất nông nghiệp là 50 năm và cho phép tiếp tục sử dụng khi hết thời hạn nếu có nhu cầu.
 
-Current reviewer note: Temporal non-contradiction; same core duration preserved across replacement law; source URLs included.
+Original reviewer note: Temporal non-contradiction; same core duration preserved across replacement law; source URLs included.
 
 ### Checklist To Complete
 
@@ -115,20 +141,29 @@ Current reviewer note: Temporal non-contradiction; same core duration preserved 
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -137,11 +172,12 @@ Current reviewer note: Temporal non-contradiction; same core duration preserved 
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -152,10 +188,17 @@ Current reviewer note: Temporal non-contradiction; same core duration preserved 
 
 ## HV_REAL_013
 
-- Current target label: `0`
-- Current relation type: `non_contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `0`
+- Original suggested relation type: `non_contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.93
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Luật Đất đai
-- Candidate reviewer confidence: 0.93
 
 ### Text A
 
@@ -175,11 +218,11 @@ Current reviewer note: Temporal non-contradiction; same core duration preserved 
 - Effective date B: 2024-08-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Bat-dong-san/Luat-Dat-dai-2024-31-2024-QH15-523642.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Đoạn thứ nhất nêu nguyên tắc sở hữu toàn dân và Nhà nước đại diện chủ sở hữu; đoạn thứ hai liệt kê một số quyền của Nhà nước với tư cách đại diện chủ sở hữu, nên hai đoạn bổ sung cho nhau.
 
-Current reviewer note: Same-document non-contradiction; principle and state-owner powers are compatible.
+Original reviewer note: Same-document non-contradiction; principle and state-owner powers are compatible.
 
 ### Checklist To Complete
 
@@ -189,20 +232,29 @@ Current reviewer note: Same-document non-contradiction; principle and state-owne
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -211,11 +263,12 @@ Current reviewer note: Same-document non-contradiction; principle and state-owne
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -226,10 +279,17 @@ Current reviewer note: Same-document non-contradiction; principle and state-owne
 
 ## HV_REAL_014
 
-- Current target label: `0`
-- Current relation type: `non_contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `0`
+- Original suggested relation type: `non_contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.92
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Luật Đất đai
-- Candidate reviewer confidence: 0.92
 
 ### Text A
 
@@ -249,11 +309,11 @@ Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản 
 - Effective date B: 2024-08-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Bat-dong-san/Luat-Dat-dai-2024-31-2024-QH15-523642.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Một đoạn định nghĩa giá trị pháp lý của Giấy chứng nhận, đoạn còn lại nêu điều kiện và nguyên tắc cấp Giấy chứng nhận; hai đoạn có quan hệ bổ sung, không mâu thuẫn.
 
-Current reviewer note: Same-document non-contradiction; certificate definition and issuance rule are complementary.
+Original reviewer note: Same-document non-contradiction; certificate definition and issuance rule are complementary.
 
 ### Checklist To Complete
 
@@ -263,20 +323,29 @@ Current reviewer note: Same-document non-contradiction; certificate definition a
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -285,11 +354,12 @@ Current reviewer note: Same-document non-contradiction; certificate definition a
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -300,10 +370,17 @@ Current reviewer note: Same-document non-contradiction; certificate definition a
 
 ## HV_REAL_015
 
-- Current target label: `1`
-- Current relation type: `contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `1`
+- Original suggested relation type: `contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.85
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Luật Căn cước
-- Candidate reviewer confidence: 0.85
 
 ### Text A
 
@@ -323,11 +400,11 @@ Công dân Việt Nam từ đủ 14 tuổi được cấp thẻ Căn cước cô
 - Effective date B: 2024-07-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Luat-Can-cuoc-26-2023-QH15-552422.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Luật cũ chỉ ghi nhận cấp thẻ căn cước công dân cho công dân Việt Nam từ đủ 14 tuổi; luật mới mở rộng thêm trường hợp công dân Việt Nam dưới 14 tuổi được cấp thẻ căn cước theo nhu cầu.
 
-Current reviewer note: Temporal semantic conflict on age scope for identity-card issuance; source URLs included.
+Original reviewer note: Temporal semantic conflict on age scope for identity-card issuance; source URLs included.
 
 ### Checklist To Complete
 
@@ -337,20 +414,29 @@ Current reviewer note: Temporal semantic conflict on age scope for identity-card
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -359,11 +445,12 @@ Current reviewer note: Temporal semantic conflict on age scope for identity-card
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -374,10 +461,17 @@ Current reviewer note: Temporal semantic conflict on age scope for identity-card
 
 ## HV_REAL_016
 
-- Current target label: `1`
-- Current relation type: `contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `1`
+- Original suggested relation type: `contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.82
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Luật Doanh nghiệp/Thương mại
-- Candidate reviewer confidence: 0.82
 
 ### Text A
 
@@ -397,11 +491,11 @@ Current reviewer note: Temporal semantic conflict on age scope for identity-card
 - Effective date B: 2025-01-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Bat-dong-san/Luat-Kinh-doanh-bat-dong-san-29-2023-QH15-530116.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Luật cũ đặt điều kiện vốn pháp định không thấp hơn 20 tỷ đồng; luật mới không còn quy định điều kiện vốn pháp định theo cách này mà chuyển sang điều kiện tổ chức và ngành nghề kinh doanh.
 
-Current reviewer note: Temporal semantic conflict on business-condition design; verify current amended effective date if needed.
+Original reviewer note: Temporal semantic conflict on business-condition design; verify current amended effective date if needed.
 
 ### Checklist To Complete
 
@@ -411,20 +505,29 @@ Current reviewer note: Temporal semantic conflict on business-condition design; 
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -433,11 +536,12 @@ Current reviewer note: Temporal semantic conflict on business-condition design; 
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -448,10 +552,17 @@ Current reviewer note: Temporal semantic conflict on business-condition design; 
 
 ## HV_REAL_017
 
-- Current target label: `1`
-- Current relation type: `contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `1`
+- Original suggested relation type: `contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.78
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Luật Môi trường
-- Candidate reviewer confidence: 0.78
 
 ### Text A
 
@@ -471,11 +582,11 @@ Current reviewer note: Temporal semantic conflict on business-condition design; 
 - Effective date B: 2022-01-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Tai-nguyen-Moi-truong/Luat-so-72-2020-QH14-Bao-ve-moi-truong-2020-431147.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Luật cũ xác định đối tượng đánh giá tác động môi trường theo thẩm quyền quyết định chủ trương đầu tư, vị trí và nguy cơ tác động; luật mới chuyển sang phân loại theo nhóm dự án đầu tư và tiêu chí tại Điều 28.
 
-Current reviewer note: Temporal semantic conflict/major reclassification of EIA subjects; source URLs included; human legal spot-check recommended.
+Original reviewer note: Temporal semantic conflict/major reclassification of EIA subjects; source URLs included; human legal spot-check recommended.
 
 ### Checklist To Complete
 
@@ -485,20 +596,29 @@ Current reviewer note: Temporal semantic conflict/major reclassification of EIA 
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -507,11 +627,12 @@ Current reviewer note: Temporal semantic conflict/major reclassification of EIA 
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -522,10 +643,17 @@ Current reviewer note: Temporal semantic conflict/major reclassification of EIA 
 
 ## HV_REAL_018
 
-- Current target label: `0`
-- Current relation type: `non_contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `0`
+- Original suggested relation type: `non_contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.95
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Luật Dân sự
-- Candidate reviewer confidence: 0.95
 
 ### Text A
 
@@ -545,11 +673,11 @@ Hợp đồng là sự thỏa thuận giữa các bên về việc xác lập, t
 - Effective date B: 2017-01-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Bo-luat-dan-su-2015-296215.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Một đoạn định nghĩa hợp đồng, đoạn còn lại quy định quyền thỏa thuận nội dung hợp đồng và các nội dung có thể có; hai đoạn bổ sung cho nhau.
 
-Current reviewer note: Same-document non-contradiction; definition and content clause are complementary.
+Original reviewer note: Same-document non-contradiction; definition and content clause are complementary.
 
 ### Checklist To Complete
 
@@ -559,20 +687,29 @@ Current reviewer note: Same-document non-contradiction; definition and content c
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -581,11 +718,12 @@ Current reviewer note: Same-document non-contradiction; definition and content c
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -596,10 +734,17 @@ Current reviewer note: Same-document non-contradiction; definition and content c
 
 ## HV_REAL_019
 
-- Current target label: `0`
-- Current relation type: `non_contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `0`
+- Original suggested relation type: `non_contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.94
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Luật Hình sự
-- Candidate reviewer confidence: 0.94
 
 ### Text A
 
@@ -619,11 +764,11 @@ Current reviewer note: Same-document non-contradiction; definition and content c
 - Effective date B: 2018-01-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Trach-nhiem-hinh-su/Bo-luat-hinh-su-2015-296661.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Một đoạn định nghĩa khái niệm tội phạm, đoạn còn lại phân loại tội phạm theo tính chất và mức độ nguy hiểm cho xã hội; hai quy định không xung đột.
 
-Current reviewer note: Same-document non-contradiction; concept and classification are complementary.
+Original reviewer note: Same-document non-contradiction; concept and classification are complementary.
 
 ### Checklist To Complete
 
@@ -633,20 +778,29 @@ Current reviewer note: Same-document non-contradiction; concept and classificati
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -655,11 +809,12 @@ Current reviewer note: Same-document non-contradiction; concept and classificati
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:
@@ -670,10 +825,17 @@ Current reviewer note: Same-document non-contradiction; concept and classificati
 
 ## HV_REAL_020
 
-- Current target label: `1`
-- Current relation type: `contradiction`
+> Warning: The original candidate `ready_for_eval` flag is not Priority 9 final readiness.
+
+### Original Candidate Decision
+
+- Original target label: `1`
+- Original suggested relation type: `contradiction`
+- Original ready_for_eval: `TRUE`
+- Original reviewer: NDHP
+- Original reviewer confidence: 0.85
+- Original source marker: `official_legal_text_ai_assisted_verified_url`
 - Topic: Luật Lao động
-- Candidate reviewer confidence: 0.85
 
 ### Text A
 
@@ -693,11 +855,11 @@ Current reviewer note: Same-document non-contradiction; concept and classificati
 - Effective date B: 2021-01-01
 - Source URL B: https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Bo-Luat-lao-dong-2019-333670.aspx
 
-### Current Rationale
+### Current Candidate Rationale
 
 Reason: Luật cũ quy định tuổi nghỉ hưu trong điều kiện bình thường là nam đủ 60 tuổi, nữ đủ 55 tuổi; luật mới thay bằng lộ trình tăng tuổi nghỉ hưu lên 62 tuổi với nam và 60 tuổi với nữ.
 
-Current reviewer note: Temporal semantic conflict on normal retirement age; source URLs included; human spot-check recommended.
+Original reviewer note: Temporal semantic conflict on normal retirement age; source URLs included; human spot-check recommended.
 
 ### Checklist To Complete
 
@@ -707,20 +869,29 @@ Current reviewer note: Temporal semantic conflict on normal retirement age; sour
 - [ ] Does text B match the cited article?
 - [ ] Are article references correct?
 - [ ] Are effective dates correct and relevant?
-- [ ] Were both provisions simultaneously applicable?
-- [ ] Is one provision a lawful exception or specific rule?
+- [ ] What is the temporal relationship?
+- [ ] What is the scope relationship?
+- [ ] Is one provision a lawful exception, specific rule, or implementing guidance?
 - [ ] Can both provisions legally coexist?
-- [ ] Is the target label correct under the Priority 7 rule?
-- [ ] Is the legal relation type precise?
+- [ ] Is the final target label correct under the Priority 7 rule?
+- [ ] Is the final legal relation type precise and normalized?
 - [ ] Is external context missing?
 - [ ] Final confidence?
 - [ ] Main-set or ambiguous/excluded?
 
-### Blank Final Decision Fields
+### Blank Final Human-Reviewed Decision
 
+- final_target_label:
+- final_legal_relation_type:
+- label_change_reason:
+- relation_change_reason:
 - source_type:
-- source_url_a_reachable:
-- source_url_b_reachable:
+- automated_url_a_status:
+- automated_url_b_status:
+- human_source_url_a_verified:
+- human_source_url_b_verified:
+- source_access_evidence_a:
+- source_access_evidence_b:
 - legal_document_a_verified:
 - legal_document_b_verified:
 - article_ref_a_verified:
@@ -729,11 +900,12 @@ Current reviewer note: Temporal semantic conflict on normal retirement age; sour
 - text_b_exactness:
 - effective_date_a_verified:
 - effective_date_b_verified:
-- temporal_overlap_verified:
-- same_scope_verified:
-- exception_or_general_specific_checked:
-- target_label_reviewed:
-- legal_relation_type_reviewed:
+- temporal_relationship:
+- temporal_relationship_reviewed:
+- scope_relationship:
+- scope_relationship_reviewed:
+- exception_general_specific_relationship:
+- exception_general_specific_reviewed:
 - ambiguity_status:
 - source_review_status:
 - legal_review_status:

@@ -8,12 +8,24 @@
   "ambiguous": 0,
   "failed": 0,
   "current_gap_to_50": 50,
-  "label_distribution": {
+  "original_label_distribution": {
     "1": 29,
     "0": 31
   },
+  "final_label_distribution": {
+    "blank": 60
+  },
+  "final_relation_distribution": {
+    "blank": 60
+  },
   "source_type_distribution": {
     "blank": 60
+  },
+  "automated_url_distribution": {
+    "pending": 120
+  },
+  "human_url_distribution": {
+    "pending": 120
   },
   "ambiguity_distribution": {
     "pending": 60

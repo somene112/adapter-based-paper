@@ -9,6 +9,8 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
+import tempfile
 from pathlib import Path
 
 from validate_real_clause_source_review import (
@@ -54,8 +56,8 @@ def row_to_main(row: dict[str, str]) -> dict[str, str]:
         "id": row["id"],
         "text_a": row["text_a"],
         "text_b": row["text_b"],
-        "target_label": row["target_label"],
-        "legal_relation_type": row["suggested_relation_type"],
+        "target_label": row["final_target_label"],
+        "legal_relation_type": row["final_legal_relation_type"],
         "topic": row["topic"],
         "reason": row["reason"],
         "source_url_a": row["source_url_a"],
@@ -97,6 +99,32 @@ def write_csv(path: Path, rows: list[dict[str, str]], fieldnames: list[str]) -> 
         writer.writerows(rows)
 
 
+def validate_main_rows(path: Path, min_count: int) -> None:
+    rows, fieldnames = read_rows(path)
+    if fieldnames != MAIN_COLUMNS:
+        raise ValueError("promoted main CSV schema mismatch")
+    if len(rows) < min_count:
+        raise ValueError("promoted main CSV has fewer than the required rows")
+    ids = [row["id"] for row in rows]
+    if len(ids) != len(set(ids)):
+        raise ValueError("promoted main CSV has duplicate IDs")
+    for row in rows:
+        if row["source_type"] != "fully_real" or row["ready_for_eval"] != "TRUE":
+            raise ValueError(f"promoted row {row['id']} is not fully_real and ready")
+
+
+def split_rows(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+    promoted: list[dict[str, str]] = []
+    excluded: list[dict[str, str]] = []
+    for row in rows:
+        blockers = final_ready_blockers(row)
+        if is_true(row.get("final_ready_for_eval", "")) and not blockers:
+            promoted.append(row_to_main(row))
+        else:
+            excluded.append({**row, "exclusion_reason": exclusion_reason(row)})
+    return promoted, excluded
+
+
 def promote(
     review_file: Path,
     main_out: Path,
@@ -106,47 +134,71 @@ def promote(
 ) -> tuple[dict, int]:
     rows, fieldnames = read_rows(review_file)
     validation = validate_rows(rows, fieldnames)
+    results_dir.mkdir(parents=True, exist_ok=True)
+
     if validation.errors:
         summary = {
             "status": "INVALID_REVIEW_FILE",
+            "review_file": str(review_file),
             "promoted_rows": 0,
             "ambiguous_or_excluded_rows": 0,
+            "canonical_main_preserved": main_out.exists(),
+            "canonical_ambiguous_preserved": ambiguous_out.exists(),
             "errors": validation.errors,
         }
+        (results_dir / "promotion_summary.json").write_text(
+            json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
         return summary, 2
 
-    promoted: list[dict[str, str]] = []
-    ambiguous: list[dict[str, str]] = []
-    ambiguous_columns = fieldnames + ["exclusion_reason"]
+    promoted, excluded = split_rows(rows)
+    preview_main = results_dir / "promotable_preview.csv"
+    preview_excluded = results_dir / "excluded_preview.csv"
+    excluded_columns = fieldnames + ["exclusion_reason"]
+    write_csv(preview_main, promoted, MAIN_COLUMNS)
+    write_csv(preview_excluded, excluded, excluded_columns)
 
-    for row in rows:
-        blockers = final_ready_blockers(row)
-        if is_true(row.get("final_ready_for_eval", "")) and not blockers:
-            promoted.append(row_to_main(row))
-        else:
-            ambiguous.append({**row, "exclusion_reason": exclusion_reason(row)})
-
-    write_csv(main_out, promoted, MAIN_COLUMNS)
-    write_csv(ambiguous_out, ambiguous, ambiguous_columns)
-
-    status = "PROMOTED_READY_SET" if len(promoted) >= min_count else "BLOCKED_INSUFFICIENT_VERIFIED_REAL_CLAUSES"
+    blocked = len(promoted) < min_count
     summary = {
-        "status": status,
+        "status": "BLOCKED_INSUFFICIENT_VERIFIED_REAL_CLAUSES" if blocked else "PROMOTED_READY_SET",
         "review_file": str(review_file),
         "main_output": str(main_out),
         "ambiguous_output": str(ambiguous_out),
+        "promotable_preview": str(preview_main),
+        "excluded_preview": str(preview_excluded),
         "total_rows": len(rows),
         "promoted_rows": len(promoted),
-        "ambiguous_or_excluded_rows": len(ambiguous),
+        "ambiguous_or_excluded_rows": len(excluded),
         "minimum_required": min_count,
         "gap_to_50": max(0, min_count - len(promoted)),
+        "canonical_main_preserved": blocked and main_out.exists(),
+        "canonical_ambiguous_preserved": blocked and ambiguous_out.exists(),
     }
-    results_dir.mkdir(parents=True, exist_ok=True)
+
+    if blocked:
+        (results_dir / "promotion_summary.json").write_text(
+            json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        return summary, 1
+
+    main_out.parent.mkdir(parents=True, exist_ok=True)
+    ambiguous_out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="real_clause_promotion_", dir=str(main_out.parent)) as temp_dir:
+        temp_main = Path(temp_dir) / main_out.name
+        temp_ambiguous = Path(temp_dir) / ambiguous_out.name
+        write_csv(temp_main, promoted, MAIN_COLUMNS)
+        write_csv(temp_ambiguous, excluded, excluded_columns)
+        validate_main_rows(temp_main, min_count)
+        os.replace(temp_main, main_out)
+        os.replace(temp_ambiguous, ambiguous_out)
+
     (results_dir / "promotion_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    return summary, 0 if len(promoted) >= min_count else 1
+    return summary, 0
 
 
 def main() -> int:

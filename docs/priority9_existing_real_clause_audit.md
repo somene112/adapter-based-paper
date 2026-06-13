@@ -253,3 +253,17 @@ These 60 rows are reusable as candidates for a future Priority 9 set, but not as
 ## Conclusion
 
 The repository contains useful real-clause candidate material, but not a verified 50-row fully-real evaluation set. Priority 9 is blocked before dataset construction, QA implementation, model evaluation, paper integration, and PR creation.
+
+## Review Workflow Safety Update
+
+The review workflow now separates original candidate metadata from final human-reviewed decisions. Original labels, relation suggestions, candidate reviewer fields, source marker, and the original `ready_for_eval` flag are preserved under `original_*` columns. The original candidate `ready_for_eval=TRUE` flag is not Priority 9 final readiness.
+
+Final readiness is represented only by `final_ready_for_eval`, which remains `FALSE` for all 60 rows until explicit source and legal review is complete. Promotion uses `final_target_label` and `final_legal_relation_type`, never the original candidate label or broad `contradiction` / `non_contradiction` values.
+
+The URL checker records HTTP 401/403 as automated `access_blocked` metadata. This means automated access was blocked; it does not prove a legal source is invalid. A source can pass only when human source verification is recorded, and access-blocked or login-required sources also need explicit source-access evidence.
+
+Temporal and scope review are relation-aware. The workflow records relationship values separately from their review status, so a valid exception, a general-specific relationship, a scope-narrowing relation, or sequential temporal replacement can be reviewed without forcing every row into an identical-scope/simultaneous-applicability model.
+
+Promotion is transactional. While fewer than 50 rows pass all gates, the script writes preview files under `results/real_clause_review/` and preserves any canonical annotation outputs. Canonical `annotation/real_clause_sanity_set.csv` and `annotation/real_clause_ambiguous_candidates.csv` are written only after at least 50 rows pass explicit review and temporary outputs validate.
+
+Priority 9 remains blocked at zero verified fully-real rows.

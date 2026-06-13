@@ -33,6 +33,20 @@ def read_urls(path: Path) -> list[tuple[str, str, str]]:
     return urls
 
 
+def status_from_http_error(code: int) -> str:
+    if code in {401, 403}:
+        return "access_blocked"
+    if code == 407:
+        return "login_required"
+    if code == 404:
+        return "unreachable"
+    return "error"
+
+
+def response_status(url: str, final_url: str) -> str:
+    return "redirected" if final_url.rstrip("/") != url.rstrip("/") else "reachable"
+
+
 def check_url(url: str, timeout: float, retries: int, backoff: float) -> dict[str, str | int | bool]:
     last_error = ""
     for attempt in range(retries + 1):
@@ -41,7 +55,7 @@ def check_url(url: str, timeout: float, retries: int, backoff: float) -> dict[st
             with urlopen(request, timeout=timeout) as response:
                 final_url = response.geturl()
                 return {
-                    "status": "ok",
+                    "automated_status": response_status(url, final_url),
                     "http_status": response.status,
                     "final_url": final_url,
                     "redirected": final_url.rstrip("/") != url.rstrip("/"),
@@ -49,33 +63,33 @@ def check_url(url: str, timeout: float, retries: int, backoff: float) -> dict[st
                     "error": "",
                 }
         except HTTPError as exc:
-            if exc.code in {403, 405}:
+            if exc.code == 405:
                 try:
                     request = Request(url, method="GET", headers={"User-Agent": USER_AGENT, "Range": "bytes=0-0"})
                     with urlopen(request, timeout=timeout) as response:
                         final_url = response.geturl()
                         return {
-                            "status": "ok",
+                            "automated_status": response_status(url, final_url),
                             "http_status": response.status,
                             "final_url": final_url,
                             "redirected": final_url.rstrip("/") != url.rstrip("/"),
                             "error_type": "",
                             "error": "",
                         }
+                except HTTPError as get_exc:
+                    return {
+                        "automated_status": status_from_http_error(get_exc.code),
+                        "http_status": get_exc.code,
+                        "final_url": url,
+                        "redirected": False,
+                        "error_type": type(get_exc).__name__,
+                        "error": str(get_exc)[:300],
+                    }
                 except Exception as get_exc:  # noqa: BLE001 - record minimal error metadata
                     last_error = str(get_exc)
-                    if isinstance(get_exc, HTTPError):
-                        return {
-                            "status": "http_error",
-                            "http_status": get_exc.code,
-                            "final_url": url,
-                            "redirected": False,
-                            "error_type": type(get_exc).__name__,
-                            "error": str(get_exc)[:300],
-                        }
             else:
                 return {
-                    "status": "http_error",
+                    "automated_status": status_from_http_error(exc.code),
                     "http_status": exc.code,
                     "final_url": url,
                     "redirected": False,
@@ -86,7 +100,7 @@ def check_url(url: str, timeout: float, retries: int, backoff: float) -> dict[st
             last_error = str(exc.reason)
             if "getaddrinfo failed" in last_error or "NameResolutionError" in last_error:
                 return {
-                    "status": "network_unavailable",
+                    "automated_status": "network_unavailable",
                     "http_status": "",
                     "final_url": url,
                     "redirected": False,
@@ -100,7 +114,7 @@ def check_url(url: str, timeout: float, retries: int, backoff: float) -> dict[st
         if attempt < retries:
             time.sleep(backoff * (attempt + 1))
     return {
-        "status": "network_unavailable" if last_error else "error",
+        "automated_status": "network_unavailable" if last_error else "error",
         "http_status": "",
         "final_url": url,
         "redirected": False,
@@ -141,7 +155,7 @@ def main() -> int:
         "side",
         "source_url",
         "checked_at_utc",
-        "status",
+        "automated_status",
         "http_status",
         "final_url",
         "redirected",
@@ -153,13 +167,16 @@ def main() -> int:
         writer.writeheader()
         writer.writerows(output_rows)
 
-    status_counts = Counter(row["status"] for row in output_rows)
+    status_counts = Counter(row["automated_status"] for row in output_rows)
     summary = {
         "checked_at_utc": checked_at,
         "review_file": str(args.review_file),
         "url_count": len(output_rows),
-        "status_counts": dict(status_counts),
-        "note": "Reachability is mechanical metadata only and does not verify legal-text correctness.",
+        "automated_status_counts": dict(status_counts),
+        "note": (
+            "Reachability is mechanical metadata only and does not verify legal-text correctness. "
+            "HTTP 401/403 are recorded as access_blocked, not as proof that a legal source is invalid."
+        ),
     }
     summary_path = args.results_dir / "source_link_check_summary.json"
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

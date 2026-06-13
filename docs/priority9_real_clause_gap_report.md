@@ -128,3 +128,19 @@ It also intentionally did not modify:
 ## Verdict
 
 `BLOCKED_INSUFFICIENT_VERIFIED_REAL_CLAUSES`
+
+## Workflow Corrections Before Human Review
+
+The source review workflow was hardened before manual review begins:
+
+- Original candidate decisions are preserved as `original_target_label`, `original_suggested_relation_type`, and `original_ready_for_eval`.
+- The original `ready_for_eval=TRUE` flag is not used as final Priority 9 readiness.
+- Final decisions must be recorded separately in `final_target_label`, `final_legal_relation_type`, `label_change_reason`, and `relation_change_reason`.
+- Final relation types must be normalized; the broad original values `contradiction` and `non_contradiction` are not promoted.
+- HTTP 401/403 URL results are treated as automated `access_blocked` metadata, not as proof of source invalidity.
+- Human source URL verification and source-access evidence are required when automated access is blocked or login-gated.
+- Temporal, scope, and exception/general-specific relationships are reviewed with separate relationship values and review-status fields.
+- Final gates are relation-aware, so lawful exceptions, general-specific consistency, scope narrowing, implementation guidance, and sequential temporal replacement are handled without requiring an impossible same-scope/simultaneous condition for every label-0 row.
+- Promotion is transactional: blocked promotion writes previews only and preserves canonical files.
+
+Current verified fully-real ready rows remain 0, so the blocker remains unchanged.

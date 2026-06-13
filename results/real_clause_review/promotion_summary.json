@@ -1,0 +1,15 @@
+{
+  "status": "BLOCKED_INSUFFICIENT_VERIFIED_REAL_CLAUSES",
+  "review_file": "D:\\Nguyen_Duc_Hoang_Phuc\\Lab\\nckh1\\annotation\\real_clause_source_review_working.csv",
+  "main_output": "D:\\Nguyen_Duc_Hoang_Phuc\\Lab\\nckh1\\annotation\\real_clause_sanity_set.csv",
+  "ambiguous_output": "D:\\Nguyen_Duc_Hoang_Phuc\\Lab\\nckh1\\annotation\\real_clause_ambiguous_candidates.csv",
+  "promotable_preview": "D:\\Nguyen_Duc_Hoang_Phuc\\Lab\\nckh1\\results\\real_clause_review\\promotable_preview.csv",
+  "excluded_preview": "D:\\Nguyen_Duc_Hoang_Phuc\\Lab\\nckh1\\results\\real_clause_review\\excluded_preview.csv",
+  "total_rows": 60,
+  "promoted_rows": 0,
+  "ambiguous_or_excluded_rows": 60,
+  "minimum_required": 50,
+  "gap_to_50": 50,
+  "canonical_main_preserved": false,
+  "canonical_ambiguous_preserved": false
+}
