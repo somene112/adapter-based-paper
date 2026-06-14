@@ -1,0 +1,19 @@
+{
+  "batch_name": "batch_03",
+  "schema_version": "v4",
+  "strict_propose_ids": [
+    "HV_REAL_007",
+    "HV_REAL_014",
+    "HV_REAL_017",
+    "HV_REAL_021",
+    "HV_REAL_023",
+    "HV_REAL_027",
+    "HV_REAL_028"
+  ],
+  "strict_defer_ids": [
+    "HV_REAL_016",
+    "HV_REAL_030"
+  ],
+  "working_csv_sha256": "eb8fdfa2e7e84bbfcc61fb1c4b2e12736b93855f4d670f4ec3e68ca5c7868ce3",
+  "note": "Only genuine verbatim strict candidates are included; paraphrase rows require human verbatim verification and are NOT in this manifest."
+}
