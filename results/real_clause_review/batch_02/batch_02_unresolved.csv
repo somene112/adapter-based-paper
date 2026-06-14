@@ -1,0 +1,23 @@
+﻿id,side,blocker_type,reason,machine_text_match
+HV_REAL_042,A,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/boyte/Pages/vbpq-luocdo.aspx?ItemID=25170,paraphrase
+HV_REAL_042,B,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/bocongthuong/Pages/vbpq-luocdo.aspx?ItemID=168125,paraphrase
+HV_REAL_044,A,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/TW/Pages/vbpq-van-ban-goc.aspx?ItemID=32842,paraphrase
+HV_REAL_044,B,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/TW/Pages/vbpq-van-ban-goc.aspx?ItemID=166581,paraphrase
+HV_REAL_046,A,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/TW/Pages/vbpq-luocdo.aspx?ItemID=12333,paraphrase
+HV_REAL_046,B,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/bocongan/Pages/vbpq-luocdo.aspx?ItemID=170620,paraphrase
+HV_REAL_022,PAIR,legal_context,"Confirm no transitional rule lets pre-existing independent brokers continue; if confirmed sequential, resolve as label 0 temporal_update_consistent via MODIFY.",
+HV_REAL_024,PAIR,legal_context,Check Civil Code 2015 transitional provisions; confirm which period applies to acts before 2017 before asserting a label.,
+HV_REAL_025,PAIR,legal_context,Apply Penal Code retroactivity/favorability (Art. 7) analysis; substantive scope change requires legal review before labeling.,
+HV_REAL_039,A,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/TW/Pages/vbpq-van-ban-goc.aspx?ItemID=46744,paraphrase
+HV_REAL_039,B,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/TW/Pages/vbpq-luocdo.aspx?ItemID=175027,paraphrase
+HV_REAL_039,PAIR,legal_context,Verify verbatim text; confirm 15-year rule applies prospectively and identify any transitional cohort overlap.,
+HV_REAL_031,A,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/TW/Pages/vbpq-luocdo.aspx?ItemID=165958,paraphrase
+HV_REAL_031,B,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/TW/Pages/vbpq-luocdo.aspx?ItemID=165958,paraphrase
+HV_REAL_038,A,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/boyte/Pages/vbpq-van-ban-goc.aspx?ItemID=165913,paraphrase
+HV_REAL_038,B,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/boyte/Pages/vbpq-van-ban-goc.aspx?ItemID=165913,paraphrase
+HV_REAL_043,A,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/bocongthuong/Pages/vbpq-luocdo.aspx?ItemID=168125,paraphrase
+HV_REAL_043,B,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/bocongthuong/Pages/vbpq-luocdo.aspx?ItemID=168125,paraphrase
+HV_REAL_049,A,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/boxaydung/pages/vbpq-luocdo.aspx?ItemID=169032,paraphrase
+HV_REAL_049,B,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/boxaydung/pages/vbpq-luocdo.aspx?ItemID=169032,paraphrase
+HV_REAL_060,A,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/TW/Pages/vbpq-luocdo.aspx?ItemID=175027,paraphrase
+HV_REAL_060,B,text_evidence,verbatim official text not confirmed; official primary source located at https://vbpl.vn/TW/Pages/vbpq-luocdo.aspx?ItemID=175027,paraphrase
