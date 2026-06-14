@@ -1,0 +1,23 @@
+﻿id,side,reason,machine_text_match,source_authority_type
+HV_REAL_042,A,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_042,B,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_044,A,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_044,B,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_046,A,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_046,B,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_022,PAIR,"deferred: Confirm no transitional rule lets pre-existing independent brokers continue; if confirmed sequential, resolve as label 0 temporal_update_consistent via MODIFY.",,secondary
+HV_REAL_024,PAIR,deferred: Check Civil Code 2015 transitional provisions; confirm which period applies to acts before 2017 before asserting a label.,,secondary
+HV_REAL_025,PAIR,deferred: Apply Penal Code retroactivity/favorability (Art. 7) analysis; substantive scope change requires legal review before labeling.,,secondary
+HV_REAL_039,A,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_039,B,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_039,PAIR,deferred: Verify verbatim text; confirm 15-year rule applies prospectively and identify any transitional cohort overlap.,,secondary
+HV_REAL_031,A,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_031,B,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_038,A,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_038,B,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_043,A,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_043,B,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_049,A,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_049,B,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_060,A,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary
+HV_REAL_060,B,text is descriptive paraphrase; official verbatim source not confirmed,paraphrase,secondary

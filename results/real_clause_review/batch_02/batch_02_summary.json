@@ -1,0 +1,87 @@
+{
+  "purpose": "Batch 02 evidence and machine-assistance pack for 20 pending real-clause candidates; no human decisions are recorded.",
+  "schema_version": "v4",
+  "importer": "scripts/import_real_clause_human_decisions.py",
+  "manifest": "results/real_clause_review/batch_02/batch_02_manifest.json",
+  "required_link_check_csv": "results/real_clause_review/batch_02/batch_02_link_check.csv",
+  "working_csv_sha256": "ad20df0e39d0ff3c85aad834d3a5ad7b79c578a3ab08483576b14d0a6e35c62b",
+  "selected_ids": [
+    "HV_REAL_008",
+    "HV_REAL_011",
+    "HV_REAL_015",
+    "HV_REAL_042",
+    "HV_REAL_044",
+    "HV_REAL_046",
+    "HV_REAL_022",
+    "HV_REAL_024",
+    "HV_REAL_025",
+    "HV_REAL_039",
+    "HV_REAL_005",
+    "HV_REAL_006",
+    "HV_REAL_010",
+    "HV_REAL_013",
+    "HV_REAL_029",
+    "HV_REAL_031",
+    "HV_REAL_038",
+    "HV_REAL_043",
+    "HV_REAL_049",
+    "HV_REAL_060"
+  ],
+  "selected_count": 20,
+  "verified_by_human": 0,
+  "final_ready_rows": 0,
+  "human_fields_blank": true,
+  "original_label_distribution": {
+    "1": 10,
+    "0": 10
+  },
+  "topic_distribution": {
+    "Luật Doanh nghiệp": 2,
+    "Luật Đất đai": 2,
+    "Luật Căn cước": 2,
+    "Khám bệnh, chữa bệnh": 2,
+    "Đấu thầu": 1,
+    "Giao thông đường bộ": 1,
+    "Luật Doanh nghiệp/Thương mại": 1,
+    "Luật Dân sự": 1,
+    "Luật Hình sự": 1,
+    "Bảo hiểm xã hội": 2,
+    "Luật Lao động": 2,
+    "Luật Môi trường": 1,
+    "Giao dịch điện tử": 1,
+    "Nhà ở": 1
+  },
+  "proposal_status_counts": {
+    "propose": 16,
+    "defer": 4
+  },
+  "proposed_relation_distribution_among_propose": {
+    "temporal_update_consistent": 6,
+    "compatible_clarification": 8,
+    "general_specific_consistent": 1,
+    "valid_exception": 1
+  },
+  "proposed_label_distribution_among_propose": {
+    "0": 16
+  },
+  "deferred_ids": [
+    "HV_REAL_022",
+    "HV_REAL_024",
+    "HV_REAL_025",
+    "HV_REAL_039"
+  ],
+  "exclude_candidate_ids": [],
+  "text_match_side_distribution": {
+    "exact": 0,
+    "defensible_excerpt": 22,
+    "paraphrase": 18,
+    "mismatch": 0,
+    "unable_to_verify": 0
+  },
+  "official_source_evidence_sides": 0,
+  "secondary_only_sides": 40,
+  "unresolved_sides_needing_text_verification": 18,
+  "contradiction_rule_finding": "All ten original label-1 candidates are old-vs-new temporal replacements, not simultaneous same-condition conflicts. Under the project rule they are temporal_update_consistent (label 0) or deferred pending transitional analysis; none are proposed as genuine contradictions.",
+  "canonical_datasets_created": false,
+  "blocked_status": "BLOCKED_INSUFFICIENT_VERIFIED_REAL_CLAUSES"
+}

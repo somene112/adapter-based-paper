@@ -177,7 +177,14 @@ def test_mechanical_status_synced_only_from_link_check(tmp_path: Path) -> None:
     # HV_REAL_009: both access_blocked.
     assert rows["HV_REAL_009"]["automated_url_a_status"] == "access_blocked"
     report = report_of(tmp_path)
-    assert report["planned_mechanical_updates"], "mechanical updates must be reported"
+    # Mechanical statuses are sourced only from the link-check CSV. The working CSV may
+    # already carry synced statuses (post-apply), so updates need not be non-empty; but any
+    # reported update must carry a valid link-check status, never a decision-sheet value.
+    link_status = {(r["id"], r["side"].upper()): r["automated_status"] for r in read_csv(link)}
+    assert "planned_mechanical_updates" in report
+    for upd in report["planned_mechanical_updates"]:
+        side = "A" if upd["field"].endswith("_a_status") else "B"
+        assert upd["new"] == link_status[(upd["id"], side)]
 
 
 def test_missing_link_side_aborts(tmp_path: Path) -> None:

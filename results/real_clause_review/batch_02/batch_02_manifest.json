@@ -1,0 +1,35 @@
+{
+  "batch_name": "batch_02",
+  "schema_version": "v4",
+  "expected_ids": [
+    "HV_REAL_008",
+    "HV_REAL_011",
+    "HV_REAL_015",
+    "HV_REAL_042",
+    "HV_REAL_044",
+    "HV_REAL_046",
+    "HV_REAL_022",
+    "HV_REAL_024",
+    "HV_REAL_025",
+    "HV_REAL_039",
+    "HV_REAL_005",
+    "HV_REAL_006",
+    "HV_REAL_010",
+    "HV_REAL_013",
+    "HV_REAL_029",
+    "HV_REAL_031",
+    "HV_REAL_038",
+    "HV_REAL_043",
+    "HV_REAL_049",
+    "HV_REAL_060"
+  ],
+  "expected_row_count": 20,
+  "working_csv_sha256": "ad20df0e39d0ff3c85aad834d3a5ad7b79c578a3ab08483576b14d0a6e35c62b",
+  "link_check_csv": "results/real_clause_review/batch_02/batch_02_link_check.csv",
+  "decision_sheet": "results/real_clause_review/batch_02/BATCH_02_HUMAN_DECISION_SHEET.csv",
+  "reviewer_policy": {
+    "min_confidence": 0.7,
+    "allowed_reviewers": "any_named_human_reviewer"
+  },
+  "human_fields_blank": true
+}
