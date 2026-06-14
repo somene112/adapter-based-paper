@@ -396,6 +396,16 @@ def planned_updates(row: dict[str, str], work: dict[str, str], link_status: dict
 
     if action == "ACCEPT":
         require((row.get("proposal_status") or "").strip() != "defer", f"{rid} cannot ACCEPT a deferred proposal")
+        # Evidence gate: a machine-marked non-eligible text side (paraphrase, mismatch,
+        # unable_to_verify) blocks ACCEPT. The reviewer must instead use MODIFY with
+        # explicit eligible side-level human_text_match values.
+        for s in ("a", "b"):
+            col = f"proposed_text_match_{s}"
+            if col in row and (row.get(col) or "").strip():
+                require(
+                    (row.get(col) or "").strip() in TEXT_ELIGIBLE,
+                    f"{rid} cannot ACCEPT: side {s.upper()} machine text-match '{(row.get(col) or '').strip()}' is evidence-blocked",
+                )
         label = (row.get("proposed_final_target_label") or "").strip()
         relation = (row.get("proposed_final_legal_relation_type") or "").strip()
         require(label_relation_valid(label, relation), f"{rid} proposed label/relation is invalid")

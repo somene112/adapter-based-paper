@@ -52,25 +52,59 @@
     "Nhà ở": 1
   },
   "proposal_status_counts": {
-    "propose": 16,
-    "defer": 4
+    "propose": 8,
+    "defer": 12
   },
-  "proposed_relation_distribution_among_propose": {
-    "temporal_update_consistent": 6,
-    "compatible_clarification": 8,
-    "general_specific_consistent": 1,
-    "valid_exception": 1
+  "defer_reason_counts": {
+    "text_evidence": 8,
+    "legal_context": 4
   },
   "proposed_label_distribution_among_propose": {
-    "0": 16
+    "0": 8
+  },
+  "proposed_relation_distribution_among_propose": {
+    "temporal_update_consistent": 3,
+    "compatible_clarification": 4,
+    "general_specific_consistent": 1
   },
   "deferred_ids": [
+    "HV_REAL_042",
+    "HV_REAL_044",
+    "HV_REAL_046",
+    "HV_REAL_022",
+    "HV_REAL_024",
+    "HV_REAL_025",
+    "HV_REAL_039",
+    "HV_REAL_031",
+    "HV_REAL_038",
+    "HV_REAL_043",
+    "HV_REAL_049",
+    "HV_REAL_060"
+  ],
+  "deferred_text_evidence_ids": [
+    "HV_REAL_042",
+    "HV_REAL_044",
+    "HV_REAL_046",
+    "HV_REAL_031",
+    "HV_REAL_038",
+    "HV_REAL_043",
+    "HV_REAL_049",
+    "HV_REAL_060"
+  ],
+  "deferred_legal_context_ids": [
     "HV_REAL_022",
     "HV_REAL_024",
     "HV_REAL_025",
     "HV_REAL_039"
   ],
   "exclude_candidate_ids": [],
+  "source_authority": {
+    "official_primary_sides": 40,
+    "official_mirror_sides": 0,
+    "reputable_secondary_fallback_sides": 40,
+    "unresolved_source_sides": 0,
+    "note": "Official primary source (vbpl.vn national legal database, Ministry of Justice) plus government portal/gazette URLs located for every side; per-side access and verbatim text confirmation remain a human task. The working CSV's recorded URLs (thuvienphapluat.vn) are reputable_secondary fallbacks, recorded access_blocked (HTTP 403), not invalid."
+  },
   "text_match_side_distribution": {
     "exact": 0,
     "defensible_excerpt": 22,
@@ -78,10 +112,24 @@
     "mismatch": 0,
     "unable_to_verify": 0
   },
-  "official_source_evidence_sides": 0,
-  "secondary_only_sides": 40,
-  "unresolved_sides_needing_text_verification": 18,
-  "contradiction_rule_finding": "All ten original label-1 candidates are old-vs-new temporal replacements, not simultaneous same-condition conflicts. Under the project rule they are temporal_update_consistent (label 0) or deferred pending transitional analysis; none are proposed as genuine contradictions.",
+  "rows_blocked_by_text_evidence": [
+    "HV_REAL_042",
+    "HV_REAL_044",
+    "HV_REAL_046",
+    "HV_REAL_031",
+    "HV_REAL_038",
+    "HV_REAL_043",
+    "HV_REAL_049",
+    "HV_REAL_060"
+  ],
+  "rows_blocked_by_legal_context": [
+    "HV_REAL_022",
+    "HV_REAL_024",
+    "HV_REAL_025",
+    "HV_REAL_039"
+  ],
+  "calibrated_label1_finding": "No genuine same-condition contradiction has yet been confirmed among the Batch 02 candidates using the evidence currently verified. The ten original label-1 candidates appear, on current evidence, to be old-vs-new temporal replacements; a stronger claim requires verified source, effective-date and transitional-rule evidence per pair.",
+  "positive_acquisition_plan": "results/real_clause_review/REAL_CLAUSE_POSITIVE_ACQUISITION_PLAN.md",
   "canonical_datasets_created": false,
   "blocked_status": "BLOCKED_INSUFFICIENT_VERIFIED_REAL_CLAUSES"
 }

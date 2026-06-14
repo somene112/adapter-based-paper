@@ -19,10 +19,11 @@ HV_REAL_042, HV_REAL_043, HV_REAL_044, HV_REAL_046, HV_REAL_049, HV_REAL_060`
 - **Topics (14):** Lao động (2), Doanh nghiệp (2), Đất đai (2), Căn cước (2), Bảo hiểm xã hội (2),
   Khám bệnh chữa bệnh (2), Dân sự (1), Hình sự (1), Môi trường (1), Giao dịch điện tử (1),
   Đấu thầu (1), Giao thông đường bộ (1), Nhà ở (1), Kinh doanh bất động sản/Thương mại (1).
-- **Machine proposal status:** propose = 16, defer = 4, exclude_candidate = 0.
-- **Proposed relation (among the 16 propose):** `temporal_update_consistent` = 6,
-  `compatible_clarification` = 8, `general_specific_consistent` = 1, `valid_exception` = 1.
-- **Proposed final label (among the 16 propose):** label 0 = 16.
+- **Machine proposal status (after the text-evidence gate):** propose = 8, defer = 12, exclude_candidate = 0.
+  Of the 12 defers, 8 are text-evidence blocked (a paraphrase side) and 4 are legal-context blocked.
+- **Proposed relation (among the 8 propose):** `compatible_clarification` = 4 (`005, 006, 010, 029`),
+  `temporal_update_consistent` = 3 (`008, 011, 015`), `general_specific_consistent` = 1 (`013`).
+- **Proposed final label (among the 8 propose):** label 0 = 8.
 
 ## Why Each Row Was Selected
 
@@ -69,13 +70,16 @@ relevant conditions and cannot be simultaneously satisfied* — to the 10 origin
 3. Each is the later/replacement rule of the other.
 4. There is no period in which both bind a single actor under identical conditions.
 
-Therefore the honest machine proposals are **label 0 `temporal_update_consistent`** (6 clear cases) or
-**defer** (4 cases needing transitional analysis) — none are converted into confident contradictions. This
-mirrors the pilot, where four original label-1 temporal pairs resolved to label 0 and one was deferred.
+**Calibrated finding (do not overstate):** *No genuine same-condition contradiction has yet been confirmed
+among the Batch 02 candidates using the evidence currently verified.* On current evidence the ten original
+label-1 candidates appear to be old-vs-new temporal replacements, so the honest machine proposals are label 0
+`temporal_update_consistent` or **defer** — none are converted into confident contradictions. A stronger claim
+(that the pool contains *no* genuine contradictions) is **not** asserted: it would require per-pair verification
+of the official source text, both effective periods, and any transitional rule. Several label-1 pairs are
+deferred precisely because that evidence is not yet verified.
 
-This is itself a **validity finding**: the real-clause candidate pool, as currently constituted, does not
-contain genuine simultaneous same-condition contradictions; its "contradiction" rows are temporal updates.
 Batch 02 improves the set not by inflating label-1 counts but by (a) deliberately stress-testing 10 label-1
-candidates against the rule, (b) exercising the defer mechanism on the genuinely uncertain ones, and
-(c) recording this finding for the eventual label-balance discussion. Manufacturing label-1 rows from temporal
-updates would violate the rule and is explicitly avoided.
+candidates against the rule, (b) locating official-primary sources for every side, (c) deferring every pair
+whose text is only a paraphrase or whose legal context is unresolved, and (d) disclosing the label-collapse
+risk in `../REAL_CLAUSE_POSITIVE_ACQUISITION_PLAN.md`. Manufacturing label-1 rows from temporal updates would
+violate the rule and is explicitly avoided.

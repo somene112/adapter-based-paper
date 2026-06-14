@@ -145,9 +145,10 @@ def test_20_row_batch02_dry_run_valid(tmp_path):
     assert proc.returncode == 0, proc.stderr
     rep = report_of(tmp_path)
     assert rep["valid"] is True
-    assert rep["rows_accepted"] == 16 and rep["deferred"] == 4
-    # 9 pre-existing final-ready + 16 new from batch
-    assert rep["projected_final_ready"] == 25
+    # After the text-evidence gate: 8 propose (both sides defensible) -> ACCEPT, 12 defer.
+    assert rep["rows_accepted"] == 8 and rep["deferred"] == 12
+    # 9 pre-existing final-ready + 8 new from batch
+    assert rep["projected_final_ready"] == 17
     assert sha256(working) == h
 
 
@@ -432,6 +433,42 @@ def test_accept_and_modify_ready_paths(tmp_path):
     assert after["HV_REAL_005"]["final_ready_for_eval"] == "TRUE"  # ACCEPT path
     assert after["HV_REAL_024"]["final_ready_for_eval"] == "TRUE"  # MODIFY path
     assert after["HV_REAL_024"]["final_legal_relation_type"] == "temporal_update_consistent"
+
+
+def _gate_blocks_accept(tmp_path, value):
+    working = copy_working(tmp_path)
+    h = sha256(working)
+    sheet = base_b2_sheet(tmp_path)
+    rows = read_csv(sheet)
+    t = get(rows, "HV_REAL_005")  # a propose row (passes the defer guard)
+    fill_complete(t)
+    t["proposed_text_match_a"] = value  # machine evidence not eligible
+    write_csv(sheet, rows)
+    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK, apply=True)
+    assert proc.returncode != 0
+    assert sha256(working) == h
+
+
+def test_blocked_paraphrase_cannot_accept(tmp_path):
+    _gate_blocks_accept(tmp_path, "paraphrase")
+
+
+def test_blocked_mismatch_cannot_accept(tmp_path):
+    _gate_blocks_accept(tmp_path, "mismatch")
+
+
+def test_blocked_unverified_cannot_accept(tmp_path):
+    _gate_blocks_accept(tmp_path, "unable_to_verify")
+
+
+def test_eligible_text_allows_accept(tmp_path):
+    # Control: an eligible machine text-match does not trip the gate.
+    working = copy_working(tmp_path)
+    h = sha256(working)
+    sheet = base_b2_sheet(tmp_path)  # HV_REAL_005 propose -> ACCEPT, proposed_text_match defensible
+    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK, apply=True)
+    assert proc.returncode == 0, proc.stderr
+    assert get(read_csv(working), "HV_REAL_005")["final_ready_for_eval"] == "TRUE"
 
 
 def read_manifest_ids():

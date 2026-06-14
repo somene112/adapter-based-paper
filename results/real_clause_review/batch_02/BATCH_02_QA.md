@@ -1,4 +1,4 @@
-# Priority 9 — Batch 02 Evidence QA
+# Priority 9 — Batch 02 Evidence QA (hardened)
 
 This is machine-assisted evidence for human review only. No row is human-confirmed, no row is
 `fully_real`, no source or legal review is passed, and no row is final-ready.
@@ -6,55 +6,71 @@ This is machine-assisted evidence for human review only. No row is human-confirm
 ## Scope
 
 - Selected IDs: 20 (see `batch_02_selection.csv`).
-- Source sides represented: 40 (`batch_02_evidence.csv`, `batch_02_text_comparison.csv`).
-- Link-check sides: 40 (`batch_02_link_check.csv`, a subset of the committed `source_link_check.csv`).
-- Working review CSV modified: **no**.
-- Canonical dataset outputs created: **no**.
+- Source sides: 40 (`batch_02_evidence.csv`, `batch_02_text_comparison.csv`).
+- Link-check sides: 40 (`batch_02_link_check.csv`; mechanical input for the importer).
+- Working review CSV modified: **no**. Canonical datasets created: **no**.
 
-## Source Traceability
+## Source Authority Recovery
 
-- Every selected pair already carries both source URLs, both legal-document identifiers, and both
-  article references in the working CSV; the evidence pack records them per side with exact-URL traceability.
-- **All 40 sides use `thuvienphapluat.vn`, a reputable secondary legal database — recorded as `secondary`,
-  never as official.** Official-source location (e.g., the National Assembly / government gazette) is left to
-  the human reviewer; it is not asserted here.
-- Mechanical link-check statuses come only from the committed link-check run. For these 40 sides the
-  automated status is `access_blocked` (HTTP 403), which records access restriction, **not** source invalidity.
-- Official-source evidence sides: **0**. Secondary-only sides: **40**.
+An official-first recovery located, for every document, the **official primary** source in the national legal
+database **vbpl.vn** (Cơ sở dữ liệu quốc gia về pháp luật, Ministry of Justice), plus government-portal
+(`vanban.chinhphu.vn`) and official-gazette PDF URLs where available. These are recorded per side in
+`batch_02_evidence.csv` (`official_source_url`, `official_source_pdf`, `official_gazette_url`) and surfaced in
+the decision sheet (`official_source_url_a/b`).
 
-## Text Comparison
+- Official-primary sides located: **40 / 40**
+- Official-mirror sides: 0
+- Reputable-secondary-only sides (no official located): **0**
+- Unresolved source sides: **0**
 
-Deterministic, side-level classification in `batch_02_text_comparison.csv`:
+Honesty caveats:
+
+- "Located" means the official source URL was identified and the portal is the official database; **per-side
+  page access and verbatim-text confirmation remain a human task.**
+- The working CSV's recorded URLs are `thuvienphapluat.vn` — a **reputable_secondary** legal database, never
+  official. The link-check records them `access_blocked` (HTTP 403): access restriction, **not** invalidity.
+- `batch_02_link_check.csv` keeps the working (secondary) URLs as `source_url` (so the importer's id+side+URL
+  match holds) and adds `official_source_url` / `source_authority_tier` columns for reference.
+
+## Text Comparison and Readiness
+
+Side-level classification in `batch_02_text_comparison.csv` (with `omitted_condition_risk`,
+`omitted_exception_risk`, `numeric_or_date_preserved`, `subject_scope_preserved`, `text_readiness_status`):
 
 - `exact`: 0
-- `defensible_excerpt`: 22 sides (working text is verbatim-style statutory language faithfully representing the provision)
-- `paraphrase`: 18 sides (working text is a descriptive summary — "Điều X quy định …" — needing verbatim verification)
+- `defensible_excerpt`: **22** sides → `ready_for_human_confirmation` (verbatim-style; confirm against official source)
+- `paraphrase`: **18** sides → `blocked_paraphrase` (working text is a descriptive summary; needs verbatim official text)
 - `mismatch`: 0
 - `unable_to_verify`: 0
 
-The 18 paraphrase sides cannot become final-ready until a human upgrades them to `exact`/`defensible_excerpt`
-against the source; they are listed in `batch_02_unresolved.csv`.
+No paraphrase side was upgraded — none has verbatim evidence yet. Paraphrase sides cannot become final-ready.
 
-## Legal-Relation Assistance
+## Proposal Recalibration (evidence gate)
 
-- 16 pairs are proposed as **label 0** (`temporal_update_consistent` ×6, `compatible_clarification` ×8,
-  `general_specific_consistent` ×1, `valid_exception` ×1).
-- 4 pairs are **deferred** (`HV_REAL_022`, `HV_REAL_024`, `HV_REAL_025`, `HV_REAL_039`) with a conditional
-  label-0 proposal pending transitional/favorability analysis.
-- 0 pairs are proposed as contradictions: every original label-1 candidate is a temporal replacement, not a
-  simultaneous same-condition conflict (see `BATCH_02_SELECTION_RATIONALE.md`).
+Any pair with a `paraphrase`/`mismatch`/`unable_to_verify` side is **deferred**, not an active propose:
 
-## Contradiction Test (applied to all 10 original label-1 candidates)
+- `propose`: **8** (`HV_REAL_005, 006, 008, 010, 011, 013, 015, 029` — both sides defensible_excerpt)
+- `defer`: **12**
+  - text-evidence blocked (8): `HV_REAL_031, 038, 042, 043, 044, 046, 049, 060`
+  - legal-context blocked (4): `HV_REAL_022, 024, 025, 039`
+- `exclude_candidate`: 0
 
-For each: (1) both apply at the same time? **No** — older law superseded. (2) same subject? Yes.
-(3) same legally relevant conditions? No — different temporal regimes. (4) simultaneously satisfiable?
-Not applicable concurrently. (5) is one a later/replacement rule? Yes. (6) contradiction supported? **No** →
-`temporal_update_consistent` or defer.
+The importer additionally enforces an evidence gate: ACCEPT is rejected when either machine
+`proposed_text_match_*` is not `exact`/`defensible_excerpt`.
+
+## Calibrated Legal-Relation Finding
+
+**No genuine same-condition contradiction has yet been confirmed among the Batch 02 candidates using the
+evidence currently verified.** On current evidence the ten original label-1 candidates appear to be old-vs-new
+temporal replacements (different effective periods, the newer law superseding the older), but a stronger claim
+requires verified source, effective-date and transitional-rule evidence per pair — see
+`BATCH_02_SELECTION_RATIONALE.md` and `../REAL_CLAUSE_POSITIVE_ACQUISITION_PLAN.md`.
 
 ## Manual Review Requirements
 
 1. Do not edit `original_*`, text, source-URL, document, or article-reference columns.
-2. For all 40 secondary sides, locate or document an official source before final confirmation.
-3. For the 18 paraphrase sides, obtain verbatim text and set `human_text_match_*` explicitly.
-4. For the 4 deferred rows, resolve transitional applicability and, if sequential, record via `MODIFY`.
-5. Fill only the blank `human_*` columns in `BATCH_02_HUMAN_DECISION_SHEET.csv`; then dry-run the importer.
+2. Prefer the official `vbpl.vn` / gazette source; confirm the document, article and verbatim text there.
+3. For the 18 paraphrase sides, obtain verbatim text and set `human_text_match_*` explicitly; only then may the row leave defer.
+4. For the 4 legal-context defers, resolve transitional/favorability applicability; if sequential, record via `MODIFY`.
+5. Note effective-date verification points (e.g., `HV_REAL_049`/`HV_REAL_022`: 2023 housing/real-estate laws were amended to take effect 2024-08-01).
+6. Fill only the blank `human_*` columns; then dry-run the importer.

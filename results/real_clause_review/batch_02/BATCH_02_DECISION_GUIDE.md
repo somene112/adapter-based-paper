@@ -36,6 +36,22 @@ Source-URL confirmation does **not** imply document, article, text, or date veri
   verbatim re-verification first.
 - For `access_blocked` URLs, both a side-specific evidence URL and note are mandatory.
 
+## Source Priority and Evidence Gate
+
+- **Authoritative source is preferred.** Each row carries an official-primary source URL
+  (`official_source_url_a/b`, from the `vbpl.vn` national database / government portal / gazette). Confirm the
+  document, article and verbatim text against the official source first.
+- **Secondary evidence requires manual confirmation.** The working CSV's `thuvienphapluat.vn` URLs are
+  reputable-secondary fallbacks (recorded `access_blocked`), not official; do not treat them as authoritative.
+- **Paraphrase can never become fully-real.** 18 sides are machine-marked `paraphrase` (descriptive text). A
+  pair with any paraphrase/mismatch/unable_to_verify side is **deferred**. You must obtain verbatim official
+  text and set `human_text_match_*` to `exact`/`defensible_excerpt` before such a row can proceed.
+- **ACCEPT is blocked while the evidence gate is blocked.** The importer rejects ACCEPT when either machine
+  `proposed_text_match_*` is not eligible. Only the 8 `propose` rows (both sides `defensible_excerpt`) are
+  ACCEPT-eligible; the 12 `defer` rows must use `MODIFY` (after resolving evidence) or stay `DEFER`/`EXCLUDE`.
+- **DEFER is a valid scientific result.** Leaving a row deferred for missing source/text/legal evidence is
+  correct, not a failure.
+
 ## Exclusion Categories (`human_exclusion_category`)
 
 Source-related (fail source review): `invalid_source`, `text_mismatch`, `paraphrased_not_fully_real`, `incorrect_article_reference`.

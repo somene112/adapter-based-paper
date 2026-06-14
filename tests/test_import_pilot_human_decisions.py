@@ -187,6 +187,34 @@ def test_mechanical_status_synced_only_from_link_check(tmp_path: Path) -> None:
         assert upd["new"] == link_status[(upd["id"], side)]
 
 
+def test_pending_statuses_are_synced_from_link_check(tmp_path: Path) -> None:
+    # Case 2: reset pilot-row statuses to pending in a temp working CSV; the importer must
+    # produce mechanical updates whose new values come only from the link-check CSV.
+    working = copy_working(tmp_path)
+    rows = read_csv(working)
+    fieldnames = list(rows[0].keys())
+    for r in rows:
+        if r["id"] in PILOT_IDS:
+            r["automated_url_a_status"] = "pending"
+            r["automated_url_b_status"] = "pending"
+    write_csv(working, rows, fieldnames)
+    sheet = base_sheet(tmp_path)
+    link = copy_link_check(tmp_path)
+    h = sha256(working)
+    proc = run_import(tmp_path, sheet, working, h, link, apply=True)
+    assert proc.returncode == 0, proc.stderr
+    report = report_of(tmp_path)
+    link_status = {(r["id"], r["side"].upper()): r["automated_status"] for r in read_csv(link)}
+    assert report["planned_mechanical_updates"], "resetting to pending must produce mechanical updates"
+    for upd in report["planned_mechanical_updates"]:
+        side = "A" if upd["field"].endswith("_a_status") else "B"
+        assert upd["old"] == "pending"
+        assert upd["new"] == link_status[(upd["id"], side)]
+    after = {r["id"]: r for r in read_csv(working)}
+    assert after["HV_REAL_001"]["automated_url_a_status"] == "reachable"
+    assert after["HV_REAL_009"]["automated_url_a_status"] == "access_blocked"
+
+
 def test_missing_link_side_aborts(tmp_path: Path) -> None:
     working = copy_working(tmp_path)
     sheet = base_sheet(tmp_path)
