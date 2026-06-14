@@ -1,0 +1,121 @@
+{
+  "purpose": "Codex-assisted source-and-label evidence pack for a 10-row pilot. This is not final human review.",
+  "selected_ids": [
+    "HV_REAL_001",
+    "HV_REAL_002",
+    "HV_REAL_003",
+    "HV_REAL_004",
+    "HV_REAL_009",
+    "HV_REAL_012",
+    "HV_REAL_018",
+    "HV_REAL_019",
+    "HV_REAL_020",
+    "HV_REAL_026"
+  ],
+  "selection_notes": {
+    "primary_basis": "Included all six candidates with at least one mechanically reachable side, then added four higher-confidence rows with different legal topics and non-contradiction labels.",
+    "label_mix": {
+      "original_label_0": 4,
+      "original_label_1": 6
+    },
+    "topic_mix": [
+      "Luật Lao động",
+      "Luật Doanh nghiệp",
+      "Luật Đất đai",
+      "Luật Dân sự",
+      "Luật Hình sự"
+    ]
+  },
+  "rows": [
+    {
+      "id": "HV_REAL_001",
+      "selection_reason": "Mechanically reachable official A-side; temporal labor-law boundary case; useful to test whether a replacement rule should stay label 1.",
+      "original_label": "1",
+      "topic": "Luật Lao động",
+      "original_confidence": 0.85,
+      "automated_url_statuses": {"A": "reachable", "B": "access_blocked"},
+      "unresolved_note_flag": true
+    },
+    {
+      "id": "HV_REAL_002",
+      "selection_reason": "Mechanically reachable official A-side; candidate note explicitly asks to verify B text; useful pilot stress case.",
+      "original_label": "1",
+      "topic": "Luật Lao động",
+      "original_confidence": 0.85,
+      "automated_url_statuses": {"A": "reachable", "B": "access_blocked"},
+      "unresolved_note_flag": true
+    },
+    {
+      "id": "HV_REAL_003",
+      "selection_reason": "Mechanically reachable official A-side; broad temporal/semantic labor-law change requiring careful same-applicability analysis.",
+      "original_label": "1",
+      "topic": "Luật Lao động",
+      "original_confidence": 0.85,
+      "automated_url_statuses": {"A": "reachable", "B": "access_blocked"},
+      "unresolved_note_flag": true
+    },
+    {
+      "id": "HV_REAL_004",
+      "selection_reason": "Mechanically reachable official A-side and original label 0; provides non-contradiction contrast within the labor-law replacement group.",
+      "original_label": "0",
+      "topic": "Luật Lao động",
+      "original_confidence": 0.9,
+      "automated_url_statuses": {"A": "reachable", "B": "access_blocked"},
+      "unresolved_note_flag": true
+    },
+    {
+      "id": "HV_REAL_009",
+      "selection_reason": "High-confidence same-article non-contradiction; adds enterprise-law topic diversity and avoids selecting only temporal replacement cases.",
+      "original_label": "0",
+      "topic": "Luật Doanh nghiệp",
+      "original_confidence": 0.95,
+      "automated_url_statuses": {"A": "access_blocked", "B": "access_blocked"},
+      "unresolved_note_flag": false
+    },
+    {
+      "id": "HV_REAL_012",
+      "selection_reason": "High-confidence temporal non-contradiction; adds land-law topic and tests sequential-replacement/non-conflict handling.",
+      "original_label": "0",
+      "topic": "Luật Đất đai",
+      "original_confidence": 0.88,
+      "automated_url_statuses": {"A": "access_blocked", "B": "access_blocked"},
+      "unresolved_note_flag": false
+    },
+    {
+      "id": "HV_REAL_018",
+      "selection_reason": "High-confidence same-document non-contradiction; adds civil-law topic and implementation/clarification-style relation.",
+      "original_label": "0",
+      "topic": "Luật Dân sự",
+      "original_confidence": 0.95,
+      "automated_url_statuses": {"A": "access_blocked", "B": "access_blocked"},
+      "unresolved_note_flag": false
+    },
+    {
+      "id": "HV_REAL_019",
+      "selection_reason": "High-confidence same-document non-contradiction; adds criminal-law topic and concept/classification relation.",
+      "original_label": "0",
+      "topic": "Luật Hình sự",
+      "original_confidence": 0.94,
+      "automated_url_statuses": {"A": "access_blocked", "B": "access_blocked"},
+      "unresolved_note_flag": false
+    },
+    {
+      "id": "HV_REAL_020",
+      "selection_reason": "Mechanically reachable official A-side; labor-law retirement-age update with high practical salience.",
+      "original_label": "1",
+      "topic": "Luật Lao động",
+      "original_confidence": 0.85,
+      "automated_url_statuses": {"A": "reachable", "B": "access_blocked"},
+      "unresolved_note_flag": true
+    },
+    {
+      "id": "HV_REAL_026",
+      "selection_reason": "Mechanically reachable official A-side and no unresolved note; clear overtime-cap temporal change.",
+      "original_label": "1",
+      "topic": "Luật Lao động",
+      "original_confidence": 0.86,
+      "automated_url_statuses": {"A": "reachable", "B": "access_blocked"},
+      "unresolved_note_flag": false
+    }
+  ]
+}

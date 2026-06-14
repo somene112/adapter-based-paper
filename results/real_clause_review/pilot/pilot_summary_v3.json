@@ -1,0 +1,63 @@
+{
+  "purpose": "Final pilot decision pack before human input; no human decisions are recorded.",
+  "selected_rows": [
+    "HV_REAL_001",
+    "HV_REAL_002",
+    "HV_REAL_003",
+    "HV_REAL_004",
+    "HV_REAL_009",
+    "HV_REAL_012",
+    "HV_REAL_018",
+    "HV_REAL_019",
+    "HV_REAL_020",
+    "HV_REAL_026"
+  ],
+  "verified_by_human": 0,
+  "final_ready_rows": 0,
+  "proposal_status_counts": {
+    "defer": 5,
+    "propose": 5
+  },
+  "deferred_ids": [
+    "HV_REAL_001",
+    "HV_REAL_002",
+    "HV_REAL_003",
+    "HV_REAL_020",
+    "HV_REAL_026"
+  ],
+  "non_deferred_proposal_ids": [
+    "HV_REAL_004",
+    "HV_REAL_009",
+    "HV_REAL_012",
+    "HV_REAL_018",
+    "HV_REAL_019"
+  ],
+  "deferred_policy": {
+    "active_proposed_label": "blank",
+    "active_proposed_relation": "blank",
+    "conditional_proposal_target_label": "0",
+    "conditional_proposal_relation": "temporal_update_consistent"
+  },
+  "relation_fixes": [
+    {
+      "id": "HV_REAL_018",
+      "proposed_final_legal_relation_type": "compatible_clarification",
+      "proposed_exception_relationship": "none",
+      "reason": "Article 385 defines contract and Article 398 describes possible contract contents; neither is a subordinate implementing instrument."
+    },
+    {
+      "id": "HV_REAL_019",
+      "proposed_final_legal_relation_type": "compatible_clarification",
+      "proposed_exception_relationship": "none",
+      "reason": "Article 8 defines crime and Article 9 classifies crimes; both are peer provisions in the same code."
+    }
+  ],
+  "source_sides_with_evidence_located": 20,
+  "official_source_evidence_sides": 6,
+  "secondary_only_evidence_sides": 14,
+  "official_source_unresolved_sides": 14,
+  "normalized_exact_matches": 0,
+  "defensible_excerpts": 20,
+  "canonical_datasets_created": false,
+  "blocked_status": "BLOCKED_INSUFFICIENT_VERIFIED_REAL_CLAUSES"
+}

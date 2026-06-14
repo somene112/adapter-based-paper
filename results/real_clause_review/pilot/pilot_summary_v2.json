@@ -1,0 +1,122 @@
+{
+  "purpose": "Pilot v2 hardened evidence pack for human review assistance only; no human review decision is recorded.",
+  "selected_rows": [
+    "HV_REAL_001",
+    "HV_REAL_002",
+    "HV_REAL_003",
+    "HV_REAL_004",
+    "HV_REAL_009",
+    "HV_REAL_012",
+    "HV_REAL_018",
+    "HV_REAL_019",
+    "HV_REAL_020",
+    "HV_REAL_026"
+  ],
+  "source_sides_checked": 20,
+  "verified_by_human": 0,
+  "source_sides_with_evidence_located": 20,
+  "official_source_evidence_sides": 6,
+  "secondary_only_evidence_sides": 14,
+  "official_source_unresolved_sides": 14,
+  "source_sides_with_no_evidence": 0,
+  "normalized_exact_matches": 0,
+  "defensible_excerpts": 20,
+  "paraphrases": 0,
+  "mismatches": 0,
+  "unable_to_verify_text_sides": 0,
+  "candidate_labels_supported": [
+    "HV_REAL_004",
+    "HV_REAL_009",
+    "HV_REAL_012",
+    "HV_REAL_018",
+    "HV_REAL_019"
+  ],
+  "candidate_labels_questioned": [
+    "HV_REAL_001",
+    "HV_REAL_002",
+    "HV_REAL_003",
+    "HV_REAL_020",
+    "HV_REAL_026"
+  ],
+  "candidates_marked_insufficient_context": [
+    "HV_REAL_001",
+    "HV_REAL_002",
+    "HV_REAL_003",
+    "HV_REAL_020",
+    "HV_REAL_026"
+  ],
+  "rows_likely_usable_after_human_confirmation": [
+    "HV_REAL_004",
+    "HV_REAL_009",
+    "HV_REAL_012",
+    "HV_REAL_018",
+    "HV_REAL_019"
+  ],
+  "rows_requiring_source_correction": [
+    "HV_REAL_001",
+    "HV_REAL_002",
+    "HV_REAL_003",
+    "HV_REAL_004",
+    "HV_REAL_009",
+    "HV_REAL_012",
+    "HV_REAL_018",
+    "HV_REAL_019",
+    "HV_REAL_020",
+    "HV_REAL_026"
+  ],
+  "rows_requiring_label_correction": [
+    "HV_REAL_001",
+    "HV_REAL_002",
+    "HV_REAL_003",
+    "HV_REAL_020",
+    "HV_REAL_026"
+  ],
+  "rows_likely_requiring_exclusion": [],
+  "classifications_retained": {
+    "defensible_excerpt": 12
+  },
+  "classifications_downgraded": {
+    "exact_to_defensible_excerpt": 8
+  },
+  "label_proposals_changed": [],
+  "relation_proposals_changed": [
+    {
+      "id": "HV_REAL_018",
+      "from": "compatible_clarification",
+      "to": "implementing_guidance"
+    },
+    {
+      "id": "HV_REAL_019",
+      "from": "compatible_clarification",
+      "to": "implementing_guidance"
+    }
+  ],
+  "ambiguity_status_changed": [
+    {
+      "id": "HV_REAL_001",
+      "from": "clear",
+      "to": "insufficient_context"
+    },
+    {
+      "id": "HV_REAL_002",
+      "from": "clear",
+      "to": "insufficient_context"
+    },
+    {
+      "id": "HV_REAL_003",
+      "from": "clear",
+      "to": "insufficient_context"
+    },
+    {
+      "id": "HV_REAL_020",
+      "from": "clear",
+      "to": "insufficient_context"
+    },
+    {
+      "id": "HV_REAL_026",
+      "from": "clear",
+      "to": "insufficient_context"
+    }
+  ],
+  "blocked_status": "BLOCKED_INSUFFICIENT_VERIFIED_REAL_CLAUSES"
+}
