@@ -449,6 +449,46 @@ def _gate_blocks_accept(tmp_path, value):
     assert sha256(working) == h
 
 
+def _accept_blocked_for_field(tmp_path, field, value):
+    working = copy_working(tmp_path)
+    h = sha256(working)
+    sheet = base_b2_sheet(tmp_path)
+    rows = read_csv(sheet)
+    t = get(rows, "HV_REAL_005")
+    fill_complete(t)
+    if value is None:  # drop the column entirely
+        cols = [c for c in rows[0].keys() if c != field]
+        rows = [{k: r[k] for k in cols} for r in rows]
+    else:
+        for r in rows:
+            if r["id"] == "HV_REAL_005":
+                r[field] = value
+    write_csv(sheet, rows)
+    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK, apply=True)
+    assert proc.returncode != 0
+    assert sha256(working) == h
+
+
+def test_missing_proposed_text_match_a_blocks_accept(tmp_path):
+    _accept_blocked_for_field(tmp_path, "proposed_text_match_a", None)
+
+
+def test_blank_proposed_text_match_a_blocks_accept(tmp_path):
+    _accept_blocked_for_field(tmp_path, "proposed_text_match_a", "")
+
+
+def test_missing_proposed_text_match_b_blocks_accept(tmp_path):
+    _accept_blocked_for_field(tmp_path, "proposed_text_match_b", None)
+
+
+def test_blank_proposed_text_match_b_blocks_accept(tmp_path):
+    _accept_blocked_for_field(tmp_path, "proposed_text_match_b", "")
+
+
+def test_unknown_proposed_text_match_blocks_accept(tmp_path):
+    _accept_blocked_for_field(tmp_path, "proposed_text_match_a", "not_a_value")
+
+
 def test_blocked_paraphrase_cannot_accept(tmp_path):
     _gate_blocks_accept(tmp_path, "paraphrase")
 
