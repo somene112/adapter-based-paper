@@ -1,0 +1,98 @@
+{
+  "purpose": "V4 pilot decision pack with hardened, side-specific human fields and link-check-synchronized mechanical statuses; no human decisions are recorded.",
+  "supersedes": "pilot_summary_v3.json",
+  "decision_sheet": "PILOT_BATCH_01_HUMAN_DECISION_SHEET_V4.csv",
+  "decision_guide": "PILOT_BATCH_01_DECISION_GUIDE_V4.md",
+  "importer": "scripts/import_pilot_human_decisions.py",
+  "required_link_check_csv": "results/real_clause_review/source_link_check.csv",
+  "selected_rows": [
+    "HV_REAL_001",
+    "HV_REAL_002",
+    "HV_REAL_003",
+    "HV_REAL_004",
+    "HV_REAL_009",
+    "HV_REAL_012",
+    "HV_REAL_018",
+    "HV_REAL_019",
+    "HV_REAL_020",
+    "HV_REAL_026"
+  ],
+  "verified_by_human": 0,
+  "final_ready_rows": 0,
+  "proposal_status_counts": {
+    "defer": 5,
+    "propose": 5
+  },
+  "deferred_ids": [
+    "HV_REAL_001",
+    "HV_REAL_002",
+    "HV_REAL_003",
+    "HV_REAL_020",
+    "HV_REAL_026"
+  ],
+  "non_deferred_proposal_ids": [
+    "HV_REAL_004",
+    "HV_REAL_009",
+    "HV_REAL_012",
+    "HV_REAL_018",
+    "HV_REAL_019"
+  ],
+  "deferred_policy": {
+    "active_proposed_label": "blank",
+    "active_proposed_relation": "blank",
+    "conditional_proposal_target_label": "0",
+    "conditional_proposal_relation": "temporal_update_consistent",
+    "resolution_action": "MODIFY (ACCEPT is forbidden for deferred rows)"
+  },
+  "relation_fixes": [
+    {
+      "id": "HV_REAL_018",
+      "proposed_final_legal_relation_type": "compatible_clarification",
+      "proposed_exception_relationship": "none",
+      "reason": "Article 385 defines contract and Article 398 describes possible contract contents; neither is a subordinate implementing instrument."
+    },
+    {
+      "id": "HV_REAL_019",
+      "proposed_final_legal_relation_type": "compatible_clarification",
+      "proposed_exception_relationship": "none",
+      "reason": "Article 8 defines crime and Article 9 classifies crimes; both are peer provisions in the same code."
+    }
+  ],
+  "human_fields_blank": true,
+  "v4_hardening": {
+    "mechanical_status_source": "link-check CSV only (id + side + exact source URL), never the decision sheet",
+    "side_specific_fields": [
+      "human_source_url_{a,b}_confirmed",
+      "human_source_evidence_url_{a,b}",
+      "human_source_evidence_note_{a,b}",
+      "human_document_{a,b}_confirmed",
+      "human_article_ref_{a,b}_confirmed",
+      "human_text_match_{a,b}",
+      "human_effective_date_{a,b}_confirmed"
+    ],
+    "source_confirmation_no_longer_implies": [
+      "legal_document_*_verified",
+      "article_ref_*_verified",
+      "text_*_exactness",
+      "effective_date_*_verified"
+    ],
+    "text_match_allowed": ["exact", "defensible_excerpt", "paraphrase", "mismatch", "unable_to_verify"],
+    "text_match_eligible_for_final_ready": ["exact", "defensible_excerpt"],
+    "exclusion_categories": {
+      "source_review_failure": ["invalid_source", "text_mismatch", "paraphrased_not_fully_real", "incorrect_article_reference"],
+      "legal_review_failure": ["insufficient_context", "legally_ambiguous", "unrelated_pair"],
+      "both_review_failure": ["duplicate_pair", "other"]
+    },
+    "exclusion_inference_removed": true,
+    "dry_run_runs_validator": true,
+    "validator_is_final_authority": true
+  },
+  "source_sides_with_evidence_located": 20,
+  "official_source_evidence_sides": 6,
+  "secondary_only_evidence_sides": 14,
+  "official_source_unresolved_sides": 14,
+  "normalized_exact_matches": 0,
+  "defensible_excerpts": 20,
+  "canonical_datasets_created": false,
+  "blocked_status": "BLOCKED_INSUFFICIENT_VERIFIED_REAL_CLAUSES"
+}
