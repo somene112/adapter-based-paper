@@ -1,0 +1,41 @@
+{
+  "model": "E5-MLP Fusion",
+  "architecture": "simple bi-encoder baseline; concat(e1,e2,abs(e1-e2),e1*e2) -> MLP classifier",
+  "encoder_tokenizer": "intfloat/multilingual-e5-base",
+  "encoder_mode": "frozen/cached sentence embeddings",
+  "checkpoint_path": "checkpoints_mlp_fusion/mlp_fusion_best.pt",
+  "checkpoint_sha256": "ac9df7ca7368ad641c7349b33bb05e5a4d5783dced314640a23c469f1383c1e7",
+  "code_files": [
+    "mlp_fusion_baseline.py"
+  ],
+  "parameter_counts": {
+    "total": 3672578,
+    "trainable": 3672578
+  },
+  "threshold": 0.5,
+  "datasets": {
+    "data/train.jsonl": "5633a040a5342e10e3de89df8d10d03b51cf51db3aeaa2337a4ceada66088134",
+    "data/val.jsonl": "c981f42f0befcde9527261bf2f184078bf297b39999691ba5ff5e324b9ae4e0f",
+    "data/test.jsonl": "b17f722b460047a8702ee6d5f2f7c89bfb53a1bf42b6794be0dd807bb72b5a06",
+    "annotation/full_eval_300.csv": "4844a2024d0100d7a2e928151564a18cddae55c0a261862130b7a18e4f02fe66",
+    "annotation/real_clause_sanity_set.csv": "b1cee64972e883d47147fd9f9418fc7b3b02c8437f68b215972b09d0a0641b9c"
+  },
+  "embedding_artifacts": {
+    "data/sent_embeddings.npy": "906fe08e72d295ae2647a73764168b7a70601a12642c3751d73e7f6bd5775111",
+    "data/sent_index.json": "a9345fdeec37026ebcd3a446753a719bf08d245a1606c225c7d2b784cc4f392b",
+    "data/sent_texts.json": "b721a5313634a30cea81e4b021c4f8e159cf074ee7438b173b0ea5bafef608fc"
+  },
+  "prediction_file_hashes": {
+    "random": "febd426327d654de893f376c4171205d6d6bb76edd9b9975d6d390bf7b992c33",
+    "hard": "f559af736ac47fb13413499b8433047e7c682fe68b485960687d7a0581886f36",
+    "real_clause": "2ed612aa576455dfc6b37cdcaa7201befaef24a51382e02d049f9071fc95ce31"
+  },
+  "environment": {
+    "python": "3.13.9",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "code_commit": "d0a37dfaf8de52959807469c91519bf81d94ce76"
+  },
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU (from benchmark artifact)",
+  "reuse_versus_rerun_decision": "reused existing checkpoint; no retraining; predictions already present and audited",
+  "identity_notes": "No adapter, no FiLM, and no AFP projection block."
+}

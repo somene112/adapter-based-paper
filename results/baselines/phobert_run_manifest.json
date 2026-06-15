@@ -1,0 +1,44 @@
+{
+  "model": "PhoBERT cross-encoder",
+  "architecture": "fine-tuned Vietnamese sequence-pair classifier; jointly encodes text_a and text_b",
+  "encoder_tokenizer": "phobert_runs/run1/best_model tokenizer, use_fast=False",
+  "encoder_mode": "end-to-end cross-encoder",
+  "checkpoint_path": "phobert_runs/run1/best_model",
+  "checkpoint_sha256": {
+    "phobert_runs/run1/best_model/config.json": "5fe9ae8adca587710850437ae45e6e3dd75b9cf226cf1c4b0fd6c30517c7e4f9",
+    "phobert_runs/run1/best_model/model.safetensors": "0ec6a6510966c99da5362111218032a4cd918b0b9fa4fa60d207b0bb4f26e721",
+    "phobert_runs/run1/best_model/tokenizer_config.json": "59de4d1982406e28457bf1ae11d83baaac9fda053729ba259c387cd835012a28",
+    "phobert_runs/run1/best_model/special_tokens_map.json": "eaf93cc0da3f87f0b8b13b433234465ee99aede80e008704ea480062035c2cee",
+    "phobert_runs/run1/best_model/bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+    "phobert_runs/run1/best_model/vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+  },
+  "code_files": [
+    "train_phobert_pairs.py",
+    "phobert_eval.py"
+  ],
+  "parameter_counts": {
+    "total_approx": 135000000,
+    "trainable_approx": 135000000
+  },
+  "threshold": 0.5,
+  "datasets": {
+    "data/train.jsonl": "5633a040a5342e10e3de89df8d10d03b51cf51db3aeaa2337a4ceada66088134",
+    "data/val.jsonl": "c981f42f0befcde9527261bf2f184078bf297b39999691ba5ff5e324b9ae4e0f",
+    "data/test.jsonl": "b17f722b460047a8702ee6d5f2f7c89bfb53a1bf42b6794be0dd807bb72b5a06",
+    "annotation/full_eval_300.csv": "4844a2024d0100d7a2e928151564a18cddae55c0a261862130b7a18e4f02fe66",
+    "annotation/real_clause_sanity_set.csv": "b1cee64972e883d47147fd9f9418fc7b3b02c8437f68b215972b09d0a0641b9c"
+  },
+  "prediction_file_hashes": {
+    "random": "45886663abab730ff5be4705d14191b0f76a10e7898afd7711bb19b799781ed8",
+    "hard": "68881f9eb2a2b03a7f49a45f5865c7f0bb109e210f12b10ae81e50bd4f5d5faf",
+    "real_clause": "1cd32d1d9a41e47cede44b6db4e02a868895d684273791928fe3e3729f870b52"
+  },
+  "environment": {
+    "python": "3.13.9",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "code_commit": "d0a37dfaf8de52959807469c91519bf81d94ce76"
+  },
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU (from benchmark artifact)",
+  "reuse_versus_rerun_decision": "reused existing checkpoint; no retraining; random predictions normalized from prior significance artifact; hard/real predictions present and audited",
+  "identity_notes": "Tokenizer receives the two texts as a sequence pair; label 1 is contradiction."
+}
