@@ -79,22 +79,13 @@ def main():
     add_box(
         ax,
         0.50,
-        0.12,
-        0.17,
-        0.09,
-        "AFP Full\nablation:\n+ FiLM",
+        0.10,
+        0.19,
+        0.10,
+        "AFP Full: + FiLM\n(contextual checkpoint;\nnot primary model)",
         face="white",
         linestyle="--",
-        fontsize=8,
-    )
-    ax.text(
-        0.585,
-        0.085,
-        "not central path",
-        ha="center",
-        va="center",
         fontsize=7.5,
-        style="italic",
     )
 
     ax.text(

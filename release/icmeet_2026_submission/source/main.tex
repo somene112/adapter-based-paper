@@ -28,7 +28,7 @@
 \institute{
 Nguyen Duc Hoang Phuc \at FPT University, Hanoi, Vietnam, \email{ndhphuc2005@gmail.com}
 \and
-Luu Van Son$^*$ \at Trung Vuong Secondary School, Quang Minh Commune, Hanoi City, Vietnam, \email{sonk10it@gmail.com}$^*$
+Luu Van Son$^*$ \at Trung Vuong Secondary School, Quang Minh Commune, Hanoi City, Vietnam, \email{sonk10it@gmail.com}
 \and
 Trang Ha \at Department of Information Technology -- H05, Hanoi, Vietnam, \email{hamaihuyen91@gmail.com}
 \and
@@ -50,14 +50,14 @@ This study examines the reliability and computational trade-offs of AI-based sen
 
 We address three research questions. RQ1 asks whether controlled synthetic generation can provide a useful starting point when combined with deduplication, leakage analysis, manual validation, hard-case evaluation, and source-grounded sanity checks. RQ2 asks whether frozen and cacheable multilingual sentence embeddings with lightweight adaptive fusion provide a useful predictive-efficiency trade-off relative to a simple E5-MLP bi-encoder and a PhoBERT cross-encoder. RQ3 asks how conclusions from the synthetic random split change under holdout evaluation, expanded manual validation, paired significance testing, mixed hard evaluation, and preliminary real-clause evaluation.
 
-The contribution of Adaptive Fusion Processing (AFP) does not lie in introducing an individually novel projection, adapter, FiLM, or matching operation. Instead, we evaluate their integration within a cached-embedding framework for Vietnamese legal contradiction detection. The primary modern-baseline model is AFP-no-FiLM, which uses projection and an Early Adapter without FiLM. AFP Full is retained only as an ablation/context model.
+The contribution of Adaptive Fusion Processing (AFP) does not lie in introducing an individually novel projection, adapter, FiLM, or matching operation. Instead, we evaluate their integration within a cached-embedding framework for Vietnamese legal contradiction detection. The primary evaluated comparison model is AFP-no-FiLM, which uses projection and an Early Adapter without FiLM. AFP Full (projection + Early Adapter + FiLM) is retained as a contextual checkpoint, not a controlled single-component ablation. AFP-no-FiLM is designated primary based on preserved ablation evidence; its lower trainable-parameter count and established checkpoint reproducibility make it the primary basis for reporting.
 
 \section{Related Work}
-Legal natural language inference (NLI) builds on pairwise semantic-reasoning datasets such as SNLI~\cite{bowman2015snli}. Legal-domain resources such as LEGAL-BERT, ContractNLI, CUAD, and LegalBench show the importance and cost of expert legal annotation~\cite{chalkidis2020legalbert,koreeda2021contractnli,hendrycks2021cuad,guha2023legalbench}. Vietnamese inference resources include ViNLI and ViLegalNLI~\cite{huynh2022vinli,duong2026vilegalnli}, but contradiction detection between statutory-style provisions remains distinct because exceptions and temporal validity must be handled carefully.
+Legal natural language inference (NLI) builds on pairwise semantic-reasoning datasets such as SNLI~\cite{bowman2015snli}. LEGAL-BERT and LegalBench advance legal-domain language modeling and benchmarking~\cite{chalkidis2020legalbert,guha2023legalbench}; CUAD and ContractNLI more directly illustrate expert legal annotation requirements~\cite{hendrycks2021cuad,koreeda2021contractnli}. Vietnamese inference resources include ViNLI~\cite{huynh2022vinli} and ViLegalNLI~\cite{duong2026vilegalnli}; ViLegalNLI uses an entailment/non-entailment formulation for statutory inference, which is not equivalent to contradiction/non-contradiction between provisions requiring same-condition incompatibility judgments, so it is not used as a drop-in contradiction benchmark.
 
 Sentence-pair classification is commonly implemented with either cross-encoders or bi-encoders. Cross-encoders such as BERT-style pair classifiers jointly encode both texts and allow token-level interaction~\cite{devlin2019bert}. Bi-encoders compute independent representations that can be reused. Sentence-BERT, SimCSE, DeBERTa, and E5 are important points in the sentence-representation landscape~\cite{reimers2019sentencebert,gao2021simcse,he2021deberta,wang2022e5}. In this paper, E5-MLP uses frozen/cached multilingual E5 embeddings and four-way pair features. AFP-no-FiLM adds projection and Early Adapter over the same cacheable embedding setting. PhoBERT is used as a Vietnamese cross-encoder that jointly encodes the text pair~\cite{nguyen2020phobert}.
 
-Adapters, AdapterFusion, and FiLM motivate parameter-conscious adaptation and feature modulation, but they are standard components~\cite{pfeiffer2021adapterfusion,perez2018film}. We therefore frame AFP as an empirical deployment-oriented integration rather than a new mathematical architecture. Large language models can assist controlled data generation and analysis, but direct use in legal review raises concerns about output stability, cost, and human responsibility~\cite{bommasani2021foundation,hendrycks2021mmlu}. BERTScore motivates embedding-based quality checks for generated text~\cite{zhang2020bertscore}.
+Adapters, AdapterFusion, and FiLM motivate parameter-conscious adaptation and feature modulation, but they are standard components~\cite{pfeiffer2021adapterfusion,perez2018film}. We therefore frame Adaptive Fusion Processing (AFP) as an empirical, deployment-oriented integration rather than a new mathematical architecture. Foundation models can assist controlled data generation and analysis, but direct use in legal review raises concerns about output stability, cost, and human responsibility~\cite{bommasani2021foundation}. BERTScore provides conceptual motivation for embedding-based quality checks for generated text~\cite{zhang2020bertscore}; it was not used as an explicit filter in the generation pipeline described here.
 
 \section{Dataset and Quality Control}
 \subsection{Task Definition and Label Semantics}
@@ -113,10 +113,20 @@ Structured legal confound & 22 & 7.3\% \\
 \subsection{Evaluation Protocol}
 We use a layered protocol rather than relying on one random split. The random split measures in-distribution synthetic performance. Holdout settings test whether conclusions persist when a topic or contradiction type is removed from training. Manual validation estimates generation quality on a human-reviewed sample. The mixed hard set deliberately combines near-miss examples, valid exceptions, temporal updates, and scope variants to measure false-positive behavior. Finally, the real-clause sanity set uses source-grounded legal clauses and reports only label-0 false positives because no verified positive real contradictions were available.
 
-All modern-baseline predictions are compared over identical row identifiers. For random-split AFP-no-FiLM versus PhoBERT, we use an exact paired McNemar test over disagreements and a paired bootstrap for F1 differences. For efficiency, cached downstream pair classification is separated from end-to-end raw text-pair inference. This separation is essential because E5-MLP and AFP-no-FiLM reuse pre-computed E5 embeddings, while PhoBERT jointly encodes each pair at inference time.
+All evaluated-model predictions are compared over identical row identifiers. For random-split AFP-no-FiLM versus PhoBERT, we use an exact paired McNemar test over disagreements and a paired bootstrap for F1 differences. For efficiency, cached downstream pair classification is separated from end-to-end raw text-pair inference. This separation is essential because E5-MLP and AFP-no-FiLM reuse pre-computed E5 embeddings, while PhoBERT jointly encodes each pair at inference time.
+
+\subsection{Reproducibility Summary}
+\textit{Generation:} \texttt{gpt-oss:20b} via Ollama (temperature 0.2, top-p 0.9, 2048-token context); 10 Vietnamese legal domains; 5 contradiction types; up to 6 retries; schema, length, leak-term, and Jaccard-similarity filters; balanced labels; stratified splits (seed 42).
+\textit{AFP-no-FiLM:} \texttt{intfloat/multilingual-e5-base} encoder (frozen, 768-dim); Projection $768\!\to\!1024$; 2-layer Pre-LN TransformerEncoder adapter ($d=1024$, 8 heads, ff 4096, dropout 0.1); four-way pair features; binary head; AdamW lr $3\!\times\!10^{-4}$, wd 0.01, batch 128, 6 epochs, seed 42, threshold 0.5.
+\textit{PhoBERT:} Fine-tuned \texttt{vinai/phobert-base}; max length 256; lr $2\!\times\!10^{-5}$; batch 8; 3 epochs; seed 42; threshold 0.5.
+\textit{Manual validation:} 300 items, randomly sampled, stratified by label and topic, single reviewer (NDHP), mutually exclusive quality tags, training data not re-labeled.
+\textit{Statistics:} Exact McNemar (\texttt{scipy.stats.binomtest}); 10,000-resample stratified bootstrap (seed 42, percentile CIs); two-sided Wilson CIs for FPR (z=1.96); threshold fixed at 0.5.
+Extended protocol details and full prompt templates are in the supplementary material.
 
 \section{Cached Adaptive Fusion Method}
-Each provision is encoded independently using frozen \texttt{multilingual-e5-base}; embeddings are cached before relation classification. This separates semantic encoding from downstream learning and supports repeated comparison after embeddings are available. The primary AFP-no-FiLM classifier applies a projection layer and an Early Adapter, constructs pairwise features $[h_A;h_B;|h_A-h_B|;h_A\odot h_B]$, and predicts contradiction with a binary classifier. Figure~\ref{fig:framework} shows the architecture. FiLM is absent from AFP-no-FiLM; AFP Full, which includes FiLM, is treated separately.
+Each provision is encoded independently using the frozen \texttt{multilingual-e5-base} encoder from the \texttt{intfloat} collection (768-dimensional output); embeddings are cached before relation classification. This separates semantic encoding from downstream learning and supports repeated comparison after embeddings are available.
+
+The primary AFP-no-FiLM classifier applies: (1)~a Projection layer (Linear $768\!\to\!1024$ + LayerNorm + GELU); (2)~an Early Adapter (2-layer Transformer encoder with $d_\text{model}=1024$, 8 heads, feedforward dimension 4096, GELU activation, Pre-LN, dropout 0.1); (3)~four-way pair features $[h_A;h_B;\lvert h_A-h_B\rvert;h_A\odot h_B]$ (4096-dimensional); and (4)~a binary classifier head (Linear $4096\!\to\!1024$ + GELU + Dropout 0.1 + Linear $1024\!\to\!2$). Figure~\ref{fig:framework} shows the architecture. AFP-no-FiLM has 30.18M trainable parameters and no FiLM block. AFP Full adds a FiLM gate after projection and is treated as a contextual checkpoint, not a substitute. E5-MLP uses the same frozen embeddings and four-way features, but has no AFP projection, adapter, or FiLM block (3.67M trainable parameters). PhoBERT encodes both texts jointly as a cross-encoder. AFP-no-FiLM was trained with AdamW (lr=$3\!\times\!10^{-4}$, weight decay $0.01$, batch 128, 6 epochs, seed 42, threshold 0.5). The best validation checkpoint is retained.
 
 \begin{figure}[t]
 \centering
@@ -125,11 +135,11 @@ Each provision is encoded independently using frozen \texttt{multilingual-e5-bas
 \label{fig:framework}
 \end{figure}
 
-The E5-MLP baseline receives the same frozen E5 embeddings and the same four-way features, but it has no AFP projection, adapter, or FiLM block. PhoBERT is a cross-encoder baseline: both texts are jointly tokenized and encoded for each pair. These architectures answer different deployment questions. Cached classifier latency excludes tokenization and encoder cost, while end-to-end raw-text inference includes those costs.
+PhoBERT (fine-tuned on the same training data, max length 256, lr=$2\!\times\!10^{-5}$, batch 8, 3 epochs, seed 42, threshold 0.5) jointly encodes each text pair at inference time. These architectures answer different deployment questions: cached classifier latency excludes tokenization and encoder cost, while end-to-end inference includes those costs. E5 end-to-end timing is unavailable; no cached-versus-end-to-end speedup ratio is therefore reported. The ``lightweight'' characterization applies to the cached repeated-comparison deployment scenario, not to first-pass online encoding.
 
 \section{Experimental Results}
 \subsection{Random Split and Significance}
-Table~\ref{tab:main} reports random-split performance. AFP-no-FiLM improves over E5-MLP but is nearly tied with PhoBERT. Because AFP-no-FiLM and PhoBERT differ by only 0.0004 F1, we applied an exact two-sided McNemar test and a stratified paired bootstrap on the same 2,200 test instances. The paired test did not establish a statistically significant AFP advantage: $n_{10}=8$, $n_{01}=7$, discordant $=15$, $p=1.000$, and the 95\% bootstrap interval for $\Delta$F1 is $[-0.0032,+0.0036]$.
+Table~\ref{tab:main} reports random-split performance. AFP-no-FiLM improves over E5-MLP but is nearly tied with PhoBERT. Because AFP-no-FiLM and PhoBERT differ by only 0.0004 F1, we applied an exact two-sided McNemar test (\texttt{scipy.stats.binomtest}) and a stratified paired bootstrap (10,000 resamples, seed 42, percentile intervals, stratified by positive/negative) on the same 2,200 test instances. The paired test did not establish a statistically significant AFP advantage: $n_{10}=8$, $n_{01}=7$, discordant $=15$, $p=1.000$, and the 95\% bootstrap interval for $\Delta$F1 is $[-0.0032,+0.0036]$. Threshold was fixed at 0.5 throughout; no threshold tuning was performed before testing.
 
 \begin{table}[t]
 \centering
@@ -148,30 +158,47 @@ PhoBERT & 0.9923 & 0.9927 & 0.9918 & 0.9923 \\
 
 The random-split confusion matrices reinforce the same interpretation. E5-MLP produces 19 false positives and 12 false negatives; AFP-no-FiLM produces 5 false positives and 11 false negatives; PhoBERT produces 8 false positives and 9 false negatives. These are strong synthetic-test results, but the later diagnostics show that they should not be read as evidence of reliable real-law reasoning.
 
-\subsection{Modern Baselines, Hard Cases, and Efficiency}
-Table~\ref{tab:comparison} summarizes the audited comparison. On the mixed hard set, E5-MLP has slightly higher F1 than AFP-no-FiLM, while AFP-no-FiLM has fewer false positives but introduces false negatives. All three models remain weak and over-predict contradiction. On the 24-row source-grounded real-clause sanity set, all gold labels are 0, so positive recall and F1 are not meaningful. AFP-no-FiLM and PhoBERT both produce 12 false positives, while E5-MLP produces 19.
+\subsection{Evaluated Models, Hard Cases, and Efficiency}
+Table~\ref{tab:comparison} summarizes the comparison across evaluation sets. On the mixed hard set, E5-MLP achieves slightly higher F1 than AFP-no-FiLM, while AFP-no-FiLM has fewer false positives but introduces false negatives. All three evaluated models remain weak on hard cases and over-predict contradiction. The 24-row real-clause set is a preliminary negative-case false-positive diagnostic only: all gold labels are 0, so positive recall and real-clause F1 are not estimable. AFP-no-FiLM and PhoBERT each produce 12 false positives (FPR 0.500; 95\% Wilson CI [0.31, 0.69]); E5-MLP produces 19 (FPR 0.792; 95\% Wilson CI [0.60, 0.91]).
 
 \begin{table}[t]
 \centering
-\caption{Modern baseline comparison. Real-clause rows are label-0 only; FP/24 and FPR measure false-positive behavior. Cached ms/pair times only downstream classification. E2E includes tokenizer/encoder work when available.}
+\caption{Diagnostic results. ``Synth.\ F1'' = synthetic random-split F1; ``Hard F1'' = mixed hard-set F1. Real-clause rows are label-0 only; FP/24 and FPR measure false-positive tendency on the preliminary negative-case diagnostic set (95\% Wilson CI in parentheses).}
 \label{tab:comparison}
+\small
 \begin{tabular}{lrrrrrr}
 \toprule
-Model & Random F1 & Hard F1 & Hard FP/FN & Real FP/24 & Real FPR & ms/pair \\
+Model & Synth.\ F1 & Hard F1 & Hard FP/FN & Real FP/24 & Real FPR (95\% CI) \\
 \midrule
-E5-MLP & 0.9860 & 0.6742 & 145/0 & 19 & 0.792 & 0.0073 cached \\
-AFP-no-FiLM & 0.9927 & 0.6698 & 136/6 & 12 & 0.500 & 0.0637 cached \\
-PhoBERT & 0.9923 & 0.6575 & 142/7 & 12 & 0.500 & 8.0316 E2E \\
+E5-MLP & 0.9860 & 0.6742 & 145/0 & 19 & 0.792 (0.60, 0.91) \\
+AFP-no-FiLM & 0.9927 & 0.6698 & 136/6 & 12 & 0.500 (0.31, 0.69) \\
+PhoBERT & 0.9923 & 0.6575 & 142/7 & 12 & 0.500 (0.31, 0.69) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The efficiency conclusion is mode-specific. E5-MLP is the cheapest cached classifier with 3.67M trainable parameters and 26.49 MB peak allocated GPU memory. AFP-no-FiLM has 30.18M trainable parameters and 232.26 MB peak allocated memory. The preserved PhoBERT measurement is end-to-end raw text-pair inference at 8.0316 ms/pair and 921.94 MB peak allocated memory. End-to-end E5-MLP and AFP-no-FiLM timings are unavailable, so no cached-versus-end-to-end speedup ratio is reported.
+\begin{table}[t]
+\centering
+\caption{Efficiency summary. Cached and E2E columns are \emph{not} comparable (different deployment modes). No speedup ratio is claimed. E5-MLP and AFP-no-FiLM E2E timings are unavailable; PhoBERT cached timing is unavailable. Params = trainable downstream parameters only; E5 encoder (frozen) is excluded.}
+\label{tab:efficiency}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & Params & Cached ms/pair & E2E ms/pair & Peak GPU MB \\
+\midrule
+E5-MLP & 3.67M & 0.0073 & N/A & 26.49 (cached) \\
+AFP-no-FiLM & 30.18M & 0.0637 & N/A & 232.26 (cached) \\
+PhoBERT & $\sim$135M & N/A & 8.0316 & 921.94 (E2E) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:efficiency} summarizes efficiency. The cached and E2E columns are not directly comparable. End-to-end E5-MLP and AFP-no-FiLM timings are unavailable; no speedup ratio is claimed. The cached efficiency applies only to repeated comparisons over pre-computed embeddings.
 
 \subsection{Holdout and Real-Clause Diagnostics}
-Topic holdout reduces precision substantially: AFP-no-FiLM obtains F1 = 0.8843 with confusion matrix $[[709,270],[1,1036]]$. Balanced type holdout reaches F1 = 0.9788 on a held-out synthetic contradiction type, but this remains synthetic evidence rather than broad real-law generalization.
+For the topic holdout (held-out domain: Environmental Law; $N_\text{test}=2016$), AFP-no-FiLM obtains F1~$=$~0.8843, confusion $[[709,270],[1,1036]]$. For the type holdout (held-out type: Implicit Semantic Conflict; $N_\text{test}=1954$, balanced), AFP-no-FiLM obtains F1~$=$~0.9788 on held-out synthetic pairs; this remains within-distribution synthetic evidence. Only AFP-no-FiLM was evaluated on holdouts.
 
-For source-grounded real clauses, 24 pairs passed strict verification out of the original target of 50. All 24 verified pairs are non-contradictory: 12 temporal updates, 10 compatible clarifications, and 2 general--specific consistencies. The set was verified by a single reviewer and contains no verified positive real contradictions. AFP Full, a different contextual checkpoint, produces 10 false positives out of 24 (FPR 0.417), while the primary AFP-no-FiLM baseline produces 12 false positives out of 24 (FPR 0.500). The AFP Full result is not substituted for AFP-no-FiLM.
+The real-clause set is a \textbf{preliminary negative-case false-positive diagnostic}. From a 60-candidate pool, 24 pairs passed verbatim verification and source tracing (out of an original target of 50; 26 did not reach final-ready status, primarily due to paraphrase-summary form requiring human verbatim verification). All 24 verified pairs are non-contradictory (label 0): 12 temporal updates consistent under different effective periods, 10 compatible clarifications, and 2 general--specific consistencies. The set was verified by a single reviewer (NDHP) and contains no verified positive real contradictions. Consequently, this set cannot estimate real-clause recall, precision, or F1; it measures false-positive tendency on non-contradictory pairs only. AFP Full (a separate contextual checkpoint with FiLM) produces 10 false positives out of 24 (FPR 0.417; 95\% Wilson CI [0.24, 0.61]); AFP-no-FiLM produces 12 (FPR 0.500; 95\% Wilson CI [0.31, 0.69]). The overlapping confidence intervals mean this difference is not evidence of FiLM superiority. AFP Full is not substituted for AFP-no-FiLM.
 
 \begin{table}[t]
 \centering
@@ -211,14 +238,14 @@ High-confidence error & Probability remains high even where legal reasoning is w
 \end{table}
 
 \section{Discussion and Limitations}
-The main lesson is that synthetic random-split performance substantially overestimates legal-reasoning reliability. Controlled generation is useful for bootstrapping a low-resource task, but manual validation and hard evaluation reveal structured errors around valid exceptions, temporal updates, scope restrictions, complementary provisions, and near duplicates.
+The main lesson is that synthetic random-split performance substantially overestimates legal-reasoning reliability. Generation with local LLMs can bootstrap a low-resource task, but manual validation and hard evaluation reveal structured errors around valid exceptions, temporal updates, scope restrictions, complementary provisions, and near duplicates.
 
-AFP-no-FiLM adds measurable but limited value beyond E5-MLP. It improves random-split F1 and reduces false positives on hard and real-clause evaluations, but it is more expensive than E5-MLP in cached mode and slightly trails E5-MLP on hard-set F1. AFP-no-FiLM also does not replace PhoBERT: their random-split F1 values are nearly identical, paired testing does not support a superiority claim, and both remain weak on hard and real-clause evaluation. AFP-no-FiLM is best interpreted as an efficiency-oriented alternative for repeated comparison after embeddings are pre-computed or cached.
+AFP-no-FiLM adds measurable but limited value beyond E5-MLP. It improves random-split F1 and reduces false positives on hard and real-clause diagnostics, but it is more expensive than E5-MLP in cached mode and slightly trails E5-MLP on hard-set F1. AFP-no-FiLM does not replace PhoBERT: their random-split F1 values are nearly identical, paired testing does not support a superiority claim, and both remain weak on hard and real-clause evaluation. AFP-no-FiLM is best interpreted as an efficiency-oriented alternative for repeated comparison after embeddings are pre-computed.
 
-Several limitations remain. The training data are mainly synthetic. The real-clause component is preliminary: only 24/50 strict pairs were completed, all are label 0, verification used one reviewer, and there are no verified positive real-clause contradictions. AFP-no-FiLM's real-clause FPR of 0.500 is a serious weakness. End-to-end E5-MLP and AFP-no-FiLM latency measurements are unavailable. SBERT, SimCSE, and DeBERTa are discussed but not experimentally evaluated. The model is a binary classifier and does not provide legal rationales; it is not production ready and cannot replace expert legal verification.
+Several limitations remain. The training data are mainly synthetic. The real-clause component is preliminary: only 24 pairs were verified to final-ready status, all are label 0, verification used one reviewer, and there are no verified positive real contradictions. AFP-no-FiLM's false-positive rate of 0.500 on non-contradictory real pairs is a serious weakness; the 95\% Wilson CI of [0.31, 0.69] confirms substantial uncertainty. End-to-end E5-MLP and AFP-no-FiLM latency measurements are unavailable. SBERT, SimCSE, and DeBERTa are discussed but not experimentally evaluated. The model is a binary classifier and does not provide legal rationales; it is not production ready and cannot replace expert legal verification.
 
 \section{Conclusion}
-This paper presented Vietnamese legal contradiction detection as a controlled data-construction, cached-embedding modeling, and reliability-evaluation problem. The method is not a mathematically new architecture; it is an audited integration and evaluation of cached sentence embeddings, lightweight downstream adaptation, and sentence-pair classification for a low-resource legal NLP task. AFP-no-FiLM reaches high random-split F1, but hard cases and source-grounded real clauses show that reliability remains limited. The final conclusion is conservative: cached adaptive fusion may be useful for repeated screening workflows after embeddings are available, but robust real-clause contradiction detection requires expert-labeled real data, verified positive contradictions, calibration, explanation, and human review.
+This paper studied Vietnamese legal contradiction detection under scarce labeled data, using controlled LLM-generated pairs, layered diagnostic evaluation, and cached E5 embeddings with lightweight adaptive fusion. AFP-no-FiLM is not a mathematically new architecture; its value is an evaluated integration for a low-resource task with honest reporting of limitations. The practical conclusion is conservative: cached embedding comparison may support repeated screening after embeddings are available, but reliable legal contradiction detection requires expert-labeled real data with verified positives, multiple annotators, calibration, explanation, and human review.
 
 \section*{Acknowledgments}
 This research was funded under the project ``Research and Application of Big Data Technology to Develop a Data Management System Serving Work Requirements'' (Project Code: BCN.2024.H05.02).

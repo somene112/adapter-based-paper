@@ -1,0 +1,38 @@
+[
+  {
+    "model": "E5-MLP",
+    "fp": 19,
+    "n": 24,
+    "fpr": 0.7917,
+    "wilson_95_ci_lo": 0.5953,
+    "wilson_95_ci_hi": 0.9076,
+    "interpretation": "On 24 label-0 pairs, point estimate FPR=0.792; 95% Wilson CI [0.595, 0.908]."
+  },
+  {
+    "model": "AFP-no-FiLM",
+    "fp": 12,
+    "n": 24,
+    "fpr": 0.5,
+    "wilson_95_ci_lo": 0.3143,
+    "wilson_95_ci_hi": 0.6857,
+    "interpretation": "On 24 label-0 pairs, point estimate FPR=0.500; 95% Wilson CI [0.314, 0.686]."
+  },
+  {
+    "model": "PhoBERT",
+    "fp": 12,
+    "n": 24,
+    "fpr": 0.5,
+    "wilson_95_ci_lo": 0.3143,
+    "wilson_95_ci_hi": 0.6857,
+    "interpretation": "On 24 label-0 pairs, point estimate FPR=0.500; 95% Wilson CI [0.314, 0.686]."
+  },
+  {
+    "model": "AFP Full",
+    "fp": 10,
+    "n": 24,
+    "fpr": 0.4167,
+    "wilson_95_ci_lo": 0.2447,
+    "wilson_95_ci_hi": 0.6117,
+    "interpretation": "On 24 label-0 pairs, point estimate FPR=0.417; 95% Wilson CI [0.245, 0.612]."
+  }
+]

@@ -97,7 +97,7 @@ def main():
         (0.775, 0.68, "Train / validation /\ntest split"),
         (0.775, 0.49, "Manual validation\n300"),
         (0.775, 0.30, "Hard evaluation\nset"),
-        (0.775, 0.15, "Reliability analysis:\nlabel noise; exceptions;\ntemporal updates;\nnear duplicates"),
+        (0.775, 0.15, "Real-clause\nfalse-positive\ndiagnostic (n=24)"),
     ]
 
     heights = {0: 0.28, 9: 0.13}
