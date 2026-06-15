@@ -1,6 +1,6 @@
 {
   "schema_version": "priority12-v1",
-  "entry_count": 114,
+  "entry_count": 116,
   "records": [
     {
       "result_key": "dataset_train_count",
@@ -80,7 +80,47 @@
       "table_or_figure": "Table 9",
       "rounding_rule": "integer",
       "recomputation_status": "validated",
-      "notes": ""
+      "notes": "Hard metrics are computed from prediction files aligned to annotation/full_eval_300.csv, not annotation/hard_validation_set.csv."
+    },
+    {
+      "result_key": "hard_eval_scored_label0_count",
+      "displayed_value": "150",
+      "full_precision_value": 150,
+      "unit": "rows",
+      "source_file": "results/hard_eval_provenance_reconciliation.json",
+      "source_sha256": "e10dcfa4493773ef24789eb9d2692c959247041f01ded4b4840c8979baf0febf",
+      "source_json_key": "scored_dataset.gold_label_counts.0",
+      "csv_derivation": "annotation/full_eval_300.csv target_label count",
+      "dataset": "mixed hard eval",
+      "model": "",
+      "model_variant": "",
+      "checkpoint_path": "",
+      "checkpoint_sha256": "",
+      "paper_section": "Hard Evaluation",
+      "table_or_figure": "Table 1",
+      "rounding_rule": "integer",
+      "recomputation_status": "validated",
+      "notes": "Scored hard-evaluation dataset is annotation/full_eval_300.csv with target_label as gold."
+    },
+    {
+      "result_key": "hard_eval_scored_label1_count",
+      "displayed_value": "150",
+      "full_precision_value": 150,
+      "unit": "rows",
+      "source_file": "results/hard_eval_provenance_reconciliation.json",
+      "source_sha256": "e10dcfa4493773ef24789eb9d2692c959247041f01ded4b4840c8979baf0febf",
+      "source_json_key": "scored_dataset.gold_label_counts.1",
+      "csv_derivation": "annotation/full_eval_300.csv target_label count",
+      "dataset": "mixed hard eval",
+      "model": "",
+      "model_variant": "",
+      "checkpoint_path": "",
+      "checkpoint_sha256": "",
+      "paper_section": "Hard Evaluation",
+      "table_or_figure": "Table 1",
+      "rounding_rule": "integer",
+      "recomputation_status": "validated",
+      "notes": "Scored hard-evaluation dataset is annotation/full_eval_300.csv with target_label as gold."
     },
     {
       "result_key": "manual_validation_count",

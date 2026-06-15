@@ -1,0 +1,96 @@
+{
+  "analysis_date": "2026-06-15",
+  "constraints": [
+    "No model retraining",
+    "No new model inference",
+    "No new dataset split",
+    "Existing prediction artifacts only"
+  ],
+  "random_afp_no_film_vs_e5_mlp": {
+    "comparison": "AFP-no-FiLM vs E5-MLP random-test paired analysis",
+    "n": 2200,
+    "id_alignment": "PASS",
+    "label_alignment": "PASS",
+    "afp_metrics": {
+      "accuracy": 0.9927272727272727,
+      "precision": 0.9954296160877514,
+      "recall": 0.99,
+      "f1": 0.9927073837739289,
+      "confusion_matrix": [
+        [
+          1095,
+          5
+        ],
+        [
+          11,
+          1089
+        ]
+      ]
+    },
+    "e5_metrics": {
+      "accuracy": 0.985909090909091,
+      "precision": 0.982836495031617,
+      "recall": 0.9890909090909091,
+      "f1": 0.9859537834164024,
+      "confusion_matrix": [
+        [
+          1081,
+          19
+        ],
+        [
+          12,
+          1088
+        ]
+      ]
+    },
+    "mcnemar": {
+      "n10_afp_correct_e5_wrong": 18,
+      "n01_afp_wrong_e5_correct": 3,
+      "discordant": 21,
+      "method": "exact two-sided scipy.stats.binomtest",
+      "p_value": 0.0014896392822265625,
+      "significant_alpha_0.05": true
+    },
+    "bootstrap": {
+      "metric": "delta_f1",
+      "observed": 0.006753600357526479,
+      "n_iters": 10000,
+      "seed": 42,
+      "ci_lo_2.5": 0.003137319520733045,
+      "ci_hi_97.5": 0.010798774804043093,
+      "ci_contains_zero": false
+    }
+  },
+  "real_negative_afp_full_vs_afp_no_film": {
+    "comparison": "AFP Full vs AFP-no-FiLM on 24 label-0 real-negative rows",
+    "n": 24,
+    "id_alignment": "PASS",
+    "label_set": [
+      0
+    ],
+    "afp_full_fp": 10,
+    "afp_no_film_fp": 12,
+    "mcnemar": {
+      "n10_full_correct_no_film_wrong": 3,
+      "n01_full_wrong_no_film_correct": 1,
+      "discordant": 4,
+      "method": "exact two-sided scipy.stats.binomtest",
+      "p_value": 0.625,
+      "significant_alpha_0.05": false
+    },
+    "interpretation": "No positive-class metric is computed because all 24 rows are label 0."
+  },
+  "leakage_existing_artifact_summary": {
+    "source": "results\\final_logs\\leakage_random.txt",
+    "summary": [
+      "[INFO] train=7020 val=780 test=2200",
+      "[CHECK] overlap pair_id train∩test: 0",
+      "[CHECK] overlap text-signature train∩test: 2",
+      "[SIM] sampled Jaccard max=0.8938, p50=0.5266, p90=0.6330, p99=0.7606",
+      "[SIM] max pair_ids (test, train) = ('VNLAW_525474AF19CF', 'VNLAW_0645896ABA09')",
+      "[WARN] Potential leakage: exact duplicates across splits found.",
+      "[WARN] Very high lexical similarity in samples. Consider stronger dedup or harder split."
+    ],
+    "note": "Existing leakage artifact reports two exact text-signature overlaps and sampled high-similarity evidence in the manuscript; no new split or retraining was created."
+  }
+}

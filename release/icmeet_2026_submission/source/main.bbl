@@ -1,0 +1,131 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{{#1}}
+\providecommand{\urlprefix}{URL }
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{DOI~\discretionary{}{}{}#1}\else
+  \providecommand{\doi}{DOI~\discretionary{}{}{}\begingroup
+  \urlstyle{rm}\Url}\fi
+\providecommand{\eprint}[2][]{\url{#2}}
+
+\bibitem[{Bommasani et~al(2021)Bommasani, Hudson, Adeli, Altman, Arora, von
+  Arx, Bernstein, Bohg, Bosselut, Brunskill et~al}]{bommasani2021foundation}
+Bommasani R, Hudson DA, Adeli E, Altman R, Arora S, von Arx S, Bernstein MS,
+  Bohg J, Bosselut A, Brunskill E, et~al (2021) On the opportunities and risks
+  of foundation models. arXiv preprint
+  \urlprefix\url{https://arxiv.org/abs/2108.07258}, arXiv:2108.07258
+
+\bibitem[{Bowman et~al(2015)Bowman, Angeli, Potts, and
+  Manning}]{bowman2015snli}
+Bowman SR, Angeli G, Potts C, Manning CD (2015) A large annotated corpus for
+  learning natural language inference. In: Proceedings of the 2015 Conference
+  on Empirical Methods in Natural Language Processing, Association for
+  Computational Linguistics, pp 632--642, \doi{10.18653/v1/D15-1075},
+  \urlprefix\url{https://aclanthology.org/D15-1075/}
+
+\bibitem[{Chalkidis et~al(2020)Chalkidis, Fergadiotis, Malakasiotis, Aletras,
+  and Androutsopoulos}]{chalkidis2020legalbert}
+Chalkidis I, Fergadiotis M, Malakasiotis P, Aletras N, Androutsopoulos I (2020)
+  {LEGAL-BERT}: The muppets straight out of law school. In: Findings of the
+  Association for Computational Linguistics: EMNLP 2020, Association for
+  Computational Linguistics, pp 2898--2904,
+  \doi{10.18653/v1/2020.findings-emnlp.261},
+  \urlprefix\url{https://aclanthology.org/2020.findings-emnlp.261/}
+
+\bibitem[{Devlin et~al(2019)Devlin, Chang, Lee, and Toutanova}]{devlin2019bert}
+Devlin J, Chang MW, Lee K, Toutanova K (2019) {BERT}: Pre-training of deep
+  bidirectional transformers for language understanding. In: Proceedings of the
+  2019 Conference of the North American Chapter of the Association for
+  Computational Linguistics: Human Language Technologies, Association for
+  Computational Linguistics, pp 4171--4186, \doi{10.18653/v1/N19-1423},
+  \urlprefix\url{https://aclanthology.org/N19-1423/}
+
+\bibitem[{Duong et~al(2026)Duong, Ho, Huynh, and Nguyen}]{duong2026vilegalnli}
+Duong NTH, Ho MN, Huynh TV, Nguyen KV (2026) {ViLegalNLI}: Natural language
+  inference for vietnamese legal texts. arXiv preprint
+  \urlprefix\url{https://arxiv.org/abs/2605.00116}, arXiv:2605.00116
+
+\bibitem[{Gao et~al(2021)Gao, Yao, and Chen}]{gao2021simcse}
+Gao T, Yao X, Chen D (2021) {SimCSE}: Simple contrastive learning of sentence
+  embeddings. In: Proceedings of the 2021 Conference on Empirical Methods in
+  Natural Language Processing, pp 6894--6910,
+  \doi{10.18653/v1/2021.emnlp-main.552},
+  \urlprefix\url{https://aclanthology.org/2021.emnlp-main.552/}
+
+\bibitem[{Guha et~al(2023)Guha, Nyarko, Ho, R{\'e}, Chilton, Narayana,
+  Chohlas-Wood, Peters, Waldon, Rockmore, Zambrano et~al}]{guha2023legalbench}
+Guha N, Nyarko J, Ho DE, R{\'e} C, Chilton A, Narayana A, Chohlas-Wood A,
+  Peters A, Waldon B, Rockmore DN, Zambrano D, et~al (2023) {LegalBench}: A
+  collaboratively built benchmark for measuring legal reasoning in large
+  language models. In: Advances in Neural Information Processing Systems,
+  vol~36, \urlprefix\url{https://arxiv.org/abs/2308.11462}
+
+\bibitem[{He et~al(2021)He, Liu, Gao, and Chen}]{he2021deberta}
+He P, Liu X, Gao J, Chen W (2021) {DeBERTa}: Decoding-enhanced {BERT} with
+  disentangled attention. In: International Conference on Learning
+  Representations, \urlprefix\url{https://openreview.net/forum?id=XPZIaotutsD}
+
+\bibitem[{Hendrycks et~al(2021)Hendrycks, Burns, Chen, and
+  Ball}]{hendrycks2021cuad}
+Hendrycks D, Burns C, Chen A, Ball S (2021) {CUAD}: An expert-annotated {NLP}
+  dataset for legal contract review. arXiv preprint
+  \urlprefix\url{https://arxiv.org/abs/2103.06268}, arXiv:2103.06268
+
+\bibitem[{Huynh et~al(2022)Huynh, Nguyen, and Nguyen}]{huynh2022vinli}
+Huynh TV, Nguyen KV, Nguyen NLT (2022) {ViNLI}: A vietnamese corpus for studies
+  on open-domain natural language inference. In: Proceedings of the 29th
+  International Conference on Computational Linguistics, International
+  Committee on Computational Linguistics, pp 3858--3872,
+  \urlprefix\url{https://aclanthology.org/2022.coling-1.339/}
+
+\bibitem[{Koreeda and Manning(2021)}]{koreeda2021contractnli}
+Koreeda Y, Manning CD (2021) {ContractNLI}: A dataset for document-level
+  natural language inference for contracts. In: Findings of the Association for
+  Computational Linguistics: EMNLP 2021, Association for Computational
+  Linguistics, pp 1907--1919, \doi{10.18653/v1/2021.findings-emnlp.164},
+  \urlprefix\url{https://aclanthology.org/2021.findings-emnlp.164/}
+
+\bibitem[{Nguyen and Nguyen(2020)}]{nguyen2020phobert}
+Nguyen DQ, Nguyen AT (2020) {PhoBERT}: Pre-trained language models for
+  vietnamese. In: Findings of the Association for Computational Linguistics:
+  EMNLP 2020, Association for Computational Linguistics, pp 1037--1042,
+  \doi{10.18653/v1/2020.findings-emnlp.92},
+  \urlprefix\url{https://aclanthology.org/2020.findings-emnlp.92/}
+
+\bibitem[{Perez et~al(2018)Perez, Strub, de~Vries, Dumoulin, and
+  Courville}]{perez2018film}
+Perez E, Strub F, de~Vries H, Dumoulin V, Courville A (2018) {FiLM}: Visual
+  reasoning with a general conditioning layer. In: Proceedings of the AAAI
+  Conference on Artificial Intelligence, vol~32,
+  \doi{10.1609/aaai.v32i1.11671},
+  \urlprefix\url{https://ojs.aaai.org/index.php/AAAI/article/view/11671}
+
+\bibitem[{Pfeiffer et~al(2021)Pfeiffer, Kamath, R{\"u}ckl{\'e}, Cho, and
+  Gurevych}]{pfeiffer2021adapterfusion}
+Pfeiffer J, Kamath A, R{\"u}ckl{\'e} A, Cho K, Gurevych I (2021)
+  {AdapterFusion}: Non-destructive task composition for transfer learning. In:
+  Proceedings of the 16th Conference of the European Chapter of the Association
+  for Computational Linguistics: Main Volume, Association for Computational
+  Linguistics, pp 487--503, \doi{10.18653/v1/2021.eacl-main.39},
+  \urlprefix\url{https://aclanthology.org/2021.eacl-main.39/}
+
+\bibitem[{Reimers and Gurevych(2019)}]{reimers2019sentencebert}
+Reimers N, Gurevych I (2019) Sentence-{BERT}: Sentence embeddings using siamese
+  {BERT}-networks. In: Proceedings of the 2019 Conference on Empirical Methods
+  in Natural Language Processing and the 9th International Joint Conference on
+  Natural Language Processing, pp 3982--3992, \doi{10.18653/v1/D19-1410},
+  \urlprefix\url{https://aclanthology.org/D19-1410/}
+
+\bibitem[{Wang et~al(2022)Wang, Yang, Huang, Jiao, Yang, Jiang, Majumder, and
+  Wei}]{wang2022e5}
+Wang L, Yang N, Huang X, Jiao B, Yang L, Jiang D, Majumder R, Wei F (2022) Text
+  embeddings by weakly-supervised contrastive pre-training. arXiv preprint
+  \urlprefix\url{https://arxiv.org/abs/2212.03533}, arXiv:2212.03533
+
+\bibitem[{Wang et~al(2024)Wang, Yang, Huang, Yang, Majumder, and
+  Wei}]{wang2024multilingual_e5}
+Wang L, Yang N, Huang X, Yang L, Majumder R, Wei F (2024) Multilingual {E5}
+  text embeddings: A technical report. arXiv preprint
+  \urlprefix\url{https://arxiv.org/abs/2402.05672}, arXiv:2402.05672
+
+\end{thebibliography}

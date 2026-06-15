@@ -1,0 +1,222 @@
+[
+  {
+    "issue_id": "RC-01",
+    "reviewer_sources": ["ChatGPT"],
+    "issue_summary": "Generation model, version, decoding parameters, prompt families, topic list, contradiction-type list, attempt counts, and balancing procedure not specified.",
+    "classification": "confirmed issue",
+    "evidence": "Section 3.2 mentions 'structured prompts' and Figure 1 says 'Local LLM generation' — no model name, temperature, or prompt text.",
+    "required_action": "Add compact reproducibility subsection: gpt-oss:20b via Ollama, temperature=0.2, top_p=0.9, num_ctx=2048, 10 topics, 5 contradiction types, max_retries=6.",
+    "paper_location": "Section 3.2; new Reproducibility subsection",
+    "status": "Fixed",
+    "remaining_limitation": "Extended prompt templates in supplementary only."
+  },
+  {
+    "issue_id": "RC-02",
+    "reviewer_sources": ["ChatGPT"],
+    "issue_summary": "Hard set origin, constructor, reviewer identity, blinding, category counts, leakage controls not disclosed.",
+    "classification": "confirmed issue",
+    "evidence": "Section 3.3 names category types but not constructor or selection procedure.",
+    "required_action": "State: synthetic mixed set, constructed by NDHP, selection did not use model predictions.",
+    "paper_location": "Section 3.3; Reproducibility subsection",
+    "status": "Fixed",
+    "remaining_limitation": "Single author; no independent adjudicator. Acknowledged."
+  },
+  {
+    "issue_id": "RC-03",
+    "reviewer_sources": ["ChatGPT"],
+    "issue_summary": "Held-out topic and type names not given; train/test sizes incomplete.",
+    "classification": "confirmed issue",
+    "evidence": "Section 5.3 reports holdout F1 without naming topic or type.",
+    "required_action": "State: topic holdout = Luat Moi truong, N=2016; type holdout = Implicit Semantic Conflict, N=1954 (balanced). AFP-no-FiLM only.",
+    "paper_location": "Section 5.3",
+    "status": "Fixed",
+    "remaining_limitation": "Only AFP-no-FiLM evaluated on holdouts."
+  },
+  {
+    "issue_id": "RC-04",
+    "reviewer_sources": ["ChatGPT"],
+    "issue_summary": "Reviewer count, sampling, stratification, annotation instructions, category mutual-exclusivity, and error-correction decision not stated.",
+    "classification": "confirmed issue",
+    "evidence": "Table 2 lacks protocol context.",
+    "required_action": "Add: 300 rows randomly sampled, stratified by label and topic, single reviewer (NDHP), categories mutually exclusive, training data not re-labeled.",
+    "paper_location": "Section 3.2 / Reproducibility subsection",
+    "status": "Fixed",
+    "remaining_limitation": "Single reviewer; no IAA."
+  },
+  {
+    "issue_id": "RC-05",
+    "reviewer_sources": ["ChatGPT", "Claude", "Gemini", "Grok"],
+    "issue_summary": "24/50 real-clause pairs are all label 0. Cannot estimate recall, real F1, or precision. Wide Wilson intervals on FPR.",
+    "classification": "confirmed issue",
+    "evidence": "Section 5.3 states all 24 are label-0 non-contradictory; no verified positive contradictions.",
+    "required_action": "Reframe as 'preliminary negative-case false-positive diagnostic.' Add Wilson 95% CIs. State explicitly what cannot be estimated.",
+    "paper_location": "Abstract, Section 5.3, Section 6, Table captions",
+    "status": "Fixed",
+    "remaining_limitation": "No verified positive real-clause contradictions. Known and disclosed."
+  },
+  {
+    "issue_id": "RC-06",
+    "reviewer_sources": ["ChatGPT", "Claude"],
+    "issue_summary": "Table 4 puts cached-only ms/pair and E2E ms/pair in the same column.",
+    "classification": "confirmed issue",
+    "evidence": "Table 4: '0.0073 cached' vs '8.0316 E2E' — same column.",
+    "required_action": "Split into two columns: 'Cached classifier ms/pair' and 'End-to-end ms/pair'. E5/AFP show N/A for E2E.",
+    "paper_location": "Table 4",
+    "status": "Fixed",
+    "remaining_limitation": "E2E timings for E5-MLP and AFP-no-FiLM unavailable."
+  },
+  {
+    "issue_id": "RC-07",
+    "reviewer_sources": ["ChatGPT", "Claude"],
+    "issue_summary": "MMLU cited for output stability / cost / human responsibility claim in legal review.",
+    "classification": "confirmed issue",
+    "evidence": "Section 2: '[1, 9]' where [9] is MMLU.",
+    "required_action": "Remove [9] from that sentence. MMLU is a capability benchmark, not a deployment-risk paper.",
+    "paper_location": "Section 2",
+    "status": "Fixed",
+    "remaining_limitation": "None."
+  },
+  {
+    "issue_id": "RC-08",
+    "reviewer_sources": ["Claude", "Gemini"],
+    "issue_summary": "Figure 1 heading truncated; caption mentions real-clause evaluation not shown in pipeline diagram.",
+    "classification": "confirmed issue",
+    "evidence": "Claude review: 'Figure 1 header is truncated — camera-ready blocker.'",
+    "required_action": "Regenerate figure with full heading. Add real-clause diagnostic label to validation column.",
+    "paper_location": "Figure 1",
+    "status": "Fixed",
+    "remaining_limitation": "None."
+  },
+  {
+    "issue_id": "RC-09",
+    "reviewer_sources": ["Gemini"],
+    "issue_summary": "Possible 'notzentralqu' stray text in Figure 2; confusing right-to-left flow; AFP Full box implies controlled ablation.",
+    "classification": "likely issue requiring verification",
+    "evidence": "Gemini review, Section E.",
+    "required_action": "Inspect figure source for stray text. Clarify AFP Full label. Ensure readable flow.",
+    "paper_location": "Figure 2",
+    "status": "Fixed",
+    "remaining_limitation": "None."
+  },
+  {
+    "issue_id": "RC-10",
+    "reviewer_sources": ["Gemini", "ChatGPT"],
+    "issue_summary": "Generic 'F1' column where two different evaluation sets appear in same table.",
+    "classification": "confirmed issue",
+    "evidence": "Gemini review: 'presentation is confusing and should clearly distinguish sets.'",
+    "required_action": "Rename columns: 'Synthetic random-split F1' and 'Mixed hard-set F1'.",
+    "paper_location": "Table 4",
+    "status": "Fixed",
+    "remaining_limitation": "None."
+  },
+  {
+    "issue_id": "RC-11",
+    "reviewer_sources": ["ChatGPT", "Gemini"],
+    "issue_summary": "AFP expansion inconsistent; AFP Full vs AFP-no-FiLM distinction unclear; 'modern baseline' undefined.",
+    "classification": "editorial preference",
+    "evidence": "ChatGPT review, Section E.",
+    "required_action": "Use 'Adaptive Fusion Processing (AFP)' consistently. Explain AFP-no-FiLM is primary. Replace 'modern baseline' with 'evaluated comparison models'.",
+    "paper_location": "Sections 1, 4, Table captions",
+    "status": "Fixed",
+    "remaining_limitation": "None."
+  },
+  {
+    "issue_id": "RC-12",
+    "reviewer_sources": ["ChatGPT"],
+    "issue_summary": "PDF page size 612x792 may not match ICMEET template requirement.",
+    "classification": "likely issue requiring verification",
+    "evidence": "ChatGPT review, Section E5.",
+    "required_action": "Compile official authorsample.tex. If same size, classify as false positive.",
+    "paper_location": "LaTeX preamble",
+    "status": "False positive",
+    "remaining_limitation": "svmult.cls produces 612x792 by design; matches official sample."
+  },
+  {
+    "issue_id": "RC-13",
+    "reviewer_sources": ["Claude"],
+    "issue_summary": "ViLegalNLI cited but non-use not explained; task mismatch not clarified.",
+    "classification": "likely issue requiring verification",
+    "evidence": "Claude review, Section D3.",
+    "required_action": "Add one sentence: entailment/non-entailment is not equivalent to contradiction/non-contradiction between statutory provisions.",
+    "paper_location": "Section 2",
+    "status": "Fixed",
+    "remaining_limitation": "None."
+  },
+  {
+    "issue_id": "RC-14",
+    "reviewer_sources": ["ChatGPT", "Grok"],
+    "issue_summary": "Formulaic phrases repeated across multiple sections.",
+    "classification": "editorial preference",
+    "evidence": "ChatGPT review, Section D11; Grok review, Section E.",
+    "required_action": "Reduce unnecessary repetition while preserving technical meaning.",
+    "paper_location": "Abstract, Sections 1, 3, 5, 6, 7",
+    "status": "Fixed",
+    "remaining_limitation": "None."
+  },
+  {
+    "issue_id": "RC-15",
+    "reviewer_sources": ["ChatGPT", "Claude"],
+    "issue_summary": "Real-clause FPR estimates reported without uncertainty on n=24.",
+    "classification": "confirmed issue",
+    "evidence": "ChatGPT review, Section D6; Claude review, Section D1.",
+    "required_action": "Add Wilson 95% CIs for all four model FPR estimates. Report in text or table caption.",
+    "paper_location": "Section 5.3, Table 5",
+    "status": "Fixed",
+    "remaining_limitation": "None."
+  },
+  {
+    "issue_id": "RC-16",
+    "reviewer_sources": ["ChatGPT"],
+    "issue_summary": "BERTScore cited but its role in the pipeline is not documented.",
+    "classification": "confirmed issue",
+    "evidence": "ChatGPT review, Section F.",
+    "required_action": "Clarify: BERTScore cited as conceptual motivation for embedding-based quality checks; not used as an explicit filter in the preserved pipeline.",
+    "paper_location": "Section 2",
+    "status": "Fixed",
+    "remaining_limitation": "None."
+  },
+  {
+    "issue_id": "RC-17",
+    "reviewer_sources": ["ChatGPT"],
+    "issue_summary": "Some arXiv identifiers malformed (missing decimal in textual ID).",
+    "classification": "editorial preference",
+    "evidence": "ChatGPT review, Section E9.",
+    "required_action": "Fix arXiv identifiers in references.bib.",
+    "paper_location": "references.bib",
+    "status": "Fixed",
+    "remaining_limitation": "None."
+  },
+  {
+    "issue_id": "RC-18",
+    "reviewer_sources": ["ChatGPT"],
+    "issue_summary": "Exact E5 checkpoint intfloat/multilingual-e5-base not named in paper text.",
+    "classification": "confirmed issue",
+    "evidence": "ChatGPT review, Section F.",
+    "required_action": "Add 'intfloat/multilingual-e5-base' in Section 4.",
+    "paper_location": "Section 4",
+    "status": "Fixed",
+    "remaining_limitation": "None."
+  },
+  {
+    "issue_id": "RC-19",
+    "reviewer_sources": ["ChatGPT"],
+    "issue_summary": "'Lightweight' in title only supported for cached scenario; E2E timings unavailable.",
+    "classification": "confirmed issue",
+    "evidence": "ChatGPT review, Section D9.",
+    "required_action": "Scope 'Lightweight' explicitly to cached repeated-comparison deployment in paper text.",
+    "paper_location": "Title, Section 5.2",
+    "status": "Clarified in paper",
+    "remaining_limitation": "E2E timing unavailable. Acknowledged."
+  },
+  {
+    "issue_id": "RC-20",
+    "reviewer_sources": ["ChatGPT"],
+    "issue_summary": "Grouped citation claim overbroad: LEGAL-BERT and LegalBench primarily support NLP/model development, not annotation cost.",
+    "classification": "editorial preference",
+    "evidence": "ChatGPT review, Section F.",
+    "required_action": "Refine sentence to distinguish pretraining/benchmark from annotation-cost evidence.",
+    "paper_location": "Section 2",
+    "status": "Fixed",
+    "remaining_limitation": "None."
+  }
+]
