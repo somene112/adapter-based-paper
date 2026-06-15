@@ -21,9 +21,9 @@ The ICMEET CRC instructions require all author names, affiliations, cities, coun
    - Status: confirmed by user for this correction; H05 is retained as supplied and not expanded
 
 4. Pham Thi Ngoc
-   - Affiliation: Intracom University, Vietnam
+   - Affiliation: Intracom University, Hanoi, Vietnam
    - Email: phamthingoc.intracomuni@gmail.com
-   - Missing: city if ICMEET requires city-level affiliation
+   - Status: confirmed by user for this correction
 
 5. Ngo Nguyen Khoi
    - Affiliation: Pitech Lab, Hanoi, Vietnam
@@ -31,4 +31,4 @@ The ICMEET CRC instructions require all author names, affiliations, cities, coun
 
 ## Submission Gate
 
-The author block now includes the confirmed metadata for Nguyen Duc Hoang Phuc, Luu Van Son, Trang Ha, Pham Thi Ngoc, and Ngo Nguyen Khoi. Actual submission remains blocked only if ICMEET insists on city-level affiliation for Pham Thi Ngoc, because no city has been supplied for Intracom University.
+The author block now includes the confirmed metadata for Nguyen Duc Hoang Phuc, Luu Van Son, Trang Ha, Pham Thi Ngoc, and Ngo Nguyen Khoi. No author metadata blocker remains in this document.

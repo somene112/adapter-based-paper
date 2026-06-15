@@ -32,6 +32,6 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 This is a compilable ICMEET/Springer proof package. Actual submission remains blocked until:
 
 - independent ChatGPT, Gemini, Grok, and Claude reviews are completed;
-- an official iThenticate/Turnitin report confirms overall similarity <= 20% and single-source similarity <= 4%;
-- Pham Thi Ngoc city is supplied if ICMEET insists on city-level affiliation;
-- the authors/advisor decide the final AI-use disclosure wording if the venue requires one.
+- an official iThenticate/Turnitin report confirms overall similarity <= 20% and single-source similarity <= 4%.
+
+The advisor decision is recorded as: AI-use disclosure is not inserted into the manuscript at this stage. This is not recorded as a confirmed venue waiver.

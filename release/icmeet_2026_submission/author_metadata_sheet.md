@@ -15,7 +15,7 @@
 | Nguyen Duc Hoang Phuc | FPT University, Hanoi, Vietnam | ndhphuc2005@gmail.com | PASS |
 | Luu Van Son* | Trung Vuong Secondary School, Quang Minh Commune, Hanoi City, Vietnam | sonk10it@gmail.com* | PASS |
 | Trang Ha | Department of Information Technology - H05, Hanoi, Vietnam | hamaihuyen91@gmail.com | PASS as supplied; H05 is not expanded |
-| Pham Thi Ngoc | Intracom University, Vietnam | phamthingoc.intracomuni@gmail.com | PARTIAL: city not verified |
+| Pham Thi Ngoc | Intracom University, Hanoi, Vietnam | phamthingoc.intracomuni@gmail.com | PASS |
 | Ngo Nguyen Khoi | Pitech Lab, Hanoi, Vietnam | ngonguyenkhoi98@gmail.com | PASS |
 
 The corresponding author is Luu Van Son. The proof marks both the name and email with `*`.
