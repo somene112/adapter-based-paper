@@ -1,0 +1,39 @@
+{
+  "dataset": "real_clause_sanity_set.csv",
+  "row_count": 24,
+  "sha256": "b1cee64972e883d47147fd9f9418fc7b3b02c8437f68b215972b09d0a0641b9c",
+  "label_distribution": {
+    "0": 24
+  },
+  "topic_distribution": {
+    "Luật Lao động": 7,
+    "Luật Doanh nghiệp": 4,
+    "Luật Đất đai": 6,
+    "Luật Căn cước": 1,
+    "Luật Môi trường": 3,
+    "Luật Dân sự": 1,
+    "Luật Hình sự": 1,
+    "Luật Doanh nghiệp/Thương mại": 1
+  },
+  "relation_distribution": {
+    "temporal_update_consistent": 12,
+    "compatible_clarification": 10,
+    "general_specific_consistent": 2
+  },
+  "reviewer_distribution": {
+    "NDHP": 24
+  },
+  "provenance_distribution": {
+    "batch01_pilot_human_review": 9,
+    "batch02_fast_human_review": 8,
+    "batch03_fast_human_review": 7
+  },
+  "source_authority_distribution_working_urls": {
+    "official_primary": 5,
+    "reputable_secondary": 19
+  },
+  "official_primary_sources_located": "vbpl.vn / vanban.chinhphu.vn for all documents (see batch evidence packs)",
+  "created_utc": "2026-06-15T00:03:28Z",
+  "source_working_csv_sha256": "a676d8a10e30646284f1965bc05dc753874c94a5c6e221c9bc7db6184c512eba",
+  "disclosure": "Preliminary hard-negative / false-positive sanity set; label-0-only; not a balanced or representative benchmark; original 50-row target not met (24 verified)."
+}

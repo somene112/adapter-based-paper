@@ -1,68 +1,68 @@
 {
   "status": "BLOCKED_INSUFFICIENT_VERIFIED_REAL_CLAUSES",
   "total_rows": 60,
-  "pending_rows": 30,
-  "source_review_passed": 17,
-  "legal_review_passed": 17,
-  "final_ready": 17,
+  "pending_rows": 23,
+  "source_review_passed": 24,
+  "legal_review_passed": 24,
+  "final_ready": 24,
   "ambiguous": 13,
   "failed": 0,
-  "current_gap_to_50": 33,
+  "current_gap_to_50": 26,
   "original_label_distribution": {
     "1": 29,
     "0": 31
   },
   "final_label_distribution": {
-    "0": 17,
-    "blank": 43
+    "0": 24,
+    "blank": 36
   },
   "final_relation_distribution": {
-    "temporal_update_consistent": 9,
-    "blank": 43,
-    "compatible_clarification": 7,
-    "general_specific_consistent": 1
+    "temporal_update_consistent": 12,
+    "blank": 36,
+    "compatible_clarification": 10,
+    "general_specific_consistent": 2
   },
   "source_type_distribution": {
-    "fully_real": 17,
-    "blank": 43
+    "fully_real": 24,
+    "blank": 36
   },
   "automated_url_distribution": {
     "reachable": 6,
-    "access_blocked": 54,
-    "pending": 60
+    "access_blocked": 68,
+    "pending": 46
   },
   "human_url_distribution": {
-    "verified": 36,
-    "pending": 84
+    "verified": 50,
+    "pending": 70
   },
   "ambiguity_distribution": {
-    "clear": 17,
+    "clear": 24,
     "insufficient_context": 13,
-    "pending": 30
+    "pending": 23
   },
   "source_review_distribution": {
-    "passed": 17,
+    "passed": 24,
     "in_review": 13,
-    "pending": 30
+    "pending": 23
   },
   "legal_review_distribution": {
-    "passed": 17,
+    "passed": 24,
     "in_review": 13,
-    "pending": 30
+    "pending": 23
   },
   "ready_distribution": {
-    "TRUE": 17,
-    "FALSE": 43
+    "TRUE": 24,
+    "FALSE": 36
   },
   "blockers_by_field": {},
   "rows_below_confidence_080": [
+    "HV_REAL_007",
     "HV_REAL_008",
-    "HV_REAL_011"
+    "HV_REAL_011",
+    "HV_REAL_017",
+    "HV_REAL_023"
   ],
   "unresolved_notes": [
-    "HV_REAL_017",
-    "HV_REAL_023",
-    "HV_REAL_027",
     "HV_REAL_030",
     "HV_REAL_032",
     "HV_REAL_033",

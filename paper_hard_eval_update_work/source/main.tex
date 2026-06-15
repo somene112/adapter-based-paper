@@ -443,6 +443,32 @@ Second, synthetic label noise is a significant limitation. In the expanded manua
 
 Third, overly similar or paraphrastic pairs reduce task difficulty. Thirty-one of 300 manually checked samples (10.3\%) were rated too similar. These cases may not directly create label errors, but they inflate performance metrics by making pairs easy to classify. Future data generation should strengthen semantic deduplication and explicitly distinguish true contradictions from valid exceptions, scope narrowing, and temporal updates.
 
+\subsection{Preliminary Real-Clause Sanity Evaluation}
+\label{subsec:real_clause_sanity}
+As a further step toward real legal text, we built a small \emph{source-grounded} real-clause set in which every clause pair is traced to an official Vietnamese legal source (the Ministry of Justice national legal database \texttt{vbpl.vn} and the government portal), with the cited document, article, and effective date confirmed, and each side's text classified as a verbatim or defensible excerpt by a human reviewer. Rows whose candidate text was only a descriptive paraphrase, or whose temporal/transitional context was unresolved, were deferred rather than forced into the set. Under a deadline, $24$ pairs passed this strict verification gate (the original target was $50$; the gap was not closed because $21$ remaining candidates are paraphrase summaries requiring verbatim human verification and others remain legally deferred). A \emph{single} human reviewer verified the set.
+
+Crucially, all $24$ verified pairs are label $0$ (non-contradictory): they are temporal updates ($12$), compatible clarifications ($10$), and general--specific consistencies ($2$), spanning eight legal domains. We therefore treat this set strictly as a \textbf{preliminary hard-negative / false-positive sanity evaluation}, not as a balanced or representative legal benchmark, and we report false-positive-oriented metrics rather than positive-class recall or F1, which are undefined without verified positives. We evaluate the exact paper AFP checkpoint (\texttt{checkpoints\_afp/afp\_best.pt}) at threshold $0.5$ over \texttt{multilingual-e5-base} embeddings.
+
+\begin{table}[H]
+\centering
+\caption{Preliminary real-clause sanity evaluation (24 source-grounded, human-verified non-contradictory pairs; label-0 only). FP = false positives; FPR = false-positive rate; Spec.\ = specificity.}
+\label{tab:real_clause_sanity}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Relation (gold, all label 0) & $n$ & FP & FPR & Acc. & Spec. \\
+\midrule
+temporal\_update\_consistent  & 12 & 8 & 0.667 & 0.333 & 0.333 \\
+compatible\_clarification     & 10 & 2 & 0.200 & 0.800 & 0.800 \\
+general\_specific\_consistent &  2 & 0 & 0.000 & 1.000 & 1.000 \\
+\midrule
+All                           & 24 & 10 & 0.417 & 0.583 & 0.583 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On these real, legally compatible pairs AFP produces $10$ false positives out of $24$ (FPR $=0.417$, specificity $=0.583$, accuracy $=0.583$; confusion matrix $[[14,10],[0,0]]$). The dominant failure mode is temporal-update pairs (old-law versus new-law versions of the same provision), where $8$ of $12$ are misclassified, frequently with near-certain confidence ($\text{prob\_yes}\approx 1.0$); two same-document clarification pairs are also misread through lexical overlap. This is consistent with, and on genuinely source-grounded text reinforces, the false-positive pattern already observed on the mixed hard evaluation (Section~\ref{subsec:hard_eval}): AFP keys on surface-level lexical and numerical divergence rather than same-time same-condition incompatibility. Because the set is label-0 only, single-reviewer, and below the $50$-pair target, it is diagnostic evidence of false-positive behavior on real clauses, not a measure of balanced contradiction classification.
+
 \section{Discussion}
 The results show that Vietnamese legal contradiction detection can be approached effectively with models operating over fixed sentence embeddings. This matters for practical systems where a large number of provision pairs may need to be screened. When embeddings are pre-computed, AFP variants can process tens of thousands of pairs per second in the benchmark while remaining competitive with PhoBERT fine-tuning.
 
@@ -465,7 +491,7 @@ Third, the holdout settings cover only selected topics and one balanced contradi
 
 Fourth, AFP is a binary classifier and does not explain the exact location or legal nature of a contradiction. Interpretability is essential for legal applications. Explanation methods such as local explanations \citep{ribeiro2016lime} or hybrid AFP-LLM analysis may help provide actionable rationales.
 
-Finally, this work does not yet evaluate a large expert-labeled real-clause benchmark. Such a benchmark is needed to measure transfer from synthetic statutory-style text to real Vietnamese legal documents.
+Finally, this work does not yet evaluate a large expert-labeled real-clause benchmark. The preliminary real-clause sanity evaluation (Section~\ref{subsec:real_clause_sanity}) is an initial step only: it contains $24$ source-grounded pairs against a target of $50$, was verified by a single reviewer, and is label-0 only, so it measures false-positive robustness on real clauses rather than balanced contradiction classification. Paraphrase-only candidates were deliberately excluded rather than rewritten. A larger, multi-reviewer, label-balanced real-clause benchmark is still needed to measure transfer from synthetic statutory-style text to real Vietnamese legal documents.
 
 The current model has not yet solved hard-negative real-clause generalization. The mixed hard evaluation (\texttt{full\_eval\_300}) should be interpreted as diagnostic evidence rather than a primary benchmark. The false-positive failure on valid exceptions, temporal updates, and complementary provisions is a known and unresolved limitation. Future work should address it through hard-negative mining, expert-labeled real-clause training data, probability calibration, and a separately held-out hard evaluation set that is not used in model selection.
 
