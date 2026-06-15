@@ -1,0 +1,28 @@
+{
+  "n": 24,
+  "accuracy": 0.208333,
+  "confusion_matrix": [
+    [
+      5,
+      19
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "tp": 0,
+  "tn": 5,
+  "fp": 19,
+  "fn": 0,
+  "predicted_0": 5,
+  "predicted_1": 19,
+  "label_distribution": {
+    "0": 24,
+    "1": 0
+  },
+  "false_positive_rate": 0.791667,
+  "specificity": 0.208333,
+  "positive_class_note": "no positive rows; precision/recall/F1 not meaningful",
+  "model": "E5-MLP Fusion"
+}

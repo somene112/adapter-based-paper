@@ -1,0 +1,28 @@
+{
+  "n": 2200,
+  "accuracy": 0.992273,
+  "confusion_matrix": [
+    [
+      1092,
+      8
+    ],
+    [
+      9,
+      1091
+    ]
+  ],
+  "tp": 1091,
+  "tn": 1092,
+  "fp": 8,
+  "fn": 9,
+  "predicted_0": 1101,
+  "predicted_1": 1099,
+  "label_distribution": {
+    "0": 1100,
+    "1": 1100
+  },
+  "precision": 0.992721,
+  "recall": 0.991818,
+  "f1": 0.992269,
+  "model": "PhoBERT (cross-encoder)"
+}

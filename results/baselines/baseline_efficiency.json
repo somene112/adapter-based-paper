@@ -1,0 +1,69 @@
+{
+  "protocol": {
+    "n": 256,
+    "batch_size": 32,
+    "warmup": 3,
+    "iters": 20,
+    "seed": 42,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.11.0+cu130"
+  },
+  "cached_pair_classification": [
+    {
+      "model": "E5-MLP Fusion",
+      "mode": "cached_pair_classification",
+      "ms_per_pair": 0.007321,
+      "pairs_per_sec": 136592.34,
+      "gpu_max_allocated_MB": 26.4873,
+      "gpu_max_reserved_MB": 37.7487,
+      "trainable_params": 3672578,
+      "checkpoint_MB": 14.69,
+      "batch_size": 32,
+      "warmup": 3,
+      "iters": 20
+    },
+    {
+      "model": "AFP-no-FiLM",
+      "mode": "cached_pair_classification",
+      "ms_per_pair": 0.06374449218924383,
+      "pairs_per_sec": 15687.629874455864,
+      "gpu_max_allocated_MB": 232.2587890625,
+      "gpu_max_reserved_MB": 238.0,
+      "trainable_params": 30180354,
+      "checkpoint_MB": 120.73,
+      "batch_size": 32,
+      "warmup": 3,
+      "iters": 20
+    }
+  ],
+  "end_to_end_text_pair": [
+    {
+      "model": "E5-MLP Fusion",
+      "mode": "end_to_end_text_pair",
+      "ms_per_pair": null,
+      "pairs_per_sec": null,
+      "gpu_max_allocated_MB": null,
+      "gpu_max_reserved_MB": null,
+      "status": "unavailable in preserved artifacts"
+    },
+    {
+      "model": "AFP-no-FiLM",
+      "mode": "end_to_end_text_pair",
+      "ms_per_pair": null,
+      "pairs_per_sec": null,
+      "gpu_max_allocated_MB": null,
+      "gpu_max_reserved_MB": null,
+      "status": "unavailable in preserved artifacts"
+    },
+    {
+      "model": "PhoBERT (cross-encoder)",
+      "mode": "end_to_end_text_pair",
+      "ms_per_pair": 8.031563,
+      "pairs_per_sec": 124.508767,
+      "gpu_max_allocated_MB": 921.9365,
+      "gpu_max_reserved_MB": 1114.0,
+      "status": "measured"
+    }
+  ],
+  "fairness_note": "Cached pair-classification and end-to-end text-pair inference are distinct workloads and must be reported separately."
+}

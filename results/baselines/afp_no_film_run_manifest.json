@@ -1,0 +1,42 @@
+{
+  "model": "AFP-no-FiLM",
+  "architecture": "adaptive bi-encoder; projection + Early Adapter + pairwise classification head; no FiLM",
+  "encoder_tokenizer": "intfloat/multilingual-e5-base",
+  "encoder_mode": "frozen/cached sentence embeddings",
+  "checkpoint_path": "checkpoints_ablation/no_film/best.pt",
+  "checkpoint_sha256": "657afef1885e06442d05bf4b44cdca74a58c09500b9a8463cc53e8d0c7680e6d",
+  "code_files": [
+    "afp_model_ablation.py",
+    "afp_model.py"
+  ],
+  "parameter_counts": {
+    "total": 30180354,
+    "trainable": 30180354
+  },
+  "threshold": 0.5,
+  "datasets": {
+    "data/train.jsonl": "5633a040a5342e10e3de89df8d10d03b51cf51db3aeaa2337a4ceada66088134",
+    "data/val.jsonl": "c981f42f0befcde9527261bf2f184078bf297b39999691ba5ff5e324b9ae4e0f",
+    "data/test.jsonl": "b17f722b460047a8702ee6d5f2f7c89bfb53a1bf42b6794be0dd807bb72b5a06",
+    "annotation/full_eval_300.csv": "4844a2024d0100d7a2e928151564a18cddae55c0a261862130b7a18e4f02fe66",
+    "annotation/real_clause_sanity_set.csv": "b1cee64972e883d47147fd9f9418fc7b3b02c8437f68b215972b09d0a0641b9c"
+  },
+  "embedding_artifacts": {
+    "data/sent_embeddings.npy": "906fe08e72d295ae2647a73764168b7a70601a12642c3751d73e7f6bd5775111",
+    "data/sent_index.json": "a9345fdeec37026ebcd3a446753a719bf08d245a1606c225c7d2b784cc4f392b",
+    "data/sent_texts.json": "b721a5313634a30cea81e4b021c4f8e159cf074ee7438b173b0ea5bafef608fc"
+  },
+  "prediction_file_hashes": {
+    "random": "15d19d642b7db365a2fbac3738ac6209c2c84ba13c07d28921bebe6579a914b4",
+    "hard": "51601a5f39106b0346b2577893c6433891c0dc3dbb56ae338d5a141752f99331",
+    "real_clause": "f3eb721daa101e7f413a90ef999e92b7a75260ca75156e37a0be8ad9243dcce2"
+  },
+  "environment": {
+    "python": "3.13.9",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "code_commit": "d0a37dfaf8de52959807469c91519bf81d94ce76"
+  },
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU (from benchmark artifact)",
+  "reuse_versus_rerun_decision": "reused existing checkpoint; no retraining; random predictions normalized from prior significance artifact; hard/real predictions present and audited",
+  "identity_notes": "This is checkpoints_ablation/no_film/best.pt. checkpoints_afp/afp_best.pt is AFP Full and is not substituted."
+}

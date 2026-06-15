@@ -1,0 +1,24 @@
+{
+  "model": "E5-MLP Fusion",
+  "encoder_mode": "cached",
+  "checkpoint": "checkpoints_mlp_fusion/mlp_fusion_best.pt",
+  "params": 3672578,
+  "params_million": 3.672578,
+  "trainable_params": 3672578,
+  "seconds": 0.001874,
+  "pairs_per_sec": 136592.34,
+  "ms_per_pair": 0.007321,
+  "gpu_mem": {
+    "max_allocated_MB": 26.4873,
+    "max_reserved_MB": 37.7487
+  },
+  "benchmark": {
+    "n": 256,
+    "batch_size": 32,
+    "warmup": 3,
+    "iters": 20,
+    "seed": 42
+  },
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.11.0+cu130"
+}

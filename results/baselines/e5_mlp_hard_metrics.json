@@ -1,0 +1,28 @@
+{
+  "n": 300,
+  "accuracy": 0.516667,
+  "confusion_matrix": [
+    [
+      5,
+      145
+    ],
+    [
+      0,
+      150
+    ]
+  ],
+  "tp": 150,
+  "tn": 5,
+  "fp": 145,
+  "fn": 0,
+  "predicted_0": 5,
+  "predicted_1": 295,
+  "label_distribution": {
+    "0": 150,
+    "1": 150
+  },
+  "precision": 0.508475,
+  "recall": 1.0,
+  "f1": 0.674157,
+  "model": "E5-MLP Fusion"
+}
