@@ -1,0 +1,19 @@
+key,title,year,venue_or_source,author_match,title_match,url,status,citation_location,action_required
+bowman2015snli,A Large Annotated Corpus for Learning Natural Language Inference,2015,ACL Anthology,yes,yes,https://aclanthology.org/D15-1075/,verified_200,Related Work,none
+devlin2019bert,BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,2019,ACL Anthology,yes,yes,https://aclanthology.org/N19-1423/,verified_200,Related Work,none
+nguyen2020phobert,PhoBERT: Pre-trained Language Models for Vietnamese,2020,ACL Anthology,yes,yes,https://aclanthology.org/2020.findings-emnlp.92/,verified_200,Related Work,none
+chalkidis2020legalbert,LEGAL-BERT: The Muppets Straight Out of Law School,2020,ACL Anthology,yes,yes,https://aclanthology.org/2020.findings-emnlp.261/,verified_200,Related Work,none
+pfeiffer2021adapterfusion,AdapterFusion: Non-Destructive Task Composition for Transfer Learning,2021,ACL Anthology,yes,yes,https://aclanthology.org/2021.eacl-main.39/,verified_200,Related Work,none
+wang2022e5,Text Embeddings by Weakly-Supervised Contrastive Pre-training,2022,arXiv,yes,yes,https://arxiv.org/abs/2212.03533,verified_200,Related Work,none
+koreeda2021contractnli,ContractNLI: A Dataset for Document-level Natural Language Inference for Contracts,2021,ACL Anthology,yes,yes,https://aclanthology.org/2021.findings-emnlp.164/,verified_200,Related Work,none
+hendrycks2021cuad,CUAD: An Expert-Annotated NLP Dataset for Legal Contract Review,2021,arXiv,yes,yes,https://arxiv.org/abs/2103.06268,verified_200,Related Work,none
+guha2023legalbench,LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models,2023,arXiv,yes,yes,https://arxiv.org/abs/2308.11462,verified_200,Related Work,none
+huynh2022vinli,ViNLI: A Vietnamese Corpus for Studies on Open-Domain Natural Language Inference,2022,ACL Anthology,yes,yes,https://aclanthology.org/2022.coling-1.339/,verified_200,Related Work,none
+duong2026vilegalnli,ViLegalNLI: Natural Language Inference for Vietnamese Legal Texts,2026,arXiv,yes,yes,https://arxiv.org/abs/2605.00116,verified_200,Related Work,none
+zhang2020bertscore,BERTScore: Evaluating Text Generation with BERT,2020,OpenReview,yes,yes,https://openreview.net/forum?id=SkeHuCVFDr,verified_200,Related Work,none
+bommasani2021foundation,On the Opportunities and Risks of Foundation Models,2021,arXiv,yes,yes,https://arxiv.org/abs/2108.07258,verified_200,Related Work,none
+hendrycks2021mmlu,Measuring Massive Multitask Language Understanding,2021,OpenReview,yes,yes,https://openreview.net/forum?id=d7KBjmI3GmQ,verified_200,Related Work,none
+perez2018film,FiLM: Visual Reasoning with a General Conditioning Layer,2018,AAAI,yes,yes,https://ojs.aaai.org/index.php/AAAI/article/view/11671,verified_200,Related Work,none
+reimers2019sentencebert,Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks,2019,ACL Anthology,yes,yes,https://aclanthology.org/D19-1410/,verified_200,Related Work,none
+gao2021simcse,SimCSE: Simple Contrastive Learning of Sentence Embeddings,2021,ACL Anthology,yes,yes,https://aclanthology.org/2021.emnlp-main.552/,verified_200,Related Work,none
+he2021deberta,DeBERTa: Decoding-enhanced BERT with Disentangled Attention,2021,OpenReview,yes,yes,https://openreview.net/forum?id=XPZIaotutsD,verified_200,Related Work,none

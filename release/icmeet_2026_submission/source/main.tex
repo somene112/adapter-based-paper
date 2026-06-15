@@ -1,0 +1,229 @@
+\documentclass[graybox]{svmult}
+
+\usepackage[T5,T1]{fontenc}
+\usepackage{type1cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\graphicspath{{../figures/}}
+\pdfinfo{
+  /Title (Lightweight Vietnamese Legal Contradiction Detection via Controlled Data Generation and Adaptive Embedding Fusion)
+  /Author (Nguyen Duc Hoang Phuc; Luu Van Son; Trang Ha; Pham Thi Ngoc; Ngo Nguyen Khoi)
+}
+
+\begin{document}
+
+\title*{Lightweight Vietnamese Legal Contradiction Detection via Controlled Data Generation and Adaptive Embedding Fusion}
+\titlerunning{Vietnamese Legal Contradiction Detection}
+\author{Nguyen Duc Hoang Phuc \and Luu Van Son$^*$ \and Trang Ha \and Pham Thi Ngoc \and Ngo Nguyen Khoi}
+\authorrunning{Nguyen Duc Hoang Phuc et al.}
+\institute{
+Nguyen Duc Hoang Phuc \at FPT University, Vietnam
+\and
+Luu Van Son$^*$ \at Trung Vuong Secondary School, Quang Minh Commune, Hanoi City, Vietnam, \email{sonk10it@gmail.com}$^*$
+\and
+Trang Ha \at Department of Information Technology -- H05, \email{hamaihuyen91@gmail.com}
+\and
+Pham Thi Ngoc \at Intracom University, Vietnam, \email{phamthingoc.intracomuni@gmail.com}
+\and
+Ngo Nguyen Khoi \at Pitech Lab, Hanoi, Vietnam, \email{ngonguyenkhoi98@gmail.com}
+}
+
+\maketitle
+
+\abstract{Vietnamese legal contradiction detection remains difficult because reliable labeled data are scarce and legal compatibility often depends on exceptions, temporal updates, scope restrictions, and complementary rules. This paper studies the task as an artificial-intelligence and data-analytics problem in reliable sentence-pair processing. We combine controlled synthetic data generation with leakage checks, manual validation, hard-case evaluation, paired significance testing, and a preliminary source-grounded real-clause false-positive sanity set. The primary model, AFP-no-FiLM, uses frozen and cacheable multilingual E5 embeddings with projection, an Early Adapter, and pairwise classification without FiLM. We compare it with a simple E5-MLP bi-encoder and a fine-tuned PhoBERT cross-encoder. On the 2,200-pair random split, E5-MLP reaches F1 = 0.9860, AFP-no-FiLM reaches F1 = 0.9927, and PhoBERT reaches F1 = 0.9923; paired tests do not establish a statistically significant AFP advantage over PhoBERT. Hard evaluation remains weak for all three models, and a 24-row label-0 real-clause set shows AFP-no-FiLM false-positive rate 0.500. Synthetic random-split performance therefore overestimates reliability.}
+
+\keywords{Vietnamese legal NLP; contradiction detection; artificial intelligence; sentence embeddings; reliability evaluation}
+
+\section{Introduction}
+Contradictions between legal provisions may arise when statutes, implementing documents, and interpretive materials are issued or amended over time. Detecting such incompatibilities can support statutory review and legal consolidation, but Vietnamese legal contradiction detection has limited reliable labeled data. Legal compatibility is also subtle: a lawful exception, temporal update, scope narrowing, or procedural addition may look contradictory at the surface while remaining legally compatible.
+
+This paper does not claim a telecommunications application. Its ICMEET fit is through artificial intelligence, machine learning, and data analytics: the work studies efficient and reliable sentence-pair processing under constrained data. We treat synthetic data as a bootstrapping mechanism rather than a substitute for expert legal corpora, and we stress-test random-split conclusions with manual validation, holdout evaluation, mixed hard cases, prediction-level significance tests, and a preliminary source-grounded real-clause sanity set.
+
+We address three research questions. RQ1 asks whether controlled synthetic generation can provide a useful starting point when combined with deduplication, leakage analysis, manual validation, hard-case evaluation, and source-grounded sanity checks. RQ2 asks whether frozen and cacheable multilingual sentence embeddings with lightweight adaptive fusion provide a useful predictive-efficiency trade-off relative to a simple E5-MLP bi-encoder and a PhoBERT cross-encoder. RQ3 asks how conclusions from the synthetic random split change under holdout evaluation, expanded manual validation, paired significance testing, mixed hard evaluation, and preliminary real-clause evaluation.
+
+The contribution of Adaptive Fusion Processing (AFP) does not lie in introducing an individually novel projection, adapter, FiLM, or matching operation. Instead, we evaluate their integration within a cached-embedding framework for Vietnamese legal contradiction detection. The primary modern-baseline model is AFP-no-FiLM, which uses projection and an Early Adapter without FiLM. AFP Full is retained only as an ablation/context model.
+
+\section{Related Work}
+Legal natural language inference (NLI) builds on pairwise semantic-reasoning datasets such as SNLI~\cite{bowman2015snli}. Legal-domain resources such as LEGAL-BERT, ContractNLI, CUAD, and LegalBench show the importance and cost of expert legal annotation~\cite{chalkidis2020legalbert,koreeda2021contractnli,hendrycks2021cuad,guha2023legalbench}. Vietnamese inference resources include ViNLI and ViLegalNLI~\cite{huynh2022vinli,duong2026vilegalnli}, but contradiction detection between statutory-style provisions remains distinct because exceptions and temporal validity must be handled carefully.
+
+Sentence-pair classification is commonly implemented with either cross-encoders or bi-encoders. Cross-encoders such as BERT-style pair classifiers jointly encode both texts and allow token-level interaction~\cite{devlin2019bert}. Bi-encoders compute independent representations that can be reused. Sentence-BERT, SimCSE, DeBERTa, and E5 are important points in the sentence-representation landscape~\cite{reimers2019sentencebert,gao2021simcse,he2021deberta,wang2022e5}. In this paper, E5-MLP uses frozen/cached multilingual E5 embeddings and four-way pair features. AFP-no-FiLM adds projection and Early Adapter over the same cacheable embedding setting. PhoBERT is used as a Vietnamese cross-encoder that jointly encodes the text pair~\cite{nguyen2020phobert}.
+
+Adapters, AdapterFusion, and FiLM motivate parameter-conscious adaptation and feature modulation, but they are standard components~\cite{pfeiffer2021adapterfusion,perez2018film}. We therefore frame AFP as an empirical deployment-oriented integration rather than a new mathematical architecture. Large language models can assist controlled data generation and analysis, but direct use in legal review raises concerns about output stability, cost, and human responsibility~\cite{bommasani2021foundation,hendrycks2021mmlu}. BERTScore motivates embedding-based quality checks for generated text~\cite{zhang2020bertscore}.
+
+\section{Dataset and Quality Control}
+\subsection{Task Definition and Label Semantics}
+We model contradiction detection as binary classification over provision pairs $(x_A,x_B,y)$, where $y=1$ indicates that two provisions cannot be simultaneously satisfied under the same applicable conditions and $y=0$ indicates compatibility or insufficient basis for contradiction. A valid exception is not a contradiction merely because it qualifies a general rule.
+
+Table~\ref{tab:semantics} gives the operational distinctions used during generation, manual validation, and error analysis. These distinctions are important because legal text often expresses hierarchical or temporal relationships rather than direct incompatibility. A general rule and a lawful exception may both be valid; a later rule may supersede an earlier one only within its effective period; and a specific provision may narrow the application of a broader provision without creating a contradiction.
+
+\begin{table}[t]
+\centering
+\caption{Label-semantics guide used to separate contradiction from legally compatible relations.}
+\label{tab:semantics}
+\begin{tabularx}{\textwidth}{p{.22\textwidth}Yp{.18\textwidth}}
+\toprule
+Relation type & Interpretation & Default label \\
+\midrule
+Direct incompatibility & Two provisions impose mutually exclusive obligations, prohibitions, or eligibility conditions under the same scope and time. & Contradiction \\
+Valid exception & A specific provision lawfully limits a general provision without invalidating it. & Non-contradiction \\
+Temporal update & A later provision replaces or amends an earlier one for a later period rather than coexisting as a simultaneous conflict. & Usually non-contradiction \\
+Scope narrowing & One rule applies only to a subset of actors, documents, or circumstances. & Usually non-contradiction \\
+Complementary rule & Provisions regulate different steps of the same procedure. & Non-contradiction \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Controlled Generation and Validation}
+The synthetic dataset contains 7,020 training pairs, 780 validation pairs, and 2,200 random-test pairs. Candidate provision pairs were generated with structured prompts over legal topics and relation types, then filtered through schema validation, length constraints, leak-term checks, deduplication, and leakage scanning. Figure~\ref{fig:pipeline} summarizes the pipeline. Leakage checks found no pair-identifier overlap between train and test, but detected 2 exact text-signature overlaps and maximum sampled Jaccard similarity 0.8938; random-split results are therefore interpreted cautiously.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.78\textwidth]{data_generation_pipeline.pdf}
+\caption{Controlled generation and reliability-evaluation pipeline. Candidate provision pairs are generated from legal topics and relation types, filtered, split, manually validated, and stress-tested with hard and real-clause evaluations.}
+\label{fig:pipeline}
+\end{figure}
+
+Manual validation covered 300 samples balanced by generated label and stratified across topics and contradiction types. Table~\ref{tab:manual} shows that 226/300 were acceptable, while 31 were too similar, 21 had wrong labels, and 22 contained structured legal-reasoning confounds involving valid exceptions, temporal updates, or scope narrowing. These results support dataset utility for model development but not a clean gold-standard benchmark claim.
+
+\begin{table}[t]
+\centering
+\caption{Manual validation quality summary (N=300). Structured confounds combine valid exceptions, temporal updates, and scope-narrowing cases.}
+\label{tab:manual}
+\begin{tabular}{lrr}
+\toprule
+Tag & Count & Rate \\
+\midrule
+Acceptable & 226 & 75.3\% \\
+Too similar & 31 & 10.3\% \\
+Wrong label & 21 & 7.0\% \\
+Structured legal confound & 22 & 7.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation Protocol}
+We use a layered protocol rather than relying on one random split. The random split measures in-distribution synthetic performance. Holdout settings test whether conclusions persist when a topic or contradiction type is removed from training. Manual validation estimates generation quality on a human-reviewed sample. The mixed hard set deliberately combines near-miss examples, valid exceptions, temporal updates, and scope variants to measure false-positive behavior. Finally, the real-clause sanity set uses source-grounded legal clauses and reports only label-0 false positives because no verified positive real contradictions were available.
+
+All modern-baseline predictions are compared over identical row identifiers. For random-split AFP-no-FiLM versus PhoBERT, we use an exact paired McNemar test over disagreements and a paired bootstrap for F1 differences. For efficiency, cached downstream pair classification is separated from end-to-end raw text-pair inference. This separation is essential because E5-MLP and AFP-no-FiLM reuse pre-computed E5 embeddings, while PhoBERT jointly encodes each pair at inference time.
+
+\section{Cached Adaptive Fusion Method}
+Each provision is encoded independently using frozen \texttt{multilingual-e5-base}; embeddings are cached before relation classification. This separates semantic encoding from downstream learning and supports repeated comparison after embeddings are available. The primary AFP-no-FiLM classifier applies a projection layer and an Early Adapter, constructs pairwise features $[h_A;h_B;|h_A-h_B|;h_A\odot h_B]$, and predicts contradiction with a binary classifier. Figure~\ref{fig:framework} shows the architecture. FiLM is absent from AFP-no-FiLM; AFP Full, which includes FiLM, is treated separately.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.78\textwidth]{overall_framework.pdf}
+\caption{Cached embedding framework. AFP-no-FiLM encodes each provision once, applies projection and Early Adapter to cached E5 embeddings, forms four-way pair features, and classifies the relation.}
+\label{fig:framework}
+\end{figure}
+
+The E5-MLP baseline receives the same frozen E5 embeddings and the same four-way features, but it has no AFP projection, adapter, or FiLM block. PhoBERT is a cross-encoder baseline: both texts are jointly tokenized and encoded for each pair. These architectures answer different deployment questions. Cached classifier latency excludes tokenization and encoder cost, while end-to-end raw-text inference includes those costs.
+
+\section{Experimental Results}
+\subsection{Random Split and Significance}
+Table~\ref{tab:main} reports random-split performance. AFP-no-FiLM improves over E5-MLP but is nearly tied with PhoBERT. Because AFP-no-FiLM and PhoBERT differ by only 0.0004 F1, we applied an exact two-sided McNemar test and a stratified paired bootstrap on the same 2,200 test instances. The paired test did not establish a statistically significant AFP advantage: $n_{10}=8$, $n_{01}=7$, discordant $=15$, $p=1.000$, and the 95\% bootstrap interval for $\Delta$F1 is $[-0.0032,+0.0036]$.
+
+\begin{table}[t]
+\centering
+\caption{Random split and paired significance summary. F1 is rounded to four decimals.}
+\label{tab:main}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Acc. & Prec. & Rec. & F1 \\
+\midrule
+E5-MLP & 0.9859 & 0.9828 & 0.9891 & 0.9860 \\
+AFP-no-FiLM & 0.9927 & 0.9954 & 0.9900 & 0.9927 \\
+PhoBERT & 0.9923 & 0.9927 & 0.9918 & 0.9923 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The random-split confusion matrices reinforce the same interpretation. E5-MLP produces 19 false positives and 12 false negatives; AFP-no-FiLM produces 5 false positives and 11 false negatives; PhoBERT produces 8 false positives and 9 false negatives. These are strong synthetic-test results, but the later diagnostics show that they should not be read as evidence of reliable real-law reasoning.
+
+\subsection{Modern Baselines, Hard Cases, and Efficiency}
+Table~\ref{tab:comparison} summarizes the audited comparison. On the mixed hard set, E5-MLP has slightly higher F1 than AFP-no-FiLM, while AFP-no-FiLM has fewer false positives but introduces false negatives. All three models remain weak and over-predict contradiction. On the 24-row source-grounded real-clause sanity set, all gold labels are 0, so positive recall and F1 are not meaningful. AFP-no-FiLM and PhoBERT both produce 12 false positives, while E5-MLP produces 19.
+
+\begin{table}[t]
+\centering
+\caption{Modern baseline comparison. Real-clause rows are label-0 only; FP/24 and FPR measure false-positive behavior. Cached ms/pair times only downstream classification. E2E includes tokenizer/encoder work when available.}
+\label{tab:comparison}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Random F1 & Hard F1 & Hard FP/FN & Real FP/24 & Real FPR & ms/pair \\
+\midrule
+E5-MLP & 0.9860 & 0.6742 & 145/0 & 19 & 0.792 & 0.0073 cached \\
+AFP-no-FiLM & 0.9927 & 0.6698 & 136/6 & 12 & 0.500 & 0.0637 cached \\
+PhoBERT & 0.9923 & 0.6575 & 142/7 & 12 & 0.500 & 8.0316 E2E \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The efficiency conclusion is mode-specific. E5-MLP is the cheapest cached classifier with 3.67M trainable parameters and 26.49 MB peak allocated GPU memory. AFP-no-FiLM has 30.18M trainable parameters and 232.26 MB peak allocated memory. The preserved PhoBERT measurement is end-to-end raw text-pair inference at 8.0316 ms/pair and 921.94 MB peak allocated memory. End-to-end E5-MLP and AFP-no-FiLM timings are unavailable, so no cached-versus-end-to-end speedup ratio is reported.
+
+\subsection{Holdout and Real-Clause Diagnostics}
+Topic holdout reduces precision substantially: AFP-no-FiLM obtains F1 = 0.8843 with confusion matrix $[[709,270],[1,1036]]$. Balanced type holdout reaches F1 = 0.9788 on a held-out synthetic contradiction type, but this remains synthetic evidence rather than broad real-law generalization.
+
+For source-grounded real clauses, 24 pairs passed strict verification out of the original target of 50. All 24 verified pairs are non-contradictory: 12 temporal updates, 10 compatible clarifications, and 2 general--specific consistencies. The set was verified by a single reviewer and contains no verified positive real contradictions. AFP Full, a different contextual checkpoint, produces 10 false positives out of 24 (FPR 0.417), while the primary AFP-no-FiLM baseline produces 12 false positives out of 24 (FPR 0.500). The AFP Full result is not substituted for AFP-no-FiLM.
+
+\begin{table}[t]
+\centering
+\caption{Hard and real-clause diagnostics. Hard-set matrices are $[[TN,FP],[FN,TP]]$. Real-clause rows are label-0 only, so TN/FP and FPR are reported instead of positive F1.}
+\label{tab:diagnostics}
+\begin{tabular}{lccc}
+\toprule
+Model & Hard confusion & Hard FP/FN & Real TN/FP/FPR \\
+\midrule
+E5-MLP & $[[5,145],[0,150]]$ & 145/0 & 5/19/0.792 \\
+AFP-no-FiLM & $[[14,136],[6,144]]$ & 136/6 & 12/12/0.500 \\
+PhoBERT & $[[8,142],[7,143]]$ & 142/7 & 12/12/0.500 \\
+AFP Full context & -- & -- & 14/10/0.417 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Failure-Mode Analysis}
+The hard and real-clause evaluations expose recurring legal-reasoning failures. Table~\ref{tab:failure} summarizes the main error families observed during manual review and diagnostic evaluation. The dominant pattern is not simple lexical mismatch; many wrong predictions involve high surface overlap combined with a valid legal distinction. These cases are especially important for deployment because a screening tool that over-flags valid provisions can impose review cost and reduce user trust.
+
+\begin{table}[t]
+\centering
+\caption{Observed failure modes and their implication for deployment-oriented use.}
+\label{tab:failure}
+\begin{tabularx}{\textwidth}{p{.24\textwidth}Yp{.22\textwidth}}
+\toprule
+Failure mode & Typical cause & Consequence \\
+\midrule
+Temporal update & Later provision changes the applicable period, but the model treats the two clauses as simultaneous. & False contradiction warning \\
+Valid exception & Specific exception is interpreted as conflict with the general rule. & False positive on lawful hierarchy \\
+Scope difference & Clauses apply to different subjects, documents, authorities, or procedures. & Over-generalized contradiction \\
+Complementary provision & One clause adds procedural detail rather than negating another. & False positive from surface contrast \\
+Near duplicate & Generated or legal clauses are too similar, encouraging shortcut learning. & Inflated random-split confidence \\
+High-confidence error & Probability remains high even where legal reasoning is wrong. & Calibration and explanation risk \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Discussion and Limitations}
+The main lesson is that synthetic random-split performance substantially overestimates legal-reasoning reliability. Controlled generation is useful for bootstrapping a low-resource task, but manual validation and hard evaluation reveal structured errors around valid exceptions, temporal updates, scope restrictions, complementary provisions, and near duplicates.
+
+AFP-no-FiLM adds measurable but limited value beyond E5-MLP. It improves random-split F1 and reduces false positives on hard and real-clause evaluations, but it is more expensive than E5-MLP in cached mode and slightly trails E5-MLP on hard-set F1. AFP-no-FiLM also does not replace PhoBERT: their random-split F1 values are nearly identical, paired testing does not support a superiority claim, and both remain weak on hard and real-clause evaluation. AFP-no-FiLM is best interpreted as an efficiency-oriented alternative for repeated comparison after embeddings are pre-computed or cached.
+
+Several limitations remain. The training data are mainly synthetic. The real-clause component is preliminary: only 24/50 strict pairs were completed, all are label 0, verification used one reviewer, and there are no verified positive real-clause contradictions. AFP-no-FiLM's real-clause FPR of 0.500 is a serious weakness. End-to-end E5-MLP and AFP-no-FiLM latency measurements are unavailable. SBERT, SimCSE, and DeBERTa are discussed but not experimentally evaluated. The model is a binary classifier and does not provide legal rationales; it is not production ready and cannot replace expert legal verification.
+
+\section{Conclusion}
+This paper presented Vietnamese legal contradiction detection as a controlled data-construction, cached-embedding modeling, and reliability-evaluation problem. The method is not a mathematically new architecture; it is an audited integration and evaluation of cached sentence embeddings, lightweight downstream adaptation, and sentence-pair classification for a low-resource legal NLP task. AFP-no-FiLM reaches high random-split F1, but hard cases and source-grounded real clauses show that reliability remains limited. The final conclusion is conservative: cached adaptive fusion may be useful for repeated screening workflows after embeddings are available, but robust real-clause contradiction detection requires expert-labeled real data, verified positive contradictions, calibration, explanation, and human review.
+
+\section*{Acknowledgments}
+This research was funded under the project ``Research and Application of Big Data Technology to Develop a Data Management System Serving Work Requirements'' (Project Code: BCN.2024.H05.02).
+
+\bibliographystyle{spbasic}
+\bibliography{references}
+
+\end{document}
