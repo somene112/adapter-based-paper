@@ -1,0 +1,122 @@
+{
+  "total_rows": 300,
+  "n_labelled": 300,
+  "n_unknown": 0,
+  "generated_label_distribution": {
+    "contradictory": 150,
+    "non-contradictory": 150
+  },
+  "human_label_distribution": {
+    "contradictory": 106,
+    "non-contradictory": 194
+  },
+  "topic_distribution": {
+    "Luật Lao động": 29,
+    "Luật Môi trường": 33,
+    "Luật Dân sự": 31,
+    "Luật Hiến pháp": 39,
+    "Luật Hành chính": 28,
+    "Luật Hôn nhân & Gia đình": 29,
+    "Luật Thuế": 35,
+    "Luật Hình sự": 31,
+    "Luật Thương mại": 19,
+    "Luật Đất đai": 26
+  },
+  "contradiction_type_distribution": {
+    "Temporal Conflict": 32,
+    "": 150,
+    "Conditional Conflict": 32,
+    "Exception vs General Rule": 33,
+    "Hierarchical Conflict": 26,
+    "Implicit Semantic Conflict": 27
+  },
+  "quality_tag_distribution": {
+    "acceptable": 226,
+    "too_similar": 31,
+    "wrong_label": 21,
+    "scope_narrowing_not_contradiction": 10,
+    "valid_exception_not_contradiction": 10,
+    "temporal_update_not_contradiction": 2
+  },
+  "confidence_distribution": {
+    "high": 296,
+    "medium": 4
+  },
+  "review_status_distribution": {
+    "human_reviewed": 300
+  },
+  "generated_vs_human": {
+    "n": 300,
+    "accuracy": 0.8533,
+    "precision": 0.7067,
+    "recall": 1.0,
+    "f1": 0.8281,
+    "confusion_matrix": {
+      "tp": 106,
+      "fp": 44,
+      "fn": 0,
+      "tn": 150
+    },
+    "agreement_count": 256,
+    "agreement_rate": 0.8533
+  },
+  "afp_vs_human": {
+    "n": 300,
+    "accuracy": 0.85,
+    "precision": 0.702,
+    "recall": 1.0,
+    "f1": 0.8249,
+    "confusion_matrix": {
+      "tp": 106,
+      "fp": 45,
+      "fn": 0,
+      "tn": 149
+    },
+    "n_with_afp_pred": 300,
+    "agreement_count": 255,
+    "agreement_rate": 0.85
+  },
+  "afp_vs_generated": {
+    "n": 300,
+    "agreement_count": 299,
+    "agreement_rate": 0.9967
+  },
+  "error_analysis": {
+    "wrong_label": {
+      "count": 21,
+      "rate": 0.07
+    },
+    "too_similar": {
+      "count": 31,
+      "rate": 0.1033
+    },
+    "ambiguous": {
+      "count": 0,
+      "rate": 0.0
+    },
+    "valid_exception_not_contradiction": {
+      "count": 10,
+      "rate": 0.0333
+    },
+    "temporal_update_not_contradiction": {
+      "count": 2,
+      "rate": 0.0067
+    },
+    "scope_narrowing_not_contradiction": {
+      "count": 10,
+      "rate": 0.0333
+    },
+    "acceptable": {
+      "count": 226,
+      "rate": 0.7533
+    }
+  },
+  "exception_and_temporal_analysis": {
+    "n_gen_contradictory_human_noncont": 44,
+    "valid_exception": 10,
+    "temporal_update": 2,
+    "scope_narrowing": 10,
+    "wrong_label_other": 21,
+    "other_tag": 1
+  }
+}
