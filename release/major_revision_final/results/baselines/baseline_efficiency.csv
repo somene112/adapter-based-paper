@@ -1,0 +1,6 @@
+﻿section,model,ms_per_pair,pairs_per_sec,gpu_max_allocated_MB,gpu_max_reserved_MB,trainable_params,checkpoint_MB,status
+cached_pair_classification,E5-MLP Fusion,0.007321,136592.34,26.4873,37.7487,3672578,14.69,measured
+cached_pair_classification,AFP-no-FiLM,0.06374449218924383,15687.629874455864,232.2587890625,238.0,30180354,120.73,measured
+end_to_end_text_pair,E5-MLP Fusion,,,,,,,unavailable in preserved artifacts
+end_to_end_text_pair,AFP-no-FiLM,,,,,,,unavailable in preserved artifacts
+end_to_end_text_pair,PhoBERT (cross-encoder),8.031563,124.508767,921.9365,1114.0,,,measured

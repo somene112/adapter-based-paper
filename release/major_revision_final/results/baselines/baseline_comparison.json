@@ -1,0 +1,184 @@
+{
+  "random": {
+    "E5-MLP Fusion": {
+      "n": 2200,
+      "accuracy": 0.985909,
+      "precision": 0.982836,
+      "recall": 0.989091,
+      "f1": 0.985954,
+      "confusion_matrix": [
+        [
+          1081,
+          19
+        ],
+        [
+          12,
+          1088
+        ]
+      ]
+    },
+    "AFP-no-FiLM": {
+      "n": 2200,
+      "accuracy": 0.992727,
+      "precision": 0.99543,
+      "recall": 0.99,
+      "f1": 0.992707,
+      "confusion_matrix": [
+        [
+          1095,
+          5
+        ],
+        [
+          11,
+          1089
+        ]
+      ]
+    },
+    "PhoBERT (cross-encoder)": {
+      "n": 2200,
+      "accuracy": 0.992273,
+      "precision": 0.992721,
+      "recall": 0.991818,
+      "f1": 0.992269,
+      "confusion_matrix": [
+        [
+          1092,
+          8
+        ],
+        [
+          9,
+          1091
+        ]
+      ]
+    }
+  },
+  "hard": {
+    "E5-MLP Fusion": {
+      "n": 300,
+      "accuracy": 0.516667,
+      "precision": 0.508475,
+      "recall": 1.0,
+      "f1": 0.674157,
+      "confusion_matrix": [
+        [
+          5,
+          145
+        ],
+        [
+          0,
+          150
+        ]
+      ],
+      "fp": 145,
+      "fn": 0
+    },
+    "AFP-no-FiLM": {
+      "n": 300,
+      "accuracy": 0.526667,
+      "precision": 0.514286,
+      "recall": 0.96,
+      "f1": 0.669767,
+      "confusion_matrix": [
+        [
+          14,
+          136
+        ],
+        [
+          6,
+          144
+        ]
+      ],
+      "fp": 136,
+      "fn": 6
+    },
+    "PhoBERT (cross-encoder)": {
+      "n": 300,
+      "accuracy": 0.503333,
+      "precision": 0.501754,
+      "recall": 0.953333,
+      "f1": 0.657471,
+      "confusion_matrix": [
+        [
+          8,
+          142
+        ],
+        [
+          7,
+          143
+        ]
+      ],
+      "fp": 142,
+      "fn": 7
+    }
+  },
+  "real_clause_label0": {
+    "E5-MLP Fusion": {
+      "n": 24,
+      "accuracy": 0.208333,
+      "tn": 5,
+      "fp": 19,
+      "false_positive_rate": 0.791667,
+      "specificity": 0.208333,
+      "predicted_0": 5,
+      "predicted_1": 19,
+      "confusion_matrix": [
+        [
+          5,
+          19
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "AFP-no-FiLM": {
+      "n": 24,
+      "accuracy": 0.5,
+      "tn": 12,
+      "fp": 12,
+      "false_positive_rate": 0.5,
+      "specificity": 0.5,
+      "predicted_0": 12,
+      "predicted_1": 12,
+      "confusion_matrix": [
+        [
+          12,
+          12
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "PhoBERT (cross-encoder)": {
+      "n": 24,
+      "accuracy": 0.5,
+      "tn": 12,
+      "fp": 12,
+      "false_positive_rate": 0.5,
+      "specificity": 0.5,
+      "predicted_0": 12,
+      "predicted_1": 12,
+      "confusion_matrix": [
+        [
+          12,
+          12
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "afp_full_real_clause_reference": {
+    "source": "Priority 9 AFP Full checkpoint checkpoints_afp/afp_best.pt; context only",
+    "n": 24,
+    "fp": 10,
+    "false_positive_rate": 0.416667,
+    "specificity": 0.583333,
+    "accuracy": 0.583333
+  }
+}
