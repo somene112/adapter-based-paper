@@ -80,3 +80,12 @@
 | source default only | 11 | No CLI override evidence |
 | inferred | 4 | Reasonable but not directly provable |
 | WRONG — corrected | 1 | HOLDOUT-01: topic was not Environmental Law |
+## Camera-Ready Closeout Addendum (2026-06-15)
+
+The final manuscript uses the following provenance rule:
+
+- AFP-no-FiLM architecture and training settings are supported by saved run manifests and metrics artifacts (`results/final_logs/afp_no_film_metrics.json`, `results/baselines/afp_no_film_run_manifest.json`) and are reported as verified executed-run/artifact facts.
+- E5-MLP architecture and training settings are supported by source plus saved metrics/manifest artifacts (`mlp_fusion_baseline.py`, `results/final_logs/mlp_fusion_metrics.json`, `results/baselines/e5_mlp_run_manifest.json`).
+- PhoBERT epoch/step evidence is supported by trainer state (`phobert_runs/run1/checkpoint-1317/trainer_state.json`); per-device batch and gradient accumulation are source defaults consistent with the trainer-state step arithmetic.
+- Generation decoding settings remain source defaults only because no CLI override/run command history was preserved.
+- The phrase "established checkpoint reproducibility" has been removed.

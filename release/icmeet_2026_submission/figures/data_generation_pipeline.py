@@ -76,7 +76,7 @@ def main():
     syn_xs = [0.06, 0.23, 0.40, 0.57, 0.74]
 
     syn_labels = [
-        "Legal topics\n+ relation types\n(5 types)",
+        "Legal topic +\nexact generator\ncontradiction type\n(5 values)",
         "Structured\nprompts +\nlocal LLM",
         "Schema /\nlength /\nleak-term\nfilter",
         "Dedup. +\nleakage\nscan",
@@ -94,7 +94,7 @@ def main():
     rs_xs = [0.06, 0.23, 0.40]
     rs_labels = [
         "60 candidate\npairs from\nreal legal\nclauses",
-        "Verbatim\nverification +\nsource\ntracing",
+        "Document /\narticle /\neffective-date /\nsource check",
         "24 verified\nlabel-0 pairs\n(36 non-ready)",
     ]
     for i, (rx, lbl) in enumerate(zip(rs_xs, rs_labels)):
@@ -112,7 +112,7 @@ def main():
         (0.73, "Manual validation\n(N=300, balanced)"),
         (0.57, "Hard eval set\n(N=300, balanced)"),
         (0.41, "Significance tests\n(McNemar + bootstrap)"),
-        (0.14, "Real-clause FP\ndiagnostic (n=24)"),
+        (0.14, "Negative-case\nfalse-positive\ndiagnostic (n=24)"),
     ]
     for ey, elbl in eval_steps:
         add_box(ax, ev_x, ey, ev_bw, 0.10, elbl, face="#f8fff8", fontsize=7.2)

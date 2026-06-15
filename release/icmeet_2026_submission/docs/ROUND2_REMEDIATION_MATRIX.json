@@ -1,0 +1,27 @@
+[
+  {
+    "issue": "Round-2 reviews archival",
+    "evidence": ["incoming_reviews/chatgpt_review_round2.md", "incoming_reviews/claude_review_round2.md"],
+    "resolution": "Archived under docs/final_multi_ai_reviews/",
+    "status": "PASS"
+  },
+  {
+    "issue": "Real-negative result positioning",
+    "evidence": ["annotation/real_clause_sanity_set.csv", "results/baselines/baseline_comparison.json"],
+    "resolution": "Preliminary source-grounded negative-case false-positive diagnostic only",
+    "status": "PASS"
+  },
+  {
+    "issue": "Taxonomy consistency",
+    "evidence": ["generate_legal_contradiction_dataset_v2.py", "annotation/hard_validation_set.csv"],
+    "resolution": "Generator labels, label semantics, hard categories, and evaluation sources separated",
+    "status": "PASS"
+  },
+  {
+    "issue": "Model architecture reporting",
+    "evidence": ["afp_model.py", "afp_model_ablation.py", "mlp_fusion_baseline.py"],
+    "resolution": "AFP length-one adapter paths and E5-MLP 3072-1024-512-2 head documented",
+    "status": "PASS"
+  }
+]
+

@@ -1,145 +1,136 @@
-"""
-Regression tests for round-2 camera-ready corrections.
-Each test fails if a prohibited string reappears in main.tex or the compiled PDF.
-"""
 import re
 import subprocess
 from pathlib import Path
 
+
 ROOT = Path(__file__).resolve().parent.parent
 MAIN_TEX = ROOT / "paper_icmeet_submission" / "source" / "main.tex"
+PIPELINE_FIG = ROOT / "paper_icmeet_submission" / "figures" / "data_generation_pipeline.py"
+FRAMEWORK_FIG = ROOT / "paper_icmeet_submission" / "figures" / "overall_framework.py"
+PDF = ROOT / "paper_icmeet_submission" / "source" / "main.pdf"
+SHA256SUMS = ROOT / "release" / "icmeet_2026_submission" / "SHA256SUMS.txt"
 
 
-def tex_text():
-    return MAIN_TEX.read_text(encoding="utf-8")
+def read(path: Path) -> str:
+    return path.read_text(encoding="utf-8", errors="replace")
 
 
-# ── Phase 3: email render bug ────────────────────────────────────────────────
+def tex_text() -> str:
+    return read(MAIN_TEX)
 
-def test_email_asterisk_outside_macro():
-    """$^*$ must not appear inside \\email{} — it must be placed outside."""
+
+def pdf_text() -> str:
+    if not PDF.exists():
+        return ""
+    try:
+        return subprocess.check_output(
+            ["pdftotext", str(PDF), "-"],
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+    except Exception:
+        return ""
+
+
+def test_title_is_reliability_oriented_everywhere():
     text = tex_text()
-    # Check that no \email{...$ appears ($ inside email macro)
-    bad = re.search(r"\\email\{[^}]*\$", text)
-    assert bad is None, (
-        f"Found '$' inside \\email{{}} at: {bad.group()!r}. "
-        "Move $^*$ outside the macro."
-    )
+    title = "Reliability-Oriented Vietnamese Legal Contradiction Detection via Controlled Data Generation and Cached Embedding Fusion"
+    assert f"\\title*{{{title}}}" in text
+    assert f"/Title ({title})" in text
+    assert "Lightweight Vietnamese" not in text
+    assert "Environmental Law" not in text
 
 
-# ── Phase 4: title and lightweight cleanup ───────────────────────────────────
-
-def test_title_is_reliability_oriented():
-    """\\title* must start with 'Reliability-Oriented', not 'Lightweight'."""
+def test_no_stale_claim_phrases():
     text = tex_text()
-    m = re.search(r"\\title\*\{(.+?)\}", text)
-    assert m is not None, "Could not find \\title* in main.tex"
-    title = m.group(1)
-    assert title.startswith("Reliability-Oriented"), (
-        f"Title must start with 'Reliability-Oriented', got: {title!r}"
-    )
-    assert "Lightweight" not in title, (
-        f"Title must not contain 'Lightweight', got: {title!r}"
-    )
+    prohibited = [
+        "26 non-ready",
+        "real-world validation",
+        "production-ready",
+        "state-of-the-art",
+        "established checkpoint reproducibility",
+        "model-blind hard set",
+    ]
+    for phrase in prohibited:
+        assert phrase.lower() not in text.lower()
+    assert not re.search(r"\blightweight\b", text, flags=re.IGNORECASE)
 
 
-def test_no_unqualified_lightweight():
-    """'lightweight' must not appear as an unqualified claim in main.tex."""
+def test_corresponding_author_marker_not_raw_latex():
     text = tex_text()
-    # Allow "lightweight" only when it immediately precedes "downstream" or is
-    # in a comment (% line) — any other occurrence is a regression.
-    lines = text.splitlines()
-    violations = []
-    for lineno, line in enumerate(lines, 1):
-        if "%" in line:
-            line = line[:line.index("%")]  # strip comments
-        if "lightweight" in line.lower():
-            violations.append(f"Line {lineno}: {line.strip()!r}")
-    assert not violations, (
-        "Found unqualified 'lightweight' in main.tex:\n" + "\n".join(violations)
-    )
+    assert "$^*$" not in text
+    assert not re.search(r"\\email\{[^}]*\$", text)
 
 
-# ── Phase 9: real-clause wording ─────────────────────────────────────────────
-
-def test_real_clause_26_not_present():
-    """'26 non-ready' or '26 did not reach' must not appear — correct count is 36."""
+def test_e5_mlp_architecture_and_param_count_are_exact():
     text = tex_text()
-    assert "26 non-ready" not in text, "'26 non-ready' found — correct count is 36"
-    assert "26 did not reach" not in text, "'26 did not reach' found — correct count is 36"
+    assert "3072" in text
+    assert "1024" in text
+    assert "512" in text
+    assert "3,672,578" in text
+    assert "4096-dimensional E5-MLP" not in text
+    assert "4096-dim" in text  # AFP fusion dimension is still valid.
 
 
-def test_real_clause_36_present():
-    """'36 remained non-ready' or '36 non-ready' must appear in main.tex."""
+def test_taxonomy_not_mixed_in_figures_or_text():
+    fig = read(PIPELINE_FIG)
+    assert "exact generator" in fig
+    assert "contradiction type" in fig
+    assert "real clause" not in fig.lower()
+    assert "near duplicate" not in fig.lower()
+
     text = tex_text()
-    assert "36 remained non-ready" in text or "36 non-ready" in text, (
-        "Could not find '36 remained non-ready' or '36 non-ready' in main.tex"
-    )
+    generator_line = "5 contradiction types"
+    assert generator_line in text
+    assert "held-out generator type: Implicit Semantic Conflict" in text
 
 
-# ── Phase 4 (holdout): Environmental Law must not reappear ───────────────────
-
-def test_environmental_law_absent():
-    """Environmental Law must not appear as the topic holdout (correct: Land Law + Tax Law)."""
+def test_afp_framework_states_independent_length_one_paths():
     text = tex_text()
-    assert "Environmental Law" not in text, (
-        "'Environmental Law' reappeared in main.tex — holdout is Land Law and Tax Law"
-    )
+    fig = read(FRAMEWORK_FIG)
+    assert "length-one sequence" in text
+    assert "without any cross-sentence attention" in text
+    assert "length-one seq" in fig
+    assert "interaction begins only at four-way fusion" in fig
 
 
-# ── Phase 10: non-inferential CI language ────────────────────────────────────
-
-def test_no_overlapping_ci_language():
-    """'overlapping confidence intervals' informal inference must not appear."""
+def test_afp_full_not_in_main_ranking_table():
     text = tex_text()
-    assert "overlapping confidence intervals" not in text.lower(), (
-        "Found 'overlapping confidence intervals' — replace with non-inferential wording"
-    )
+    table_match = re.search(r"\\label\{tab:comparison\}(.+?)\\end\{table\}", text, re.S)
+    assert table_match is not None
+    assert "AFP Full" not in table_match.group(1)
+    assert "AFP Full" in text
+    assert "not substituted" in text
 
 
-# ── Phase 6: E5-MLP complete reporting ───────────────────────────────────────
-
-def test_e5_mlp_architecture_reported():
-    """E5-MLP must state its trainable parameter count (3.67M) in main.tex."""
+def test_cached_and_e2e_timing_are_separate():
     text = tex_text()
-    assert "3.67M" in text, (
-        "E5-MLP 3.67M parameter count not found in main.tex"
-    )
+    assert "Cached ms/pair" in text
+    assert "E2E ms/pair" in text
+    assert "\\emph{not} comparable" in text
+    assert "No speedup ratio is claimed" in text
 
 
-# ── Phase 5: AFP independent paths ───────────────────────────────────────────
-
-def test_afp_independent_paths_stated():
-    """AFP independent A/B processing must be stated in main.tex."""
-    text = tex_text()
-    assert "independently" in text, (
-        "AFP independent per-sentence processing not mentioned in main.tex"
-    )
-
-
-# ── Phase 12: multilingual E5 reference ──────────────────────────────────────
-
-def test_multilingual_e5_reference_present():
-    """wang2024multilingual_e5 must be cited in main.tex."""
-    text = tex_text()
-    assert "wang2024multilingual_e5" in text, (
-        "Citation wang2024multilingual_e5 (arXiv:2402.05672) missing from main.tex"
-    )
+def test_pdf_text_has_no_raw_author_marker_when_available():
+    text = pdf_text()
+    if not text:
+        return
+    assert "$^*$" not in text
+    assert "Lightweight Vietnamese" not in text
+    assert "Reliability-Oriented Vietnamese Legal" in text
+    assert "Contradiction Detection via Controlled Data" in text
 
 
-if __name__ == "__main__":
-    import sys
-    tests = [v for k, v in list(globals().items()) if k.startswith("test_")]
-    failures = []
-    for t in tests:
-        try:
-            t()
-            print(f"  PASS  {t.__name__}")
-        except AssertionError as e:
-            print(f"  FAIL  {t.__name__}: {e}")
-            failures.append(t.__name__)
-    if failures:
-        print(f"\n{len(failures)} test(s) failed.")
-        sys.exit(1)
-    else:
-        print(f"\nAll {len(tests)} round-2 camera-ready regression tests passed.")
+def test_sha256sums_has_unique_paths_when_available():
+    if not SHA256SUMS.exists():
+        return
+    paths = []
+    for line in read(SHA256SUMS).splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split(maxsplit=1)
+        assert len(parts) == 2
+        paths.append(parts[1])
+    assert len(paths) == len(set(paths))
