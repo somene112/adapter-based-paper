@@ -1,6 +1,6 @@
 # Supplementary: Extended Reproducibility Protocol
 
-**Manuscript:** Lightweight Vietnamese Legal Contradiction Detection via Controlled Data Generation and Adaptive Embedding Fusion  
+**Manuscript:** Reliability-Oriented Vietnamese Legal Contradiction Detection via Controlled Data Generation and Cached Embedding Fusion  
 **Date:** 2026-06-15
 
 ---
@@ -84,6 +84,25 @@ Return EXACTLY one JSON object and nothing else.
 **Training:**
 - Optimizer: AdamW, lr = 3×10⁻⁴, weight_decay = 0.01
 - Batch size: 128; Epochs: 6; Seed: 42; Threshold: 0.5
+- Loss: CrossEntropyLoss
+- Checkpoint: best validation F1
+
+---
+
+## E5-MLP Full Architecture
+
+**Encoder:** `intfloat/multilingual-e5-base` (frozen, output dim = 768); same cached embeddings as AFP  
+**Pair features:** `[e_A; e_B; |e_A − e_B|; e_A ⊙ e_B]` — direct four-way concat of 768-dim embeddings = 3072-dim input (no projection step; `d_ext = emb.shape[1] = 768`, `d_in = 4 × 768 = 3072`)
+
+**MLP Classifier:**
+- `nn.Linear(3072, 1024)` + `nn.GELU()` + `nn.Dropout(0.1)`
+- `nn.Linear(1024, 512)` + `nn.GELU()` + `nn.Dropout(0.1)`
+- `nn.Linear(512, 2)`
+- Total trainable parameters: 3,672,578 (3.67M) — confirmed from checkpoint and run manifest
+
+**Training:**
+- Optimizer: AdamW, lr = 3×10⁻⁴, weight_decay = 0.01
+- Batch size: 128; Epochs: 10; Seed: 42; Threshold: 0.5
 - Loss: CrossEntropyLoss
 - Checkpoint: best validation F1
 

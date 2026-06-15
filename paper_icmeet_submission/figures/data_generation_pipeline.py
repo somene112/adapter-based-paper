@@ -7,7 +7,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 OUT_DIR = Path(__file__).resolve().parent
 
 
-def add_box(ax, x, y, w, h, text, face="#fafafa", fontsize=8.2):
+def add_box(ax, x, y, w, h, text, face="#fafafa", fontsize=8.0, linestyle="-"):
     box = FancyBboxPatch(
         (x, y),
         w,
@@ -16,6 +16,7 @@ def add_box(ax, x, y, w, h, text, face="#fafafa", fontsize=8.2):
         linewidth=1.0,
         edgecolor="black",
         facecolor=face,
+        linestyle=linestyle,
     )
     ax.add_patch(box)
     ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fontsize)
@@ -35,23 +36,24 @@ def add_arrow(ax, x1, y1, x2, y2):
     ax.add_patch(arrow)
 
 
-def add_zone(ax, y0, y1, label):
+def add_zone(ax, x, y, w, h, label, color="#f4f4f4"):
     ax.add_patch(
         Rectangle(
-            (0.05, y0),
-            0.90,
-            y1 - y0,
+            (x, y),
+            w,
+            h,
             linewidth=0.8,
             edgecolor="#777777",
-            facecolor="#f4f4f4",
+            facecolor=color,
             zorder=0,
         )
     )
-    ax.text(0.07, y1 - 0.025, label, ha="left", va="top", fontsize=9, fontweight="bold")
+    ax.text(x + 0.01, y + h - 0.025, label, ha="left", va="top",
+            fontsize=8.5, fontweight="bold")
 
 
 def main():
-    fig, ax = plt.subplots(figsize=(7.6, 4.5))
+    fig, ax = plt.subplots(figsize=(8.0, 5.2))
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
@@ -62,57 +64,67 @@ def main():
         "Controlled Data Generation and Reliability Evaluation Pipeline",
         ha="center",
         va="center",
-        fontsize=12,
+        fontsize=11,
         fontweight="bold",
     )
 
-    zone_specs = [
-        (0.04, 0.14, 0.20, 0.74, "Design"),
-        (0.27, 0.14, 0.20, 0.74, "Generation"),
-        (0.50, 0.14, 0.22, 0.74, "Filtering"),
-        (0.75, 0.14, 0.21, 0.74, "Validation & Evaluation"),
+    # ── Synthetic branch (top) ──────────────────────────────────────────────
+    add_zone(ax, 0.03, 0.52, 0.94, 0.38, "Synthetic branch", color="#eef4f8")
+
+    bw, bh = 0.14, 0.11
+    syn_y = 0.62
+    syn_xs = [0.06, 0.23, 0.40, 0.57, 0.74]
+
+    syn_labels = [
+        "Legal topics\n+ relation types\n(5 types)",
+        "Structured\nprompts +\nlocal LLM",
+        "Schema /\nlength /\nleak-term\nfilter",
+        "Dedup. +\nleakage\nscan",
+        "Train / val /\ntest splits\n(7020/780/2200)",
     ]
-    for zx, zy, zw, zh, label in zone_specs:
-        ax.add_patch(
-            Rectangle(
-                (zx, zy),
-                zw,
-                zh,
-                linewidth=0.8,
-                edgecolor="#777777",
-                facecolor="#f4f4f4",
-                zorder=0,
-            )
-        )
-        ax.text(zx + 0.01, zy + zh - 0.025, label, ha="left", va="top", fontsize=9, fontweight="bold")
+    for i, (sx, lbl) in enumerate(zip(syn_xs, syn_labels)):
+        add_box(ax, sx, syn_y, bw, bh, lbl, face="#fbfbfb", fontsize=7.0)
+        if i < len(syn_xs) - 1:
+            add_arrow(ax, sx + bw, syn_y + bh / 2, syn_xs[i + 1], syn_y + bh / 2)
 
-    w, h = 0.16, 0.115
-    steps = [
-        (0.06, 0.45, "Legal topics\n+ relation types:\ndirect conflict,\nvalid exception,\ntemporal update,\nscope narrowing,\nimplicit conflict,\nnear duplicate,\nreal clause"),
-        (0.29, 0.61, "Structured\nprompts"),
-        (0.29, 0.35, "Local LLM\ngeneration"),
-        (0.52, 0.68, "JSON / schema\nvalidation"),
-        (0.52, 0.49, "Length +\nleak-term checks"),
-        (0.52, 0.30, "Deduplication +\nleakage scan"),
-        (0.775, 0.68, "Train / validation /\ntest split"),
-        (0.775, 0.49, "Manual validation\n300"),
-        (0.775, 0.30, "Hard evaluation\nset"),
-        (0.775, 0.15, "Real-clause\nfalse-positive\ndiagnostic (n=24)"),
+    # ── Real-source branch (bottom) ─────────────────────────────────────────
+    add_zone(ax, 0.03, 0.08, 0.50, 0.38, "Real-source branch", color="#f5f0e8")
+
+    rs_y = 0.18
+    rs_xs = [0.06, 0.23, 0.40]
+    rs_labels = [
+        "60 candidate\npairs from\nreal legal\nclauses",
+        "Verbatim\nverification +\nsource\ntracing",
+        "24 verified\nlabel-0 pairs\n(36 non-ready)",
     ]
+    for i, (rx, lbl) in enumerate(zip(rs_xs, rs_labels)):
+        face = "#fffbf0" if i in {0, 2} else "#fbfbfb"
+        add_box(ax, rx, rs_y, bw, bh, lbl, face=face, fontsize=7.0)
+        if i < len(rs_xs) - 1:
+            add_arrow(ax, rx + bw, rs_y + bh / 2, rs_xs[i + 1], rs_y + bh / 2)
 
-    heights = {0: 0.28, 9: 0.13}
-    for i, (bx, by, label) in enumerate(steps):
-        add_box(ax, bx, by, w if i < 6 else 0.16, heights.get(i, h), label, face="white" if i in {0, 9} else "#fbfbfb", fontsize=7.2)
+    # ── Evaluation column (right, shared) ───────────────────────────────────
+    add_zone(ax, 0.57, 0.08, 0.40, 0.82, "Reliability evaluation", color="#f0f4f0")
 
-    add_arrow(ax, 0.22, 0.59, 0.29, 0.665)
-    add_arrow(ax, 0.37, 0.61, 0.37, 0.465)
-    add_arrow(ax, 0.45, 0.405, 0.52, 0.735)
-    add_arrow(ax, 0.60, 0.68, 0.60, 0.605)
-    add_arrow(ax, 0.60, 0.49, 0.60, 0.415)
-    add_arrow(ax, 0.68, 0.355, 0.775, 0.735)
-    add_arrow(ax, 0.855, 0.68, 0.855, 0.605)
-    add_arrow(ax, 0.855, 0.49, 0.855, 0.415)
-    add_arrow(ax, 0.855, 0.30, 0.855, 0.28)
+    ev_x = 0.62
+    ev_bw = 0.33
+    eval_steps = [
+        (0.73, "Manual validation\n(N=300, balanced)"),
+        (0.57, "Hard eval set\n(N=300, balanced)"),
+        (0.41, "Significance tests\n(McNemar + bootstrap)"),
+        (0.14, "Real-clause FP\ndiagnostic (n=24)"),
+    ]
+    for ey, elbl in eval_steps:
+        add_box(ax, ev_x, ey, ev_bw, 0.10, elbl, face="#f8fff8", fontsize=7.2)
+
+    # Arrows: synthetic train/val/test → evaluation boxes
+    syn_end_x = syn_xs[-1] + bw
+    add_arrow(ax, syn_end_x, syn_y + bh * 0.8, ev_x, 0.73 + 0.05)
+    add_arrow(ax, syn_end_x, syn_y + bh * 0.5, ev_x, 0.57 + 0.05)
+    add_arrow(ax, syn_end_x, syn_y + bh * 0.2, ev_x, 0.41 + 0.05)
+
+    # Real-source → real-clause diagnostic
+    add_arrow(ax, rs_xs[-1] + bw, rs_y + bh / 2, ev_x, 0.14 + 0.05)
 
     fig.savefig(OUT_DIR / "data_generation_pipeline.pdf", bbox_inches="tight")
     fig.savefig(OUT_DIR / "data_generation_pipeline.svg", bbox_inches="tight")
