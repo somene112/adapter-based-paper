@@ -1,0 +1,4 @@
+﻿legal_relation_type,n,false_positives,accuracy
+compatible_clarification,10,2,0.8
+general_specific_consistent,2,0,1.0
+temporal_update_consistent,12,8,0.3333

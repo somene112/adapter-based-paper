@@ -1,0 +1,25 @@
+﻿id,topic,legal_relation_type,gold,pred,prob_yes,prob_no,correct
+HV_REAL_001,Luật Lao động,temporal_update_consistent,0,1,0.949683,0.050317,0
+HV_REAL_002,Luật Lao động,temporal_update_consistent,0,1,1.0,0.0,0
+HV_REAL_004,Luật Lao động,temporal_update_consistent,0,1,0.999953,4.7e-05,0
+HV_REAL_005,Luật Lao động,compatible_clarification,0,0,0.055126,0.944874,1
+HV_REAL_006,Luật Lao động,compatible_clarification,0,0,0.001652,0.998348,1
+HV_REAL_007,Luật Doanh nghiệp,temporal_update_consistent,0,0,0.005651,0.994349,1
+HV_REAL_008,Luật Doanh nghiệp,temporal_update_consistent,0,1,0.999277,0.000723,0
+HV_REAL_009,Luật Doanh nghiệp,compatible_clarification,0,1,1.0,0.0,0
+HV_REAL_010,Luật Doanh nghiệp,compatible_clarification,0,0,0.026728,0.973272,1
+HV_REAL_011,Luật Đất đai,temporal_update_consistent,0,0,0.20268,0.79732,1
+HV_REAL_012,Luật Đất đai,temporal_update_consistent,0,1,0.568426,0.431574,0
+HV_REAL_013,Luật Đất đai,general_specific_consistent,0,0,0.050629,0.949371,1
+HV_REAL_014,Luật Đất đai,compatible_clarification,0,0,0.032077,0.967923,1
+HV_REAL_015,Luật Căn cước,temporal_update_consistent,0,1,0.999998,2e-06,0
+HV_REAL_017,Luật Môi trường,temporal_update_consistent,0,0,0.010215,0.989785,1
+HV_REAL_018,Luật Dân sự,compatible_clarification,0,0,0.000221,0.99978,1
+HV_REAL_019,Luật Hình sự,compatible_clarification,0,0,0.002966,0.997034,1
+HV_REAL_020,Luật Lao động,temporal_update_consistent,0,1,0.977126,0.022874,0
+HV_REAL_021,Luật Đất đai,compatible_clarification,0,0,0.0,1.0,1
+HV_REAL_023,Luật Môi trường,temporal_update_consistent,0,0,0.223271,0.776729,1
+HV_REAL_026,Luật Lao động,temporal_update_consistent,0,1,0.999958,4.2e-05,0
+HV_REAL_027,Luật Đất đai,general_specific_consistent,0,0,8e-05,0.99992,1
+HV_REAL_028,Luật Doanh nghiệp/Thương mại,compatible_clarification,0,1,0.999531,0.000469,0
+HV_REAL_029,Luật Môi trường,compatible_clarification,0,0,3e-06,0.999997,1

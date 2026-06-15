@@ -1,0 +1,34 @@
+{
+  "n": 24,
+  "threshold": 0.5,
+  "label_distribution": {
+    "0": 24,
+    "1": 0
+  },
+  "prediction_distribution": {
+    "0": 14,
+    "1": 10
+  },
+  "accuracy": 0.583333,
+  "false_positive_count": 10,
+  "false_positive_rate": 0.416667,
+  "specificity": 0.583333,
+  "true_negative_count": 14,
+  "false_negative_count": 0,
+  "true_positive_count": 0,
+  "confusion_matrix": {
+    "tn": 14,
+    "fp": 10,
+    "fn": 0,
+    "tp": 0
+  },
+  "prob_yes_distribution": {
+    "min": 0.0,
+    "max": 1.0,
+    "mean": 0.421052,
+    "ge_0.5": 10,
+    "lt_0.5": 14
+  },
+  "positive_class_metrics": "not_meaningful: dataset has no verified positive (label-1) rows",
+  "disclosure": "Preliminary 24-row hard-negative / false-positive sanity evaluation; label-0-only; NOT a balanced benchmark; original 50-row target not met."
+}
