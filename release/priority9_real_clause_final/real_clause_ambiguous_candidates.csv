@@ -1,0 +1,37 @@
+﻿id,original_target_label,topic,current_status,ambiguity_reason,evidence_blocker,text_classification,required_action
+HV_REAL_003,1,Luật Lao động,deferred,source/legal context unresolved (previously deferred),legal_or_text_evidence,verbatim_both,human verbatim + legal/transitional verification
+HV_REAL_016,1,Luật Doanh nghiệp/Thương mại,deferred,value/transitional change; same-time applicability unresolved,legal_context,verbatim_both,"resolve transitional applicability, then MODIFY"
+HV_REAL_022,1,Luật Doanh nghiệp/Thương mại,deferred,source/legal context unresolved (previously deferred),legal_or_text_evidence,verbatim_both,human verbatim + legal/transitional verification
+HV_REAL_024,1,Luật Dân sự,deferred,source/legal context unresolved (previously deferred),legal_or_text_evidence,verbatim_both,human verbatim + legal/transitional verification
+HV_REAL_025,1,Luật Hình sự,deferred,source/legal context unresolved (previously deferred),legal_or_text_evidence,verbatim_both,human verbatim + legal/transitional verification
+HV_REAL_030,1,Luật Dân sự,deferred,value/transitional change; same-time applicability unresolved,legal_context,verbatim_both,"resolve transitional applicability, then MODIFY"
+HV_REAL_031,0,Luật Căn cước,deferred,source/legal context unresolved (previously deferred),legal_or_text_evidence,paraphrase_summary,human verbatim + legal/transitional verification
+HV_REAL_032,0,Luật Căn cước,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_033,1,Luật Căn cước,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_034,1,Kinh doanh bất động sản,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_035,0,Kinh doanh bất động sản,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_036,0,Kinh doanh bất động sản,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_037,1,Giao dịch điện tử,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_038,0,Giao dịch điện tử,deferred,source/legal context unresolved (previously deferred),legal_or_text_evidence,paraphrase_summary,human verbatim + legal/transitional verification
+HV_REAL_039,1,Bảo hiểm xã hội,deferred,source/legal context unresolved (previously deferred),legal_or_text_evidence,paraphrase_summary,human verbatim + legal/transitional verification
+HV_REAL_040,0,Bảo hiểm xã hội,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_041,0,Bảo hiểm xã hội,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_042,1,"Khám bệnh, chữa bệnh",deferred,source/legal context unresolved (previously deferred),legal_or_text_evidence,paraphrase_summary,human verbatim + legal/transitional verification
+HV_REAL_043,0,"Khám bệnh, chữa bệnh",deferred,source/legal context unresolved (previously deferred),legal_or_text_evidence,paraphrase_summary,human verbatim + legal/transitional verification
+HV_REAL_044,1,Đấu thầu,deferred,source/legal context unresolved (previously deferred),legal_or_text_evidence,paraphrase_summary,human verbatim + legal/transitional verification
+HV_REAL_045,0,Đấu thầu,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_046,1,Giao thông đường bộ,deferred,source/legal context unresolved (previously deferred),legal_or_text_evidence,paraphrase_summary,human verbatim + legal/transitional verification
+HV_REAL_047,0,Giao thông đường bộ,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_048,1,Nhà ở,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_049,0,Nhà ở,deferred,source/legal context unresolved (previously deferred),legal_or_text_evidence,paraphrase_summary,human verbatim + legal/transitional verification
+HV_REAL_050,1,Bảo vệ quyền lợi người tiêu dùng,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_051,0,Bảo vệ quyền lợi người tiêu dùng,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_052,1,Viễn thông,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_053,0,Viễn thông,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_054,1,Giá,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_055,0,Giá,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_056,1,"Phòng, chống bạo lực gia đình",pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_057,0,"Phòng, chống bạo lực gia đình",pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_058,1,Giao dịch điện tử,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_059,0,Kinh doanh bất động sản,pending,"candidate text is a descriptive summary, not a verbatim excerpt",text_evidence,paraphrase_summary,human verbatim verification or auditable corrected-replacement row
+HV_REAL_060,0,Bảo hiểm xã hội,deferred,source/legal context unresolved (previously deferred),legal_or_text_evidence,paraphrase_summary,human verbatim + legal/transitional verification

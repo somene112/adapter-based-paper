@@ -1,0 +1,20 @@
+{
+  "dataset": "real_clause_ambiguous_candidates.csv",
+  "row_count": 36,
+  "sha256": "35732a8492dd52be979e43ec400443c04cde434fb8413e4beba8e1d34decb042",
+  "status_distribution": {
+    "deferred": 15,
+    "pending": 21
+  },
+  "blocker_distribution": {
+    "legal_or_text_evidence": 13,
+    "legal_context": 2,
+    "text_evidence": 21
+  },
+  "text_classification_distribution": {
+    "verbatim_both": 6,
+    "paraphrase_summary": 30
+  },
+  "created_utc": "2026-06-15T00:03:28Z",
+  "source_working_csv_sha256": "a676d8a10e30646284f1965bc05dc753874c94a5c6e221c9bc7db6184c512eba"
+}

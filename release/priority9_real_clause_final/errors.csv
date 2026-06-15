@@ -1,0 +1,11 @@
+﻿id,topic,legal_relation_type,gold,pred,prob_yes
+HV_REAL_001,Luật Lao động,temporal_update_consistent,0,1,0.949683
+HV_REAL_002,Luật Lao động,temporal_update_consistent,0,1,1.0
+HV_REAL_004,Luật Lao động,temporal_update_consistent,0,1,0.999953
+HV_REAL_008,Luật Doanh nghiệp,temporal_update_consistent,0,1,0.999277
+HV_REAL_009,Luật Doanh nghiệp,compatible_clarification,0,1,1.0
+HV_REAL_012,Luật Đất đai,temporal_update_consistent,0,1,0.568426
+HV_REAL_015,Luật Căn cước,temporal_update_consistent,0,1,0.999998
+HV_REAL_020,Luật Lao động,temporal_update_consistent,0,1,0.977126
+HV_REAL_026,Luật Lao động,temporal_update_consistent,0,1,0.999958
+HV_REAL_028,Luật Doanh nghiệp/Thương mại,compatible_clarification,0,1,0.999531
