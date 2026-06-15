@@ -28,7 +28,7 @@
 \institute{
 Nguyen Duc Hoang Phuc \at FPT University, Hanoi, Vietnam, \email{ndhphuc2005@gmail.com}
 \and
-Luu Van Son\textsuperscript{*} \at Trung Vuong Secondary School, Quang Minh Commune, Hanoi City, Vietnam, \email{sonk10it@gmail.com}\textsuperscript{*}
+Luu Van Son\textsuperscript{*} \at Trung Vuong Secondary School, Quang Minh Commune, Hanoi City, Vietnam (\textsuperscript{*}Corresponding author), \email{sonk10it@gmail.com}\,\textsuperscript{*}
 \and
 Trang Ha \at Department of Information Technology -- H05, Hanoi, Vietnam, \email{hamaihuyen91@gmail.com}
 \and
@@ -160,7 +160,7 @@ PhoBERT & 0.9923 & 0.9927 & 0.9918 & 0.9923 \\
 The random-split confusion matrices reinforce the same interpretation. E5-MLP produces 19 false positives and 12 false negatives; AFP-no-FiLM produces 5 false positives and 11 false negatives; PhoBERT produces 8 false positives and 9 false negatives. These are strong synthetic-test results, but the later diagnostics show that they should not be read as evidence of reliable real-law reasoning.
 
 \subsection{Evaluated Models, Hard Cases, and Efficiency}
-Table~\ref{tab:comparison} summarizes the comparison across evaluation sets. On the mixed hard set, E5-MLP achieves slightly higher F1 than AFP-no-FiLM, while AFP-no-FiLM has fewer false positives but introduces false negatives. All three evaluated models remain weak on hard cases and over-predict contradiction. The 24-row real-clause set is a preliminary negative-case false-positive diagnostic only: all gold labels are 0, so positive recall and real-clause F1 are not estimable. AFP-no-FiLM and PhoBERT each produce 12 false positives (FPR 0.500; 95\% Wilson CI [0.31, 0.69]); E5-MLP produces 19 (FPR 0.792; 95\% Wilson CI [0.60, 0.91]).
+Table~\ref{tab:comparison} summarizes the comparison across evaluation sets. On the mixed hard set, E5-MLP achieves slightly higher F1 than AFP-no-FiLM, while AFP-no-FiLM has fewer false positives but introduces false negatives. All three evaluated models remain weak on hard cases and over-predict contradiction. The 24-row real-clause set is a preliminary negative-case false-positive diagnostic only: all gold labels are 0, so positive-class precision, recall, and F1 are not estimable. AFP-no-FiLM and PhoBERT each produce 12 false positives (FPR 0.500; 95\% Wilson CI [0.31, 0.69]); E5-MLP produces 19 (FPR 0.792; 95\% Wilson CI [0.60, 0.91]).
 
 \begin{table}[t]
 \centering

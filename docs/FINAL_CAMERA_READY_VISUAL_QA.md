@@ -18,4 +18,21 @@ Status after final compile:
 - Final release package checksum manifest validated with unique paths.
 - Clean ZIP extraction compile completed successfully from the packaged source.
 
-Residual risk: visual inspection was performed through PDF text extraction and regenerated figure artifacts in this run; final human sanity review remains pending before similarity checking.
+## Final sanity review remediation QA (2026-06-15)
+
+- Figure 1 geometry reflowed: left col (x 0.01–0.63) and right col (x 0.66–0.99) are non-overlapping; trunk+branch arrow routing prevents any arrow crossing a label.
+- Figure 1 rendered at 100 DPI: no overlapping boxes, no obscured labels, all text legible. PASS.
+- Figure 1 rendered at 150 DPI: same result. PASS.
+- Page 1: title correct; five authors; Luu Van Son* marked; inline legend "(*Corresponding author)" present; email marked with *.
+- Page 4: Figure 1 with clean two-column layout. PASS.
+- Page 7: Figure 2 unchanged. PASS.
+- Page 12: references within margins; no clipping. PASS.
+- Page 8: precision wording corrected to "positive-class precision, recall, and F1 are not estimable".
+- Prohibited terminology scan: zero matches.
+- Compile: 12 pages, zero LaTeX errors, zero undefined references, zero overfull boxes.
+- Clean-extract compile from ZIP: 12 pages. PASS.
+- SHA256SUMS.txt: 81 unique entries, no duplicates.
+- Final PDF SHA-256: d72698c94697600612231f31b9eb1d1fafb50232c25d50568d3b4bdefc499bdd
+- Internal ZIP SHA-256: 0c61911ca3a65cd1424316df825fe23a2aed0ce2b77bf0ad618c51d36ff0af1a
+
+VERDICT: ICMEET_FINAL_SANITY_EDITS_COMPLETE_READY_FOR_SIMILARITY

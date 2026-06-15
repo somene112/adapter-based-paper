@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.6.11)  15 JUN 2026 15:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.6.11)  15 JUN 2026 17:06
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -968,12 +968,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 82--82
 []|\T1/ntxtlf/m/n/8.5 Non-
  []
 
-<../figures/data_generation_pipeline.pdf, id=11, 462.52798pt x 303.82307pt>
+<../figures/data_generation_pipeline.pdf, id=11, 518.53723pt x 337.21182pt>
 File: ../figures/data_generation_pipeline.pdf Graphic file (type pdf)
 <use ../figures/data_generation_pipeline.pdf>
 Package pdftex.def Info: ../figures/data_generation_pipeline.pdf  used on input
  line 90.
-(pdftex.def)             Requested size: 259.65942pt x 170.57089pt.
+(pdftex.def)             Requested size: 259.65942pt x 168.85762pt.
 [3{C:/Users/NguyenDucHoangPhuc/AppData/Roaming/MiKTeX/fonts/enc/dvips/newtx/ntx
 -ot1-tlf.enc}] [4 <../figures/data_generation_pipeline.pdf>]
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
@@ -981,7 +981,7 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
 LaTeX Font Info:    Font shape `T1/ntxtt/m/n' will be
 (Font)              scaled to size 10.0pt on input line 119.
  [5]
-<../figures/overall_framework.pdf, id=108, 484.9317pt x 281.56392pt>
+<../figures/overall_framework.pdf, id=109, 484.9317pt x 281.56392pt>
 File: ../figures/overall_framework.pdf Graphic file (type pdf)
 <use ../figures/overall_framework.pdf>
 Package pdftex.def Info: ../figures/overall_framework.pdf  used on input line 1
@@ -1039,9 +1039,9 @@ Roaming/MiKTeX/fonts/type1/public/newtx/txsys.pfb><C:/Users/NguyenDucHoangPhuc/
 AppData/Roaming/MiKTeX/fonts/type1/public/newtx/ztmb.pfb><C:/Users/NguyenDucHoa
 ngPhuc/AppData/Roaming/MiKTeX/fonts/type1/public/newtx/ztmr.pfb><C:/Users/Nguye
 nDucHoangPhuc/AppData/Roaming/MiKTeX/fonts/type1/public/newtx/ztmri.pfb>
-Output written on main.pdf (12 pages, 263338 bytes).
+Output written on main.pdf (12 pages, 263985 bytes).
 PDF statistics:
- 296 PDF objects out of 1000 (max. 8388607)
+ 297 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  11 words of extra memory for PDF output out of 10000 (max. 10000000)
 
