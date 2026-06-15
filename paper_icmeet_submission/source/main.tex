@@ -26,11 +26,11 @@
 \author{Nguyen Duc Hoang Phuc \and Luu Van Son$^*$ \and Trang Ha \and Pham Thi Ngoc \and Ngo Nguyen Khoi}
 \authorrunning{Nguyen Duc Hoang Phuc et al.}
 \institute{
-Nguyen Duc Hoang Phuc \at FPT University, Vietnam
+Nguyen Duc Hoang Phuc \at FPT University, Hanoi, Vietnam, \email{ndhphuc2005@gmail.com}
 \and
 Luu Van Son$^*$ \at Trung Vuong Secondary School, Quang Minh Commune, Hanoi City, Vietnam, \email{sonk10it@gmail.com}$^*$
 \and
-Trang Ha \at Department of Information Technology -- H05, \email{hamaihuyen91@gmail.com}
+Trang Ha \at Department of Information Technology -- H05, Hanoi, Vietnam, \email{hamaihuyen91@gmail.com}
 \and
 Pham Thi Ngoc \at Intracom University, Vietnam, \email{phamthingoc.intracomuni@gmail.com}
 \and
@@ -46,7 +46,7 @@ Ngo Nguyen Khoi \at Pitech Lab, Hanoi, Vietnam, \email{ngonguyenkhoi98@gmail.com
 \section{Introduction}
 Contradictions between legal provisions may arise when statutes, implementing documents, and interpretive materials are issued or amended over time. Detecting such incompatibilities can support statutory review and legal consolidation, but Vietnamese legal contradiction detection has limited reliable labeled data. Legal compatibility is also subtle: a lawful exception, temporal update, scope narrowing, or procedural addition may look contradictory at the surface while remaining legally compatible.
 
-This paper does not claim a telecommunications application. Its ICMEET fit is through artificial intelligence, machine learning, and data analytics: the work studies efficient and reliable sentence-pair processing under constrained data. We treat synthetic data as a bootstrapping mechanism rather than a substitute for expert legal corpora, and we stress-test random-split conclusions with manual validation, holdout evaluation, mixed hard cases, prediction-level significance tests, and a preliminary source-grounded real-clause sanity set.
+This study examines the reliability and computational trade-offs of AI-based sentence-pair processing under limited labeled data. Synthetic data are treated as a bootstrapping mechanism rather than a substitute for expert legal corpora, and random-split conclusions are evaluated through manual validation, holdout evaluation, hard cases, prediction-level significance tests, and a preliminary source-grounded real-clause sanity set.
 
 We address three research questions. RQ1 asks whether controlled synthetic generation can provide a useful starting point when combined with deduplication, leakage analysis, manual validation, hard-case evaluation, and source-grounded sanity checks. RQ2 asks whether frozen and cacheable multilingual sentence embeddings with lightweight adaptive fusion provide a useful predictive-efficiency trade-off relative to a simple E5-MLP bi-encoder and a PhoBERT cross-encoder. RQ3 asks how conclusions from the synthetic random split change under holdout evaluation, expanded manual validation, paired significance testing, mixed hard evaluation, and preliminary real-clause evaluation.
 

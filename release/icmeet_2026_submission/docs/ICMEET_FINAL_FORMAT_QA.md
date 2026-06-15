@@ -31,12 +31,15 @@ Build directory: `paper_icmeet_submission/source`
 - Mojibake in extracted text: none observed for manuscript content
 - Tables: editable LaTeX
 - Figures: vector PDFs with editable sources
+- Author block: five authors and five emails rendered in the PDF
+- Corresponding author: Luu Van Son name and `sonk10it@gmail.com` marked with visible `*`
 
 ## Known Format Blockers
 
-- Author metadata is incomplete for final CRC submission: Nguyen Duc Hoang Phuc email/city, Trang Ha full institution/city/country, and Pham Thi Ngoc city remain unverified.
+- Pham Thi Ngoc city remains unavailable if ICMEET insists on city-level affiliation.
 - External similarity report is not available.
+- Independent multi-AI review packet remains pending.
 
 ## Status
 
-PARTIAL. The paper compiles and meets page/template constraints, but final submission is blocked by metadata and external similarity gates.
+PARTIAL. The paper compiles and meets page/template constraints, author order and approvals are recorded, and Nguyen/Trang metadata is updated. Final submission is still blocked by external similarity review, independent multi-AI review, and possibly Pham Thi Ngoc's city if ICMEET requires it.

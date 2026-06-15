@@ -5,9 +5,9 @@ The ICMEET CRC instructions require all author names, affiliations, cities, coun
 ## Verified Metadata Used in the Proof PDF
 
 1. Nguyen Duc Hoang Phuc
-   - Affiliation: FPT University, Vietnam
-   - Email: not verified in tracked metadata
-   - City: not verified in tracked metadata
+   - Affiliation: FPT University, Hanoi, Vietnam
+   - Email: ndhphuc2005@gmail.com
+   - Status: confirmed by user for this correction
 
 2. Luu Van Son
    - Corresponding author: yes
@@ -16,9 +16,9 @@ The ICMEET CRC instructions require all author names, affiliations, cities, coun
    - Rendering: name and email marked with `*`
 
 3. Trang Ha
-   - Affiliation supplied: Department of Information Technology - H05
+   - Affiliation supplied: Department of Information Technology - H05, Hanoi, Vietnam
    - Email: hamaihuyen91@gmail.com
-   - Missing: exact full institution name, city, and country
+   - Status: confirmed by user for this correction; H05 is retained as supplied and not expanded
 
 4. Pham Thi Ngoc
    - Affiliation: Intracom University, Vietnam
@@ -31,4 +31,4 @@ The ICMEET CRC instructions require all author names, affiliations, cities, coun
 
 ## Submission Gate
 
-The current ICMEET PDF is a compilable proof, not a final-submission-ready author block. Actual submission is blocked until the missing or ambiguous metadata above is confirmed by the authors.
+The author block now includes the confirmed metadata for Nguyen Duc Hoang Phuc, Luu Van Son, Trang Ha, Pham Thi Ngoc, and Ngo Nguyen Khoi. Actual submission remains blocked only if ICMEET insists on city-level affiliation for Pham Thi Ngoc, because no city has been supplied for Intracom University.

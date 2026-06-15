@@ -1,15 +1,20 @@
 # Authorship Approval Checklist
 
-Before submission, the corresponding author should obtain explicit confirmation that:
+User-confirmed on 2026-06-15:
 
-- all listed authors made a qualifying contribution;
-- all authors approve the author order;
-- all authors approve the final ICMEET manuscript;
-- all affiliations, cities, countries, and email addresses are correct;
-- Luu Van Son accepts corresponding-author responsibility;
-- the corresponding author email is correctly marked with `*`;
-- all authors approve the acknowledgment text;
-- all authors approve any AI-use disclosure required by Springer or ICMEET;
-- all authors approve the final similarity report and any required revisions.
+- Confirmed: the author order is correct.
+- Confirmed: all authors have reviewed the paper.
+- Confirmed: all authors agree to the manuscript.
+- Confirmed: all authors agree to the author order.
+- Confirmed: all authors agree that Luu Van Son is corresponding author.
+- Confirmed: all authors agree to the acknowledgment.
+
+Still pending before submission:
+
+- Confirm whether ICMEET requires a city for Pham Thi Ngoc's affiliation.
+- Confirm any final AI-use disclosure decision required by Springer or ICMEET.
+- Confirm the final official similarity report and any required revisions.
+
+No individual CRediT roles are recorded here because they have not been supplied.
 
 Registration-fee arrangements are not recorded as an authorship contribution.

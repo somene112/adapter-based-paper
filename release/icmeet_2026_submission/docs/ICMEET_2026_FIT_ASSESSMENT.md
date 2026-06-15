@@ -19,7 +19,7 @@ The paper is conditionally relevant through ICMEET's interdisciplinary AI/ML and
 
 ## Positioning Boundary
 
-The ICMEET version does not invent a telecommunications application. The Abstract and Introduction explicitly state that the work is an AI/ML and data-analytics study, not a telecommunications paper.
+The ICMEET version does not invent a telecommunications application. The manuscript text is framed neutrally as an AI-based sentence-pair reliability and efficiency study; venue-fit reasoning is kept in this assessment document rather than in the scientific manuscript.
 
 ## Fit Verdict
 

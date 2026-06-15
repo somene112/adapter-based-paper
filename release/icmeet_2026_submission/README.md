@@ -31,7 +31,7 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 
 This is a compilable ICMEET/Springer proof package. Actual submission remains blocked until:
 
-- missing author metadata is confirmed;
-- all authors approve the final manuscript and author order;
+- independent ChatGPT, Gemini, Grok, and Claude reviews are completed;
 - an official iThenticate/Turnitin report confirms overall similarity <= 20% and single-source similarity <= 4%;
-- the authors/advisor decide the final AI-use disclosure wording.
+- Pham Thi Ngoc city is supplied if ICMEET insists on city-level affiliation;
+- the authors/advisor decide the final AI-use disclosure wording if the venue requires one.
