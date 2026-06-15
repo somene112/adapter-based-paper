@@ -86,10 +86,14 @@ with open(out_path, "w", encoding="utf-8") as f:
     f.write(
         "4. Positive contradiction detection **is not evaluated**.\n"
     )
+    # Use computed results, not hard-coded values
+    r_afp_full = next(r for r in results if r["model"] == "AFP Full")
+    r_afp_nofilm = next(r for r in results if r["model"] == "AFP-no-FiLM")
     f.write(
-        "5. The difference between AFP Full (FPR=0.417) and AFP-no-FiLM (FPR=0.500) "
-        "is not evidence of superiority: Wilson CIs overlap substantially "
-        "[0.224, 0.644] vs [0.312, 0.690].\n"
+        f"5. The difference between AFP Full (FPR={r_afp_full['fpr']:.3f}) and AFP-no-FiLM "
+        f"(FPR={r_afp_nofilm['fpr']:.3f}) is not evidence of superiority: Wilson CIs overlap "
+        f"substantially [{r_afp_full['wilson_95_ci_lo']:.3f}, {r_afp_full['wilson_95_ci_hi']:.3f}] vs "
+        f"[{r_afp_nofilm['wilson_95_ci_lo']:.3f}, {r_afp_nofilm['wilson_95_ci_hi']:.3f}].\n"
     )
     f.write(
         "6. The apparent difference between models should not be interpreted as statistically "

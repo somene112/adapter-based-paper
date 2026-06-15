@@ -19,5 +19,5 @@
 2. Recall on real contradictions **cannot be estimated** (no verified positives).
 3. Real-clause precision and F1 **cannot be estimated**.
 4. Positive contradiction detection **is not evaluated**.
-5. The difference between AFP Full (FPR=0.417) and AFP-no-FiLM (FPR=0.500) is not evidence of superiority: Wilson CIs overlap substantially [0.224, 0.644] vs [0.312, 0.690].
+5. The difference between AFP Full (FPR=0.417) and AFP-no-FiLM (FPR=0.500) is not evidence of superiority: Wilson CIs overlap substantially [0.245, 0.612] vs [0.314, 0.686].
 6. The apparent difference between models should not be interpreted as statistically meaningful given n=24 and single-reviewer annotation.

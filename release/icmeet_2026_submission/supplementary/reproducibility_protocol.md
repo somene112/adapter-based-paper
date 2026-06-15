@@ -7,9 +7,12 @@
 
 ## Generation
 
-**Model:** `gpt-oss:20b` served via Ollama local API at `http://localhost:11434`  
-**Decoding:** temperature=0.2, top_p=0.9, num_ctx=2048  
-**Retries per instance:** max_retries=6 (per instance, not per batch)
+**Note on provenance:** No preserved CLI command or run manifest was found for the generation run that produced the final dataset. The settings below are **source-code defaults** from `generate_legal_contradiction_dataset_v2.py` (argparse defaults). They describe what the script uses when invoked without explicit overrides, but cannot be confirmed as the exact executed settings.
+
+**Script:** `generate_legal_contradiction_dataset_v2.py`  
+**Model (source default):** `gpt-oss:20b` served via Ollama local API at `http://localhost:11434`  
+**Decoding (source defaults):** temperature=0.2, top_p=0.9, num_ctx=2048  
+**Retries per instance (source default):** max_retries=6 (per instance, not per batch)
 
 **10 Vietnamese legal domains (topics):**
 - Luật Hiến pháp (Constitutional Law)
@@ -92,23 +95,35 @@ Return EXACTLY one JSON object and nothing else.
 **Pair encoding:** `tokenizer(text_a, text_b)` — sequence-pair format, `use_fast=False`  
 **Max length:** 256 tokens  
 **Training (HuggingFace Trainer):**
-- LR: 2×10⁻⁵; Batch: 8; Epochs: 3; Seed: 42; Threshold: 0.5
-- Checkpoint: best validation loss
+- LR: 2×10⁻⁵ (source default; consistent with trainer_state.json initial LR ≈ 1.93×10⁻⁵ at step 50, reflecting early warmup)
+- Per-device batch: 8; gradient_accumulation_steps: 2; effective batch: 16
+- Trainer evidence: 1317 total optimizer steps / 3 epochs = 439 steps/epoch; 7020 training rows / 16 effective batch = 438.75 → 439 (consistent with source defaults)
+- Epochs: 3; Seed: 42; Threshold: 0.5
+- Checkpoint: best validation metric (step 439)
 
 ---
 
 ## Manual Validation Protocol
 
-**Sample:** 300 items randomly selected from training data  
-**Stratification:** Balanced by generated label (150 contradiction, 150 non-contradiction), stratified across topics  
-**Reviewer:** Single author (NDHP)  
+**Sample composition:**
+- 150 rows preserved from prior human annotation (`annotation/human_validation_sample.csv`), balanced 75/75 by generated label
+- 150 new rows: quota-based stratified sample from `data/{train,val,test}.jsonl` (excluding prior 150 by pair_id), stratified by (generated_label, topic, contradiction_type), seed=42
+- Combined N=300; source_split distribution: train=114, val=12, test=174 (rows drawn from all splits, not only training data)
+
+**Balanced by generated label:** 150 contradiction, 150 non-contradiction (by generated_label field)
+
+**Reviewer:** Single author (NDHP); no per-row reviewer field in the CSV; all annotation performed by NDHP per project records.
+
 **Quality tags (mutually exclusive):**
 - `acceptable`: pair is valid, label is correct, no surface-similarity concern
 - `too_similar`: text_a and text_b share too much surface overlap to be discriminative
 - `wrong_label`: reviewer judges the label to be incorrect
-- `structured_confound`: sub-types: `valid_exception`, `temporal_update`, `scope_narrowing`
+- `valid_exception_not_contradiction`: one clause is a valid exception; not a true contradiction
+- `temporal_update_not_contradiction`: apparent conflict is a temporal update
+- `scope_narrowing_not_contradiction`: scope narrowing; not a true contradiction
+- `ambiguous`: correct label depends on interpretation
 
-**Note:** The training data was NOT re-labeled based on this review. Table 2 in the main paper estimates unresolved noise in the full dataset.
+**Note:** The dataset was NOT re-labeled based on this review. Table 2 in the main paper estimates unresolved noise. The annotation covered rows from all three data splits (train/val/test).
 
 ---
 
@@ -124,14 +139,15 @@ Return EXACTLY one JSON object and nothing else.
 
 ## Holdout Evaluation
 
-**Topic holdout:**
-- Held-out domain: Environmental Law (Luật Môi trường)
-- All pairs with this topic are removed from training and used as test
-- N_train: remaining topics only; N_test = 2016
-- AFP-no-FiLM F1 = 0.8843, confusion matrix [[709,270],[1,1036]]
+**Topic holdout (verified from executed artifact):**
+- Held-out domains: Land Law (Luật Đất đai) and Tax Law (Luật Thuế)
+- Evidence: `results/final_logs/afp_no_film_topic_holdout_metrics.json` records `data_dir = "data_splits/topic_holdout__Luật_Đất_đai__Luật_Thuế"` and `data_splits/topic_holdout__Luật_Đất_đai__Luật_Thuế/test.jsonl` has 2016 rows
+- N_test = 2016; AFP-no-FiLM F1 = 0.8843, confusion matrix [[709,270],[1,1036]]
+- Note: a prior draft of the paper incorrectly stated "Environmental Law" as the held-out domain; this was an inference error now corrected
 
-**Type holdout:**
+**Type holdout (verified from executed artifact):**
 - Held-out contradiction type: Implicit Semantic Conflict
+- Evidence: `results/final_logs/afp_no_film_type_holdout_balanced_metrics.json` records `data_dir = "data_splits/type_holdout_balanced__Implicit_Semantic_Conflict"`
 - N_test = 1954 (balanced)
 - AFP-no-FiLM F1 = 0.9788, confusion matrix [[966,11],[30,947]]
 
@@ -144,8 +160,8 @@ Return EXACTLY one JSON object and nothing else.
 **Candidate pool:** 60 pairs drawn from Vietnamese statutory provisions  
 **Verification protocol:** Each pair checked for verbatim source traceability, effective date, article reference, and non-ambiguous label-0 status  
 **Reviewer:** Single author (NDHP)  
-**Final-ready:** 24 pairs (all label 0)  
-**Not final-ready:** 36 pairs (primarily paraphrase-summary form requiring human verbatim verification)
+**Final-ready:** 24 pairs (all label 0) — below the original target of 50 verified pairs  
+**Not final-ready:** 36 pairs (60 − 24 = 36; primarily paraphrase-summary form requiring human verbatim verification)
 
 **Label distribution of 24 verified pairs:**
 - 12 temporal updates consistent (old/new-law versions, different effective periods)

@@ -169,7 +169,7 @@ Each row covers one review issue: reviewer source, classification, action taken,
 | **Reviewer(s)** | Gemini |
 | **Issue** | Gemini flagged 612×792 pt page size as non-standard or format violation |
 | **Classification** | FALSE POSITIVE |
-| **Action** | Verified: 612×792 pt = US Letter (8.5"×11"), which is the native svmult.cls output. Springer LNEE proceedings use this intentionally. No change made. |
+| **Action** | Measured via `pdfinfo paper_icmeet_submission/source/main.pdf`: "Page size: 612 x 792 pts (letter)". 612 × 792 pt = US Letter (8.5"×11"), which is the native pdfTeX output when using svmult.cls without an explicit geometry or paper-size override. svmult.cls sets textwidth=117mm and textheight=191mm but does not set pdfpagewidth/pdfpageheight, so pdfTeX uses its default of US Letter. Dimensions match between manuscript and expected svmult output. No change required. See docs/ICMEET_CORRESPONDING_AUTHOR_FORMAT_CHECK.md for dimension comparison table. |
 | **Paper location** | N/A |
 | **Status** | FALSE POSITIVE — no action |
 | **Remaining limitation** | N/A |
