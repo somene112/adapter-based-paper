@@ -31,9 +31,9 @@ Build directory: `paper_icmeet_submission/source`
 - Mojibake in extracted text: none observed for manuscript content
 - Tables: editable LaTeX
 - Figures: vector PDFs with editable sources
-- Author block: five authors and five emails rendered in the PDF
-- Corresponding author: Luu Van Son name and `sonk10it@gmail.com` marked with visible `*`
-- Author metadata: PASS; all five affiliations include the supplied city/country information where provided by the authors.
+- Author block: six authors in compact numbered-affiliation layout; all six affiliations and all six emails rendered in the PDF (updated 2026-06-15)
+- Corresponding author: Luu Van Son²* marked in byline; `*Corresponding author. E-mail: sonk10it@gmail.com` in institute footer; Nguyen Van Quyen⁶ has no `*`
+- Author metadata: PASS; all six affiliations include the supplied information; Luu Van Son affiliation restored to full form including "Quang Minh Commune, Hanoi City, Vietnam"
 
 ## Known Format Blockers
 

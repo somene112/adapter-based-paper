@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.6.11)  15 JUN 2026 17:06
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.6.11)  15 JUN 2026 17:51
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -915,6 +915,8 @@ LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
 (Font)              scaled to size 6.20496pt on input line 40.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
 (Font)              scaled to size 4.67502pt on input line 40.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
+(Font)              scaled to size 6.20496pt on input line 40.
 LaTeX Font Info:    Trying to load font information for T1+ntxtt on input line 
 40.
 (C:\Users\NguyenDucHoangPhuc\AppData\Roaming\MiKTeX\tex/latex/newtx\t1ntxtt.fd
@@ -922,8 +924,6 @@ File: t1ntxtt.fd 2012/04/20 v3.1
 )
 LaTeX Font Info:    Font shape `T1/ntxtt/m/n' will be
 (Font)              scaled to size 8.5pt on input line 40.
-LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 6.20496pt on input line 40.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 10.0pt on input line 42.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
@@ -936,7 +936,8 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 
 {C:/Users/NguyenDucHoangPhuc/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{
 C:/Users/NguyenDucHoangPhuc/AppData/Roaming/MiKTeX/fonts/enc/dvips/newtx/ntx-ec
--tlf.enc}] [2]
+-tlf.enc}{C:/Users/NguyenDucHoangPhuc/AppData/Roaming/MiKTeX/fonts/enc/dvips/ne
+wtx/ntx-ot1-tlf.enc}] [2]
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 11.0pt on input line 63.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
@@ -968,14 +969,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 82--82
 []|\T1/ntxtlf/m/n/8.5 Non-
  []
 
-<../figures/data_generation_pipeline.pdf, id=11, 518.53723pt x 337.21182pt>
+<../figures/data_generation_pipeline.pdf, id=12, 518.53723pt x 337.21182pt>
 File: ../figures/data_generation_pipeline.pdf Graphic file (type pdf)
 <use ../figures/data_generation_pipeline.pdf>
 Package pdftex.def Info: ../figures/data_generation_pipeline.pdf  used on input
  line 90.
 (pdftex.def)             Requested size: 259.65942pt x 168.85762pt.
-[3{C:/Users/NguyenDucHoangPhuc/AppData/Roaming/MiKTeX/fonts/enc/dvips/newtx/ntx
--ot1-tlf.enc}] [4 <../figures/data_generation_pipeline.pdf>]
+[3] [4 <../figures/data_generation_pipeline.pdf>]
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
 (Font)              scaled to size 10.0pt on input line 119.
 LaTeX Font Info:    Font shape `T1/ntxtt/m/n' will be
@@ -1025,11 +1025,11 @@ L3 programming layer <2020/03/25>
 Here is how much of TeX's memory you used:
  9586 strings out of 467871
  134875 string characters out of 5428404
- 557704 words of memory out of 5000000
+ 557722 words of memory out of 5000000
  38290 multiletter control sequences out of 15000+600000
  706562 words of font info for 134 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,10n,98p,1269b,371s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,10n,98p,1269b,369s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/NguyenDucHoangPhuc/AppData/Roaming/MiKTeX/fonts/type1/public/newtx/
 NewTXMI.pfb><C:/Users/NguyenDucHoangPhuc/AppData/Roaming/MiKTeX/fonts/type1/pub
 lic/newtx/NewTXMI7.pfb><C:/Users/NguyenDucHoangPhuc/AppData/Roaming/MiKTeX/font
@@ -1039,7 +1039,7 @@ Roaming/MiKTeX/fonts/type1/public/newtx/txsys.pfb><C:/Users/NguyenDucHoangPhuc/
 AppData/Roaming/MiKTeX/fonts/type1/public/newtx/ztmb.pfb><C:/Users/NguyenDucHoa
 ngPhuc/AppData/Roaming/MiKTeX/fonts/type1/public/newtx/ztmr.pfb><C:/Users/Nguye
 nDucHoangPhuc/AppData/Roaming/MiKTeX/fonts/type1/public/newtx/ztmri.pfb>
-Output written on main.pdf (12 pages, 263985 bytes).
+Output written on main.pdf (12 pages, 264216 bytes).
 PDF statistics:
  297 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)

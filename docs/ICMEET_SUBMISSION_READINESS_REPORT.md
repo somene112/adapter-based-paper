@@ -10,9 +10,9 @@ Report date: 2026-06-15
 | Page compliance | PASS | ICMEET version is 11 pages, within the 10-12 page range. |
 | Reference verification | PASS | 18/18 cited entries externally verified; no suspected invalid references. |
 | Figure provenance | PASS | Deterministic vector figures with editable sources; no generative images. |
-| Author metadata | PASS | All five author affiliations and emails are recorded with the supplied corrections. |
-| Author order and approval | PASS | User confirmed author order, manuscript approval, corresponding author, and acknowledgment approval. |
-| Corresponding author | PASS | Luu Van Son and `sonk10it@gmail.com` are marked with `*`. |
+| Author metadata | PASS | All six author affiliations and emails recorded; Nguyen Van Quyen (Hai Phong University, Vietnam; quyennv@dhhp.edu.vn) added 2026-06-15. |
+| Author order and approval | PARTIAL | Original five-author order confirmed by user; Nguyen Van Quyen addition requested by supervising teacher and user; formal consent of Nguyen Van Quyen and re-confirmation from all existing authors are external gates. |
+| Corresponding author | PASS | Luu Van Son²* in byline; `*Corresponding author. E-mail: sonk10it@gmail.com` in institute footer; Nguyen Van Quyen⁶ has no `*`. |
 | Acknowledgment | PASS | Funding acknowledgment is present with project code `BCN.2024.H05.02`. |
 | Nguyen metadata | PASS | FPT University, Hanoi, Vietnam; ndhphuc2005@gmail.com. |
 | Trang metadata | PASS | Department of Information Technology - H05, Hanoi, Vietnam; H05 retained as supplied. |

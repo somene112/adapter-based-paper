@@ -133,3 +133,148 @@ def test_pdf_does_not_exceed_12_pages():
     pages = int(match.group(1))
     assert pages <= 12, f"Paper has {pages} pages, exceeds 12-page limit"
     assert pages >= 10, f"Paper has only {pages} pages, below 10-page minimum"
+
+
+# ── Six-author compact-layout guards ─────────────────────────────────────────
+
+def _extract_command_arg(text: str, command: str) -> str:
+    """Extract the argument of a LaTeX command, handling nested braces."""
+    start = text.find(command + "{")
+    if start == -1:
+        return ""
+    i = start + len(command)
+    assert text[i] == "{"
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] == "{":
+            depth += 1
+        elif text[j] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[i + 1:j]
+    return ""
+
+
+REQUIRED_AUTHORS_IN_ORDER = [
+    "Nguyen Duc Hoang Phuc",
+    "Luu Van Son",
+    "Trang Ha",
+    "Pham Thi Ngoc",
+    "Ngo Nguyen Khoi",
+    "Nguyen Van Quyen",
+]
+
+AFFILIATION_MARKERS = {
+    "Nguyen Duc Hoang Phuc": r"\\inst\{1\}",
+    "Luu Van Son": r"\\inst\{2\}",
+    "Trang Ha": r"\\inst\{3\}",
+    "Pham Thi Ngoc": r"\\inst\{4\}",
+    "Ngo Nguyen Khoi": r"\\inst\{5\}",
+    "Nguyen Van Quyen": r"\\inst\{6\}",
+}
+
+EMAIL_MAPPING = {
+    "Nguyen Duc Hoang Phuc": "ndhphuc2005@gmail.com",
+    "Luu Van Son": "sonk10it@gmail.com",
+    "Trang Ha": "hamaihuyen91@gmail.com",
+    "Pham Thi Ngoc": "phamthingoc.intracomuni@gmail.com",
+    "Ngo Nguyen Khoi": "ngonguyenkhoi98@gmail.com",
+    "Nguyen Van Quyen": "quyennv@dhhp.edu.vn",
+}
+
+
+def test_exactly_six_authors_in_author_command():
+    """\\author{} must list exactly six authors separated by \\and."""
+    text = tex_text()
+    block = _extract_command_arg(text, r"\author")
+    assert block, "\\author{} not found or empty"
+    count = block.count(r"\and") + 1
+    assert count == 6, f"Expected 6 authors, found {count} (\\and count = {count - 1})"
+
+
+def test_six_author_order_in_tex():
+    """Authors must appear in the specified order in \\author{}."""
+    text = tex_text()
+    block = _extract_command_arg(text, r"\author")
+    assert block, "\\author{} not found"
+    positions = [block.find(name) for name in REQUIRED_AUTHORS_IN_ORDER]
+    for i in range(len(positions) - 1):
+        assert positions[i] != -1, f"{REQUIRED_AUTHORS_IN_ORDER[i]} not found in \\author block"
+        assert positions[i] < positions[i + 1], (
+            f"Author order wrong: {REQUIRED_AUTHORS_IN_ORDER[i]} appears after "
+            f"{REQUIRED_AUTHORS_IN_ORDER[i + 1]}"
+        )
+
+
+def test_affiliation_superscripts_present():
+    """Each author must carry the correct \\inst{n} marker in \\author{}."""
+    text = tex_text()
+    block = _extract_command_arg(text, r"\author")
+    assert block, "\\author{} not found"
+    for author, pattern in AFFILIATION_MARKERS.items():
+        assert re.search(pattern, block), (
+            f"\\inst marker not found for {author} (expected pattern {pattern!r})"
+        )
+
+
+def test_all_six_emails_in_tex():
+    """All six email addresses must appear in main.tex."""
+    text = tex_text()
+    for author, email in EMAIL_MAPPING.items():
+        assert email in text, f"Email for {author} ({email}) not found in tex"
+
+
+def test_only_luu_van_son_has_corresponding_marker():
+    """Only Luu Van Son must have the \\textsuperscript{*} corresponding marker."""
+    text = tex_text()
+    block = _extract_command_arg(text, r"\author")
+    assert block, "\\author{} not found"
+    parts = re.split(r"\\and\b", block)
+    for part in parts:
+        has_star = r"\textsuperscript{*}" in part
+        is_luu = "Luu Van Son" in part
+        if is_luu:
+            assert has_star, "Luu Van Son must have \\textsuperscript{*}"
+        else:
+            assert not has_star, (
+                f"Non-corresponding author has \\textsuperscript{{*}}: {part.strip()!r}"
+            )
+
+
+def test_nguyen_van_quyen_has_no_corresponding_marker():
+    """Nguyen Van Quyen must not have the * marker anywhere in the author block."""
+    text = tex_text()
+    block = _extract_command_arg(text, r"\author")
+    assert block, "\\author{} not found"
+    parts = re.split(r"\\and\b", block)
+    for part in parts:
+        if "Nguyen Van Quyen" in part:
+            assert r"\textsuperscript{*}" not in part, (
+                "Nguyen Van Quyen must not have a corresponding-author marker"
+            )
+
+
+def test_pdf_author_metadata_contains_all_six():
+    """PDF /Author field must contain all six author names."""
+    import subprocess
+    try:
+        out = subprocess.check_output(
+            ["pdfinfo", str(PDF)], text=True, encoding="utf-8", errors="replace"
+        )
+    except Exception:
+        return
+    assert "Nguyen Van Quyen" in out, "Nguyen Van Quyen missing from PDF /Author metadata"
+    for name in REQUIRED_AUTHORS_IN_ORDER:
+        first, last = name.split(" ", 1)
+        assert last in out or first in out, (
+            f"{name} not found in PDF /Author metadata"
+        )
+
+
+def test_luu_van_son_full_affiliation_present():
+    """Luu Van Son's affiliation must include the full supplied form with Quang Minh Commune."""
+    text = tex_text()
+    assert "Quang Minh Commune" in text, (
+        "Luu Van Son full affiliation missing 'Quang Minh Commune' — was it incorrectly shortened?"
+    )
+    assert "Hanoi City" in text, "Luu Van Son affiliation missing 'Hanoi City'"

@@ -36,3 +36,18 @@ Status after final compile:
 - Internal ZIP SHA-256: 0c61911ca3a65cd1424316df825fe23a2aed0ce2b77bf0ad618c51d36ff0af1a
 
 VERDICT: ICMEET_FINAL_SANITY_EDITS_COMPLETE_READY_FOR_SIMILARITY
+
+## Six-author compact-layout QA (2026-06-15)
+
+- Sixth author Nguyen Van Quyen (Hai Phong University, Vietnam; quyennv@dhhp.edu.vn) added per supervising teacher and user request.
+- Institute block restructured to compact numbered-affiliation format (`\inst{n}` in `\author{}`, `\textsuperscript{n}` numbered lines in `\institute{}` using `\\` line breaks, grouped email footer).
+- Luu Van Son affiliation restored to full supplied form: "Trung Vuong Secondary School, Quang Minh Commune, Hanoi City, Vietnam".
+- Compile: 12 pages, zero LaTeX errors, zero undefined references, zero overfull boxes.
+- PDF `/Author` metadata: all six names present.
+- Page 1 rendered at 100 DPI: six authors in correct order; superscripts 1-6 correct; Luu Van Son²* is the only `*` bearer; Nguyen Van Quyen⁶ has no `*`; all affiliations readable; all six emails in grouped footer; no raw LaTeX visible; author block clear of abstract. PASS.
+- Page 1 rendered at 150 DPI: same result. PASS.
+- Prohibited terminology: absent.
+- Scientific content: unchanged.
+- New PDF SHA-256: computed during release refresh (see SHA256SUMS.txt).
+
+VERDICT: ICMEET_SIX_AUTHOR_COMPACT_LAYOUT_COMPLETE_READY_FOR_SIMILARITY

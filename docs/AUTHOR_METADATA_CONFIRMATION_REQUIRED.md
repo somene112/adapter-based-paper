@@ -29,6 +29,18 @@ The ICMEET CRC instructions require all author names, affiliations, cities, coun
    - Affiliation: Pitech Lab, Hanoi, Vietnam
    - Email: ngonguyenkhoi98@gmail.com
 
+6. Nguyen Van Quyen (added 2026-06-15 per supervising teacher and user request)
+   - Affiliation: Hai Phong University, Vietnam
+   - Email: quyennv@dhhp.edu.vn
+   - Corresponding author: no
+   - Status: affiliation and email confirmed as supplied; no `*` marker
+
+## Layout change (2026-06-15)
+
+The institute block was restructured from the verbose per-author `\at` format to a compact numbered-affiliation layout (`\inst{n}` in `\author{}`, numbered lines in `\institute{}`, grouped email footer). This keeps the paper at 12 pages with six authors. The Luu Van Son affiliation was restored to the full supplied form including "Quang Minh Commune, Hanoi City".
+
 ## Submission Gate
 
-The author block now includes the confirmed metadata for Nguyen Duc Hoang Phuc, Luu Van Son, Trang Ha, Pham Thi Ngoc, and Ngo Nguyen Khoi. No author metadata blocker remains in this document.
+The author block now includes confirmed metadata for all six authors. No author metadata blocker remains in this document.
+
+External gate: Nguyen Van Quyen's explicit consent and all existing authors' approval of the revised six-author order have not been documented here; these remain external submission gates.

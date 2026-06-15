@@ -76,8 +76,20 @@ All edits applied and verified 2026-06-15.
 - Precision wording: FIXED — "positive-class precision, recall, and F1 are not estimable" on page 8.
 - Prohibited terminology: ABSENT.
 - Compile: 12 pages, zero LaTeX errors, zero undefined references.
-- Tests: 122 passed.
+- Tests (five-author baseline): 122 passed.
 - Source-of-truth validation: PASS (116 records).
 - Hard-eval provenance: PASS (Outcome A).
-- Final PDF SHA-256: d72698c94697600612231f31b9eb1d1fafb50232c25d50568d3b4bdefc499bdd
-- Internal ZIP SHA-256: 0c61911ca3a65cd1424316df825fe23a2aed0ce2b77bf0ad618c51d36ff0af1a
+- Final PDF SHA-256 (five-author): d72698c94697600612231f31b9eb1d1fafb50232c25d50568d3b4bdefc499bdd
+- Internal ZIP SHA-256 (five-author): 0c61911ca3a65cd1424316df825fe23a2aed0ce2b77bf0ad618c51d36ff0af1a
+
+## Six-author compact-layout update (2026-06-15)
+
+- Nguyen Van Quyen added as sixth author; institute block restructured to compact numbered-affiliation layout.
+- Luu Van Son affiliation restored to full supplied form.
+- Compile: 12 pages, zero LaTeX errors, zero undefined references, zero overfull boxes.
+- Tests: 130 passed.
+- Source-of-truth validation: PASS (116 records).
+- Hard-eval provenance: PASS (Outcome A).
+- Final PDF SHA-256: 71229c14269d78e55a115f57bf437789903cb1c6db4979a3e5537d08435e8f3d
+- Internal ZIP SHA-256: 7a2c6a8dc1c3de0d38ce773f68ad43e3ae4729b49b26b703506cced3feeffa2c
+- SHA256SUMS.txt: 82 entries
