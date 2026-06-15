@@ -1,0 +1,17 @@
+{
+  "model_variant": "AFP (Adapter + FiLM fusion over frozen sentence embeddings) — paper main AFP result",
+  "model_class": "AFPModel (afp_model.py)",
+  "checkpoint_path": "checkpoints_afp/afp_best.pt",
+  "checkpoint_sha256": "f3c0b42df5a2e86ef88c9a927fe2d0af7b6f98638ac46f7d29472fde230f9640",
+  "encoder": "intfloat/multilingual-e5-base (SentenceTransformer, normalize_embeddings=True)",
+  "embedding_cache": "data/sent_embeddings.npy + data/sent_index.json + data/sent_texts.json",
+  "decision_threshold": 0.5,
+  "softmax": "prob = softmax(logits); pred = 1 if prob_yes >= 0.5 else 0",
+  "inference_module": "afp_infer_raw.predict_raw (components loaded once for batch; identical math)",
+  "canonical_script": "eval_csv_with_afp.py (--model checkpoints_afp/afp_best.pt --threshold 0.5 --data_dir data)",
+  "python_env": "conda env aithucchien (torch 2.11.0+cu130, sentence_transformers 5.4.0, CUDA)",
+  "dataset": "annotation/real_clause_sanity_set.csv",
+  "dataset_sha256": "b1cee64972e883d47147fd9f9418fc7b3b02c8437f68b215972b09d0a0641b9c",
+  "code_commit": "c2a34a5b1804323ba82e57d09a02b42389383273",
+  "note": "Exact paper checkpoint used; no model substitution."
+}

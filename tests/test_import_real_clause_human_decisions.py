@@ -48,6 +48,26 @@ def copy_working(tmp: Path) -> Path:
     return dst
 
 
+def b2_manifest(tmp: Path, working: Path) -> Path:
+    """Batch-02 manifest re-pinned to the *current* working-copy hash.
+
+    The committed manifest pins working_csv_sha256 to the state when Batch 02 was prepared;
+    the live working CSV advances as later batches are applied. Tests re-pin to the copy's hash
+    so they exercise importer logic independently of the live working-CSV baseline.
+    """
+    m = json.loads(B2_MANIFEST.read_text(encoding="utf-8"))
+    m["working_csv_sha256"] = sha256(working)
+    p = tmp / "b2_manifest.json"
+    p.write_text(json.dumps(m), encoding="utf-8")
+    return p
+
+
+def non_batch_ready(working: Path, batch_ids) -> int:
+    """Count final-ready rows in the working copy that are outside the batch (unchanged by apply)."""
+    s = set(batch_ids)
+    return sum(1 for r in read_csv(working) if r["id"] not in s and r["final_ready_for_eval"].upper() == "TRUE")
+
+
 def make_manifest(tmp: Path, ids, working_hash: str, link_name: str, name="batch_test", min_conf=0.70) -> Path:
     manifest = {
         "batch_name": name,
@@ -141,14 +161,14 @@ def test_20_row_batch02_dry_run_valid(tmp_path):
     working = copy_working(tmp_path)
     h = sha256(working)
     sheet = base_b2_sheet(tmp_path)
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK)
     assert proc.returncode == 0, proc.stderr
     rep = report_of(tmp_path)
     assert rep["valid"] is True
     # After the text-evidence gate: 8 propose (both sides defensible) -> ACCEPT, 12 defer.
     assert rep["rows_accepted"] == 8 and rep["deferred"] == 12
-    # 9 pre-existing final-ready + 8 new from batch
-    assert rep["projected_final_ready"] == 17
+    # final-ready outside the batch (unchanged) + 8 new ACCEPTs from the batch
+    assert rep["projected_final_ready"] == non_batch_ready(working, read_manifest_ids()) + 8
     assert sha256(working) == h
 
 
@@ -188,7 +208,7 @@ def test_id_set_mismatch_aborts(tmp_path):
     rows = read_csv(sheet)
     rows[0]["id"] = "HV_REAL_059"  # not in manifest
     write_csv(sheet, rows)
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK)
     assert proc.returncode != 0
     assert sha256(working) == h
 
@@ -212,7 +232,7 @@ def test_decision_row_outside_manifest_aborts(tmp_path):
     rows.append(dict(rows[0]))
     rows[-1]["id"] = "HV_REAL_059"
     write_csv(sheet, rows)
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK)
     assert proc.returncode != 0
     assert sha256(working) == h
 
@@ -223,7 +243,7 @@ def test_missing_decision_row_aborts(tmp_path):
     sheet = base_b2_sheet(tmp_path)
     rows = read_csv(sheet)
     write_csv(sheet, rows[:-1])  # drop one batch row
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK)
     assert proc.returncode != 0
     assert sha256(working) == h
 
@@ -263,7 +283,7 @@ def test_cross_batch_row_immutable(tmp_path):
     before = {r["id"]: dict(r) for r in read_csv(working)}
     h = sha256(working)
     sheet = base_b2_sheet(tmp_path)
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK, apply=True)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK, apply=True)
     assert proc.returncode == 0, proc.stderr
     after = {r["id"]: dict(r) for r in read_csv(working)}
     # A row not in batch 02 (e.g. HV_REAL_001 pilot row) is unchanged.
@@ -279,7 +299,7 @@ def test_dry_run_runs_validator(tmp_path):
     t = get(rows, "HV_REAL_005")
     t["human_temporal_relationship"] = "not_a_real_value"  # invalid enum
     write_csv(sheet, rows)
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK)
     assert proc.returncode != 0
     rep = report_of(tmp_path)
     assert rep["valid"] is False and rep["validator_errors"]
@@ -300,7 +320,7 @@ def test_backup_and_atomic_replace(tmp_path):
     working = copy_working(tmp_path)
     h = sha256(working)
     sheet = base_b2_sheet(tmp_path)
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK, apply=True)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK, apply=True)
     assert proc.returncode == 0, proc.stderr
     backups = list(tmp_path.glob("working.batch_02_import_backup_*.csv"))
     assert len(backups) == 1
@@ -320,7 +340,7 @@ def test_failed_validation_preserves_input(tmp_path):
     t["human_scope_relationship"] = "bad_scope_value"
     t["human_review_note"] = "Invalid output should not be installed."
     write_csv(sheet, rows)
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK, apply=True)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK, apply=True)
     assert proc.returncode != 0
     assert sha256(working) == h
     assert not list(tmp_path.glob("working.batch_02_import_backup_*.csv"))
@@ -338,7 +358,7 @@ def test_side_specific_source_fields(tmp_path):
     t["human_source_evidence_url_b"] = "https://only-b.example/y"
     t["human_source_evidence_note_b"] = "B note"
     write_csv(sheet, rows)
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK, apply=True)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK, apply=True)
     assert proc.returncode == 0, proc.stderr
     row = get(read_csv(working), "HV_REAL_005")
     assert row["legal_document_a_verified"] == "pending"
@@ -355,7 +375,7 @@ def test_explicit_text_match_mapping(tmp_path):
     get(rows, "HV_REAL_005")["human_text_match_a"] = "paraphrase"
     get(rows, "HV_REAL_006")["human_text_match_a"] = "unable_to_verify"
     write_csv(sheet, rows)
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK, apply=True)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK, apply=True)
     assert proc.returncode == 0, proc.stderr
     after = {r["id"]: r for r in read_csv(working)}
     assert after["HV_REAL_005"]["text_a_exactness"] == "paraphrase"
@@ -376,7 +396,7 @@ def test_exclusion_handling(tmp_path):
     # blank category case
     t2 = get(rows, "HV_REAL_006")
     write_csv(sheet, rows)
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK, apply=True)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK, apply=True)
     assert proc.returncode == 0, proc.stderr
     row = get(read_csv(working), "HV_REAL_005")
     assert row["legal_review_status"] == "failed"
@@ -394,7 +414,7 @@ def test_exclude_requires_category(tmp_path):
     t["human_accept_proposal"] = "EXCLUDE"
     t["human_exclusion_category"] = ""
     write_csv(sheet, rows)
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK, apply=True)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK, apply=True)
     assert proc.returncode != 0
     assert sha256(working) == h
 
@@ -403,7 +423,7 @@ def test_deferred_row_not_ready(tmp_path):
     working = copy_working(tmp_path)
     h = sha256(working)
     sheet = base_b2_sheet(tmp_path)
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK, apply=True)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK, apply=True)
     assert proc.returncode == 0, proc.stderr
     row = get(read_csv(working), "HV_REAL_024")  # a deferred batch row
     assert row["final_ready_for_eval"] == "FALSE"
@@ -427,7 +447,7 @@ def test_accept_and_modify_ready_paths(tmp_path):
     t["human_exception_relationship"] = "none"
     t["human_review_note"] = "Confirmed sequential replacement after transitional review."
     write_csv(sheet, rows)
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK, apply=True)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK, apply=True)
     assert proc.returncode == 0, proc.stderr
     after = {r["id"]: r for r in read_csv(working)}
     assert after["HV_REAL_005"]["final_ready_for_eval"] == "TRUE"  # ACCEPT path
@@ -444,7 +464,7 @@ def _gate_blocks_accept(tmp_path, value):
     fill_complete(t)
     t["proposed_text_match_a"] = value  # machine evidence not eligible
     write_csv(sheet, rows)
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK, apply=True)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK, apply=True)
     assert proc.returncode != 0
     assert sha256(working) == h
 
@@ -464,7 +484,7 @@ def _accept_blocked_for_field(tmp_path, field, value):
             if r["id"] == "HV_REAL_005":
                 r[field] = value
     write_csv(sheet, rows)
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK, apply=True)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK, apply=True)
     assert proc.returncode != 0
     assert sha256(working) == h
 
@@ -506,7 +526,7 @@ def test_eligible_text_allows_accept(tmp_path):
     working = copy_working(tmp_path)
     h = sha256(working)
     sheet = base_b2_sheet(tmp_path)  # HV_REAL_005 propose -> ACCEPT, proposed_text_match defensible
-    proc = run(tmp_path, sheet, B2_MANIFEST, working, h, B2_LINK, apply=True)
+    proc = run(tmp_path, sheet, b2_manifest(tmp_path, working), working, h, B2_LINK, apply=True)
     assert proc.returncode == 0, proc.stderr
     assert get(read_csv(working), "HV_REAL_005")["final_ready_for_eval"] == "TRUE"
 

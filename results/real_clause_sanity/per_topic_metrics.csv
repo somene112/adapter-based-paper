@@ -1,0 +1,9 @@
+﻿topic,n,false_positives,accuracy
+Luật Căn cước,1,1,0.0
+Luật Doanh nghiệp,4,2,0.5
+Luật Doanh nghiệp/Thương mại,1,1,0.0
+Luật Dân sự,1,0,1.0
+Luật Hình sự,1,0,1.0
+Luật Lao động,7,5,0.2857
+Luật Môi trường,3,0,1.0
+Luật Đất đai,6,1,0.8333

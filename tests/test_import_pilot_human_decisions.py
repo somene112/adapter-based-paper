@@ -615,7 +615,11 @@ def test_apply_installs_only_validated_output(tmp_path: Path) -> None:
     assert validate.returncode == 0, validate.stdout + validate.stderr
     payload = json.loads(validate.stdout)
     assert payload["status"] != "INVALID_REVIEW_FILE"
-    assert payload["final_ready"] == 5  # five non-deferred complete ACCEPTs
+    # The five non-deferred complete ACCEPTs are final-ready (absolute count depends on the
+    # live working-CSV baseline, so assert the specific rows rather than a fixed total).
+    after = {r["id"]: r for r in read_csv(working)}
+    for rid in ["HV_REAL_004", "HV_REAL_009", "HV_REAL_012", "HV_REAL_018", "HV_REAL_019"]:
+        assert after[rid]["final_ready_for_eval"] == "TRUE"
     assert not list(tmp_path.glob("tmp*.csv"))
 
 

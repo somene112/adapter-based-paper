@@ -1,0 +1,70 @@
+{
+  "purpose": "Batch 03 triage of the 43 non-ready rows plus the genuine strict-candidate bulk-review pool.",
+  "non_ready_rows": 43,
+  "triage_distribution": {
+    "defer": 13,
+    "strict_ready_candidate": 7,
+    "resolvable_legal_candidate": 2,
+    "resolvable_text_candidate": 21
+  },
+  "genuine_strict_propose_ids": [
+    "HV_REAL_007",
+    "HV_REAL_014",
+    "HV_REAL_017",
+    "HV_REAL_021",
+    "HV_REAL_023",
+    "HV_REAL_027",
+    "HV_REAL_028"
+  ],
+  "genuine_strict_propose_count": 7,
+  "conservative_defer_verbatim_ids": [
+    "HV_REAL_016",
+    "HV_REAL_030"
+  ],
+  "resolvable_text_paraphrase_ids": [
+    "HV_REAL_032",
+    "HV_REAL_033",
+    "HV_REAL_034",
+    "HV_REAL_035",
+    "HV_REAL_036",
+    "HV_REAL_037",
+    "HV_REAL_040",
+    "HV_REAL_041",
+    "HV_REAL_045",
+    "HV_REAL_047",
+    "HV_REAL_048",
+    "HV_REAL_050",
+    "HV_REAL_051",
+    "HV_REAL_052",
+    "HV_REAL_053",
+    "HV_REAL_054",
+    "HV_REAL_055",
+    "HV_REAL_056",
+    "HV_REAL_057",
+    "HV_REAL_058",
+    "HV_REAL_059"
+  ],
+  "resolvable_text_paraphrase_count": 21,
+  "previously_deferred_must_not_force": [
+    "HV_REAL_003",
+    "HV_REAL_022",
+    "HV_REAL_024",
+    "HV_REAL_025",
+    "HV_REAL_031",
+    "HV_REAL_038",
+    "HV_REAL_039",
+    "HV_REAL_042",
+    "HV_REAL_043",
+    "HV_REAL_044",
+    "HV_REAL_046",
+    "HV_REAL_049",
+    "HV_REAL_060"
+  ],
+  "current_final_ready": 17,
+  "max_final_ready_from_genuine_strict": 24,
+  "gap_to_50": 33,
+  "gap_after_genuine_strict": 26,
+  "reachability_finding": "Reaching 50 genuinely source-grounded, human-reviewed final-ready rows is NOT achievable by machine this turn without fabrication. The genuine verbatim strict pool yields only 7 ACCEPT-eligible candidates (-> 24 final-ready). The remaining gap requires human verbatim verification of 21 paraphrase-summary rows against official sources (or auditable corrected-replacement rows), which cannot be machine-fabricated; previously deferred rows must not be forced.",
+  "label_balance_note": "All genuine strict proposals are label 0 (temporal updates / clarifications / general-specific). No genuine same-condition contradiction has been confirmed; the verified set is hard-negative-heavy and must be disclosed as a false-positive sanity evaluation, not a balanced benchmark.",
+  "canonical_datasets_created": false
+}
