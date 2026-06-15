@@ -10,6 +10,7 @@ Current camera-ready title: `Reliability-Oriented Vietnamese Legal Contradiction
 - `source/`: LaTeX source using the official ICMEET Springer template files.
 - `figures/`: figure PDFs plus editable Python/SVG sources.
 - `docs/`: requirements snapshot, fit assessment, reference verification, figure/table provenance, AI-use audit, similarity checklist, format QA, and readiness report.
+- `reproducibility_bundle/`: small derived hard-evaluation provenance bundle with IDs, gold labels, prediction files, reconciliation JSON, and the reconciliation script; it excludes full legal text rows and checkpoints.
 - `author_metadata_sheet.md`: verified and missing author metadata.
 - `acknowledgment.txt`: final acknowledgment wording.
 - `SHA256SUMS.txt`: package checksums.

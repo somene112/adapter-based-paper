@@ -48,7 +48,7 @@ Contradictions between legal provisions may arise when statutes, implementing do
 
 This study examines the reliability and computational trade-offs of AI-based sentence-pair processing under limited labeled data. Synthetic data are treated as a bootstrapping mechanism rather than a substitute for expert legal corpora, and random-split conclusions are evaluated through manual validation, holdout evaluation, hard cases, prediction-level significance tests, and a preliminary source-grounded negative-case false-positive diagnostic.
 
-We address three research questions. RQ1 asks whether controlled synthetic generation can provide a useful starting point when combined with deduplication, leakage analysis, manual validation, hard-case evaluation, and source-grounded sanity checks. RQ2 asks whether frozen and cacheable multilingual sentence embeddings with cached embedding fusion provide a useful predictive-efficiency trade-off relative to a simple E5-MLP bi-encoder and a PhoBERT cross-encoder. RQ3 asks how conclusions from the synthetic random split change under holdout evaluation, expanded manual validation, paired significance testing, mixed hard evaluation, and preliminary real-clause evaluation.
+We address three research questions. RQ1 asks whether controlled synthetic generation can provide a useful starting point when combined with deduplication, leakage analysis, manual validation, hard-case evaluation, and source-grounded negative-case false-positive diagnostics. RQ2 asks whether frozen and cacheable multilingual sentence embeddings with cached embedding fusion provide a useful predictive-efficiency trade-off relative to a simple E5-MLP bi-encoder and a PhoBERT cross-encoder. RQ3 asks how conclusions from the synthetic random split change under holdout evaluation, expanded manual validation, paired significance testing, mixed hard evaluation, and a source-grounded negative-case false-positive diagnostic.
 
 The contribution of Adaptive Fusion Processing (AFP) does not lie in introducing an individually novel projection, adapter, FiLM, or matching operation. Instead, we evaluate their integration within a cached-embedding framework for Vietnamese legal contradiction detection. The primary evaluated comparison model is AFP-no-FiLM, which uses projection and an Early Adapter without FiLM. AFP Full (projection + Early Adapter + FiLM) is retained as a contextual checkpoint, not a controlled single-component ablation. AFP-no-FiLM is designated primary based on preserved ablation evidence and saved run-manifest artifacts, which make it the primary basis for reporting.
 
@@ -88,7 +88,7 @@ The synthetic dataset contains 7,020 training pairs, 780 validation pairs, and 2
 \begin{figure}[t]
 \centering
 \includegraphics[width=.78\textwidth]{data_generation_pipeline.pdf}
-\caption{Controlled generation and reliability-evaluation pipeline. Candidate provision pairs are generated from legal topics and relation types, filtered, split, manually validated, and stress-tested with hard and real-clause evaluations.}
+\caption{Controlled generation and reliability-evaluation pipeline. The upper branch generates and filters synthetic provision pairs for random, holdout, manual, and hard diagnostics. The lower branch independently verifies source-grounded legal clauses for the 24-row negative-case false-positive diagnostic.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -111,7 +111,7 @@ Structured legal confound & 22 & 7.3\% \\
 \end{table}
 
 \subsection{Evaluation Protocol}
-We use a layered protocol rather than relying on one random split. The random split measures in-distribution synthetic performance. Holdout settings test whether conclusions persist when a topic or contradiction type is removed from training. Manual validation estimates generation quality on a human-reviewed sample. The mixed hard set deliberately combines near-miss examples, valid exceptions, temporal updates, and scope variants to measure false-positive behavior. Finally, the real-clause negative-case false-positive diagnostic uses source-grounded legal clauses and reports only label-0 false positives because no verified positive real contradictions were available.
+We use a layered protocol rather than relying on one random split. The random split measures in-distribution synthetic performance. Holdout settings test whether conclusions persist when a topic or contradiction type is removed from training. Manual validation estimates generation quality on a human-reviewed sample. The mixed hard evaluation uses the balanced 300-row full-eval artifact (150/150), scored with `target label' rather than the older 174/126 hard-set reference artifact. Finally, the real-clause negative-case false-positive diagnostic uses 24 independently source-grounded legal clauses and reports only label-0 false positives because no verified positive real contradictions were available.
 
 All evaluated-model predictions are compared over identical row identifiers. For random-split AFP-no-FiLM versus PhoBERT, we use an exact paired McNemar test over disagreements and a paired bootstrap for F1 differences. For efficiency, cached downstream pair classification is separated from end-to-end raw text-pair inference. This separation is essential because E5-MLP and AFP-no-FiLM reuse pre-computed E5 embeddings, while PhoBERT jointly encodes each pair at inference time.
 
@@ -233,7 +233,7 @@ Several limitations remain. The training data are mainly synthetic. The real-cla
 This paper studied Vietnamese legal contradiction detection under scarce labeled data, using controlled LLM-generated pairs, layered diagnostic evaluation, and cached E5 embeddings with adaptive pairwise fusion. AFP-no-FiLM is not a mathematically new architecture; its value is an evaluated integration for a low-resource task with honest reporting of limitations. The practical conclusion is conservative: cached embedding comparison may support repeated screening after embeddings are available, but reliable legal contradiction detection requires expert-labeled real data with verified positives, multiple annotators, calibration, explanation, and human review.
 
 \section*{Acknowledgments}
-This research was funded under the project ``Research and Application of Big Data Technology to Develop a Data Management System Serving Work Requirements'' (Project Code: BCN.2024.H05.02). Code, evaluation manifests, and non-restricted derived artifacts are maintained in the accompanying research repository. Distribution of model checkpoints and source-grounded legal-clause records is subject to storage, source, and licensing constraints.
+This research was funded under the project ``Research and Application of Big Data Technology to Develop a Data Management System Serving Work Requirements'' (Project Code: BCN.2024.H05.02). Code, evaluation manifests, and non-restricted derived artifacts may be made available by the corresponding author upon reasonable request. Distribution of model checkpoints and source-grounded legal-clause records is subject to storage, source, and licensing constraints.
 
 \bibliographystyle{spbasic}
 \bibliography{references}

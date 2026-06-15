@@ -14,6 +14,7 @@ Status after final compile:
 - Undefined references/citations: none observed in final compile output.
 - Overfull boxes: none observed; remaining warnings are underfull table-column line breaks.
 - PDF text check: no literal `$^*$`; title is current; arXiv identifiers render with dots.
+- PDF text check after hard-provenance reconciliation: Figure 1 caption describes the upper synthetic branch and lower source-grounded diagnostic branch; hard evaluation text says the balanced 300-row full-eval artifact is scored with target label; conservative availability wording renders.
 - Final release package checksum manifest validated with unique paths.
 - Clean ZIP extraction compile completed successfully from the packaged source.
 

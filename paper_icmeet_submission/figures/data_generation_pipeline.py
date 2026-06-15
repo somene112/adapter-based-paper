@@ -17,9 +17,10 @@ def add_box(ax, x, y, w, h, text, face="#fafafa", fontsize=8.0, linestyle="-"):
         edgecolor="black",
         facecolor=face,
         linestyle=linestyle,
+        zorder=2,
     )
     ax.add_patch(box)
-    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fontsize)
+    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fontsize, zorder=3)
 
 
 def add_arrow(ax, x1, y1, x2, y2):
@@ -32,6 +33,7 @@ def add_arrow(ax, x1, y1, x2, y2):
         color="black",
         shrinkA=4,
         shrinkB=4,
+        zorder=1,
     )
     ax.add_patch(arrow)
 

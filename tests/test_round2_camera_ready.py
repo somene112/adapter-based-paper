@@ -51,6 +51,8 @@ def test_no_stale_claim_phrases():
         "state-of-the-art",
         "established checkpoint reproducibility",
         "model-blind hard set",
+        "source-grounded sanity checks",
+        "preliminary real-clause evaluation",
     ]
     for phrase in prohibited:
         assert phrase.lower() not in text.lower()

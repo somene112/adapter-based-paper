@@ -8,7 +8,8 @@ Source-of-truth artifacts:
 - `results/final_logs/mlp_fusion_metrics.json`
 - `results/significance/significance_results.json`
 - `results/final_existing_artifact_analyses/final_existing_artifact_analyses.json`
-- `annotation/hard_validation_set.csv`
+- `results/hard_eval_provenance_reconciliation.json`
+- `annotation/full_eval_300.csv`
 - `annotation/manual_validation_300.csv`
 - `annotation/real_clause_sanity_set.csv`
 
@@ -18,7 +19,7 @@ Verified retained numbers:
 - Random F1: E5-MLP 0.9860, AFP-no-FiLM 0.9927, PhoBERT 0.9923.
 - AFP vs PhoBERT paired test: n10=8, n01=7, p=1.000; delta F1 CI [-0.0032, +0.0036].
 - AFP vs E5-MLP paired test: n10=18, n01=3, p=0.00149; delta F1 CI [0.0031, 0.0108].
-- Hard metrics: E5-MLP F1 0.6742, AFP-no-FiLM F1 0.6698, PhoBERT F1 0.6575.
+- Hard metrics: scored from `annotation/full_eval_300.csv` using `target_label`; label distribution 150/150; E5-MLP F1 0.6742, AFP-no-FiLM F1 0.6698, PhoBERT F1 0.6575.
 - Real-negative diagnostic: 24 label-0 rows; E5-MLP FP 19, AFP-no-FiLM FP 12, PhoBERT FP 12, AFP Full context FP 10.
 - AFP-no-FiLM Wilson interval: approximately [0.31, 0.69].
 - E5-MLP parameters: 3,672,578.
@@ -33,4 +34,3 @@ Claim audit:
 - No group-disjoint generalization claim retained.
 - No model-blind hard-set claim retained.
 - AFP Full is contextual only and not a ranking row.
-

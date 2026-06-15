@@ -15,6 +15,7 @@
 | Real-negative positioning | PASS |
 | Compile | PASS |
 | Release package | PASS |
+| Hard-evaluation provenance reconciliation | PASS |
 | Round-2 remediation | PASS |
 | Final sanity review | PENDING |
 | Official similarity | PENDING |
@@ -29,12 +30,13 @@ Final state expected after this closeout:
 Release/package evidence:
 
 - Final PDF: `paper_icmeet_submission/source/main.pdf`
-- Final PDF SHA-256: `9af323034daab479f0827259b1dd4a6651646d334b8a5c8f624f462490aa1f0d`
+- Final PDF SHA-256: `84936307ad2c3210fe40ae9a3a0566aad538314139b284d079705b5730b82743`
 - Release directory: `release/icmeet_2026_submission`
 - Final source ZIP: `release/icmeet_2026_submission_source.zip`
-- Final source ZIP SHA-256: `0cc126a65669bc1ccaaee26aef0584dfe01a343e6c58017453793dd406eb4e25`
-- Release file count, including `SHA256SUMS.txt`: 68
-- Checksum manifest: PASS, with one current entry per packaged path.
+- Final source ZIP SHA-256: recorded externally after archive creation to avoid a self-referential packaged hash.
+- Release file count, including `SHA256SUMS.txt`: 79
+- Checksum manifest: PASS, with 78 current packaged paths.
 - Clean ZIP extraction compile: PASS (`pdflatex -> bibtex -> pdflatex -> pdflatex`, 12 pages).
+- Hard-evaluation provenance: PASS; scored dataset is `annotation/full_eval_300.csv`, gold field `target_label`, 150 label-0 / 150 label-1, with all three baseline prediction files aligned to the same 300 IDs. Metrics were confirmed unchanged.
 - Final sanity review: PENDING before official similarity checking.
 - Official similarity: PENDING.

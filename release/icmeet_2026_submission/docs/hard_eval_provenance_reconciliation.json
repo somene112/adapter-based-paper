@@ -1,0 +1,231 @@
+{
+  "status": "PASS",
+  "outcome": "A",
+  "outcome_text": "`annotation/hard_validation_set.csv` is not the scored dataset.",
+  "scored_dataset": {
+    "path": "annotation/full_eval_300.csv",
+    "sha256": "4844a2024d0100d7a2e928151564a18cddae55c0a261862130b7a18e4f02fe66",
+    "row_count": 300,
+    "id_field": "id",
+    "gold_label_field": "target_label",
+    "gold_label_counts": {
+      "0": 150,
+      "1": 150
+    },
+    "hard_case_type_counts": {
+      "real_clause": 60,
+      "synthetic_clean_controlled": 180,
+      "temporal_update": 6,
+      "valid_exception": 54
+    },
+    "source_counts": {
+      "official_legal_text_ai_assisted_verified_url": 60,
+      "synthetic_controlled_template": 180,
+      "synthetic_hard_template": 60
+    },
+    "ready_for_eval_counts": {
+      "TRUE": 300
+    }
+  },
+  "non_scored_reference_dataset": {
+    "path": "annotation/hard_validation_set.csv",
+    "sha256": "4a5749641a1d9de80fe390a8086b1c05eed9e0bf830b81101f71f0b6d1cd6ed3",
+    "row_count": 300,
+    "label_field": "label",
+    "label_counts": {
+      "0": 174,
+      "1": 126
+    },
+    "hard_case_type_counts": {
+      "hard_negative": 60,
+      "implicit_conflict": 60,
+      "near_duplicate": 40,
+      "real_clause": 30,
+      "temporal_update": 50,
+      "valid_exception": 60
+    },
+    "id_overlap_with_scored_dataset": 90
+  },
+  "row_handling": {
+    "rows_removed_from_scored_dataset": 0,
+    "rows_replaced_after_scoring": 0,
+    "rows_relabelled_after_scoring": 0,
+    "note": "All three baseline hard prediction files contain exactly the 300 IDs from annotation/full_eval_300.csv in the same order; the prediction gold column equals target_label for every row."
+  },
+  "all_models_same_300_ids_in_same_order": true,
+  "models": {
+    "E5-MLP Fusion": {
+      "prediction_file": "results/baselines/e5_mlp_hard_predictions.csv",
+      "prediction_sha256": "f559af736ac47fb13413499b8433047e7c682fe68b485960687d7a0581886f36",
+      "row_count": 300,
+      "gold_label_field": "gold",
+      "gold_label_source": "annotation/full_eval_300.csv:target_label",
+      "gold_label_counts": {
+        "0": 150,
+        "1": 150
+      },
+      "prediction_counts": {
+        "0": 5,
+        "1": 295
+      },
+      "same_ids_as_scored_dataset_in_order": true,
+      "same_ids_as_other_models_in_order": true,
+      "metrics": {
+        "n": 300,
+        "label_counts": {
+          "0": 150,
+          "1": 150
+        },
+        "prediction_counts": {
+          "0": 5,
+          "1": 295
+        },
+        "confusion_matrix": [
+          [
+            5,
+            145
+          ],
+          [
+            0,
+            150
+          ]
+        ],
+        "accuracy": 0.516667,
+        "precision": 0.508475,
+        "recall": 1.0,
+        "f1": 0.674157,
+        "tn": 5,
+        "fp": 145,
+        "fn": 0,
+        "tp": 150
+      },
+      "stored_metrics_confirmed": true,
+      "metric_mismatches": {},
+      "model_checkpoint": {
+        "model": "E5-MLP Fusion",
+        "checkpoint_path": "checkpoints_mlp_fusion/mlp_fusion_best.pt",
+        "checkpoint_sha256": "ac9df7ca7368ad641c7349b33bb05e5a4d5783dced314640a23c469f1383c1e7",
+        "threshold": 0.5
+      },
+      "errors": []
+    },
+    "AFP-no-FiLM": {
+      "prediction_file": "results/baselines/afp_no_film_hard_predictions.csv",
+      "prediction_sha256": "51601a5f39106b0346b2577893c6433891c0dc3dbb56ae338d5a141752f99331",
+      "row_count": 300,
+      "gold_label_field": "gold",
+      "gold_label_source": "annotation/full_eval_300.csv:target_label",
+      "gold_label_counts": {
+        "0": 150,
+        "1": 150
+      },
+      "prediction_counts": {
+        "0": 20,
+        "1": 280
+      },
+      "same_ids_as_scored_dataset_in_order": true,
+      "same_ids_as_other_models_in_order": true,
+      "metrics": {
+        "n": 300,
+        "label_counts": {
+          "0": 150,
+          "1": 150
+        },
+        "prediction_counts": {
+          "0": 20,
+          "1": 280
+        },
+        "confusion_matrix": [
+          [
+            14,
+            136
+          ],
+          [
+            6,
+            144
+          ]
+        ],
+        "accuracy": 0.526667,
+        "precision": 0.514286,
+        "recall": 0.96,
+        "f1": 0.669767,
+        "tn": 14,
+        "fp": 136,
+        "fn": 6,
+        "tp": 144
+      },
+      "stored_metrics_confirmed": true,
+      "metric_mismatches": {},
+      "model_checkpoint": {
+        "model": "AFP-no-FiLM",
+        "checkpoint_path": "checkpoints_ablation/no_film/best.pt",
+        "checkpoint_sha256": "657afef1885e06442d05bf4b44cdca74a58c09500b9a8463cc53e8d0c7680e6d",
+        "threshold": 0.5
+      },
+      "errors": []
+    },
+    "PhoBERT (cross-encoder)": {
+      "prediction_file": "results/baselines/phobert_hard_predictions.csv",
+      "prediction_sha256": "68881f9eb2a2b03a7f49a45f5865c7f0bb109e210f12b10ae81e50bd4f5d5faf",
+      "row_count": 300,
+      "gold_label_field": "gold",
+      "gold_label_source": "annotation/full_eval_300.csv:target_label",
+      "gold_label_counts": {
+        "0": 150,
+        "1": 150
+      },
+      "prediction_counts": {
+        "0": 15,
+        "1": 285
+      },
+      "same_ids_as_scored_dataset_in_order": true,
+      "same_ids_as_other_models_in_order": true,
+      "metrics": {
+        "n": 300,
+        "label_counts": {
+          "0": 150,
+          "1": 150
+        },
+        "prediction_counts": {
+          "0": 15,
+          "1": 285
+        },
+        "confusion_matrix": [
+          [
+            8,
+            142
+          ],
+          [
+            7,
+            143
+          ]
+        ],
+        "accuracy": 0.503333,
+        "precision": 0.501754,
+        "recall": 0.953333,
+        "f1": 0.657471,
+        "tn": 8,
+        "fp": 142,
+        "fn": 7,
+        "tp": 143
+      },
+      "stored_metrics_confirmed": true,
+      "metric_mismatches": {},
+      "model_checkpoint": {
+        "model": "PhoBERT cross-encoder",
+        "checkpoint_path": "phobert_runs/run1/best_model",
+        "checkpoint_sha256": {
+          "phobert_runs/run1/best_model/config.json": "5fe9ae8adca587710850437ae45e6e3dd75b9cf226cf1c4b0fd6c30517c7e4f9",
+          "phobert_runs/run1/best_model/model.safetensors": "0ec6a6510966c99da5362111218032a4cd918b0b9fa4fa60d207b0bb4f26e721",
+          "phobert_runs/run1/best_model/tokenizer_config.json": "59de4d1982406e28457bf1ae11d83baaac9fda053729ba259c387cd835012a28",
+          "phobert_runs/run1/best_model/special_tokens_map.json": "eaf93cc0da3f87f0b8b13b433234465ee99aede80e008704ea480062035c2cee",
+          "phobert_runs/run1/best_model/bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+          "phobert_runs/run1/best_model/vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+        },
+        "threshold": 0.5
+      },
+      "errors": []
+    }
+  },
+  "errors": []
+}

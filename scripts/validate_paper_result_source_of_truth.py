@@ -24,28 +24,29 @@ MODEL_FILES = {
 
 
 REQUIRED_PAPER_SNIPPETS = [
-    "7,020 training pairs, 780 validation pairs, and 2,200 test pairs",
+    "7,020 training pairs, 780 validation pairs, and 2,200 random-test pairs",
     "E5-MLP reaches F1 = 0.9860",
     "AFP-no-FiLM reaches F1 = 0.9927",
     "PhoBERT reaches F1 = 0.9923",
-    "AFP-no-FiLM has F1 = 0.6698 with 136 false positives",
-    "E5-MLP has F1 = 0.6742 with 145 false positives",
-    "PhoBERT has F1 = 0.6575 with 142 false positives",
-    "manual validation on 300 samples",
-    "226 (75.3\\%)",
-    "31 (10.3\\%)",
-    "21 (7.0\\%)",
-    "$24$ pairs passed this strict verification gate",
-    "original target was $50$",
-    "AFP Full produces $10$ false positives out of $24$",
-    "AFP-no-FiLM checkpoint, which produces $12$ false positives out of $24$",
-    "real-clause false positives from 19/24 to 12/24",
-    "both produce 12 false positives out of 24",
-    "0.0637 ms per pair",
-    "0.0073 ms per pair",
-    "8.0316 ms per pair",
+    "0.6742 & 145/0",
+    "0.6698 & 136/6",
+    "0.6575 & 142/7",
+    "Manual validation covered 300 samples",
+    "226 & 75.3\\%",
+    "31 were too similar",
+    "21 had wrong labels",
+    "Twenty-four met the final source-verification criteria",
+    "original target of 50 verified pairs was not reached",
+    "AFP Full (a separate contextual checkpoint with FiLM) produces 10 false positives out of 24",
+    "AFP-no-FiLM produces 12",
+    "AFP-no-FiLM and PhoBERT each produce 12 false positives",
+    "0.0637",
+    "0.0073",
+    "8.0316",
     "0.8843",
-    "F1 = 0.9788",
+    "F1~$=$~0.9788",
+    "balanced 300-row full-eval artifact (150/150)",
+    "may be made available by the corresponding author upon reasonable request",
 ]
 
 
@@ -184,12 +185,12 @@ def validate(root: Path, source_truth: Path, paper: Path) -> dict:
     for snippet in REQUIRED_PAPER_SNIPPETS:
         if snippet not in paper_text and snippet not in paper_norm and snippet.lower() not in lower:
             failures.append(f"missing paper value/snippet: {snippet}")
-    if "afp-no-film is the primary afp model" not in lower:
+    if "afp-no-film is designated primary" not in lower:
         failures.append("paper does not identify AFP-no-FiLM as primary")
-    if "cached classifier latency excludes tokenizer and encoder cost" not in lower:
+    if "cached classifier latency excludes tokenization and encoder cost" not in lower:
         failures.append("paper does not separate cached classifier latency from encoder cost")
-    if "not as a balanced or representative legal benchmark" not in lower:
-        failures.append("paper does not negate balanced/representative real-clause benchmark")
+    if "not production ready" not in lower:
+        failures.append("paper does not negate production readiness")
     for pattern, msg in BAD_PATTERNS:
         if re.search(pattern, paper_norm, flags=re.IGNORECASE):
             failures.append(msg)
@@ -203,7 +204,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--repo-root", default=".")
     parser.add_argument("--source-truth", default="docs/result_source_of_truth.json")
-    parser.add_argument("--paper", default="paper_hard_eval_update_work/source/main.tex")
+    parser.add_argument("--paper", default="paper_icmeet_submission/source/main.tex")
     args = parser.parse_args(argv)
     root = Path(args.repo_root).resolve()
     try:

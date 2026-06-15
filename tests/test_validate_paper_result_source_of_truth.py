@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def copy_inputs(tmp_path: Path):
     paper = tmp_path / "main.tex"
     st = tmp_path / "result_source_of_truth.json"
-    shutil.copy(ROOT / "paper_hard_eval_update_work/source/main.tex", paper)
+    shutil.copy(ROOT / "paper_icmeet_submission/source/main.tex", paper)
     shutil.copy(ROOT / "docs/result_source_of_truth.json", st)
     return paper, st
 
@@ -22,7 +22,7 @@ def test_normal_pass():
     result = validate(
         ROOT,
         ROOT / "docs/result_source_of_truth.json",
-        ROOT / "paper_hard_eval_update_work/source/main.tex",
+        ROOT / "paper_icmeet_submission/source/main.tex",
     )
     assert result["status"] == "PASS"
     assert result["records"] > 50
